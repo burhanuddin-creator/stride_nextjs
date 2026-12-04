@@ -238,6 +238,10 @@ export function createHttpAppointmentService({
       const { response } = result;
 
       if (response.ok) {
+        // A misrouted form can receive a 200 HTML page from the website instead of the API.
+        if (response.headers.get('content-type')?.toLowerCase().includes('text/html')) {
+          return { ok: false, kind: 'server', message: 'We could not confirm receipt. Please call the clinic to check your request.' };
+        }
         const body = await readJson(response);
         const data = isRecord(body) && isRecord(body.data) ? body.data : null;
         const reference = data && typeof data.reference === 'string' ? data.reference : undefined;

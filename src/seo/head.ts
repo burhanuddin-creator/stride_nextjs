@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { serverEnv } from '../config/env';
 import { site } from '../config/site';
+import { homePageCopy } from '../data/priorityPages';
 
 /**
  * One description of a page's <head> metadata. buildHead() is the single source of truth; toNextMetadata() maps it
@@ -11,15 +12,16 @@ import { site } from '../config/site';
  * absolute URLs. Staging additionally gets a site-wide noindex, nofollow.
  */
 
-export const DEFAULT_TITLE = `${site.name} | Westmont, IL`;
-export const DEFAULT_DESCRIPTION =
-  'Stride Physical Therapy & Wellness in Westmont, IL — personalized physical therapy and wellness care to help you move with confidence.';
+export const DEFAULT_TITLE = homePageCopy.absoluteTitle;
+export const DEFAULT_DESCRIPTION = homePageCopy.description;
 
 /** Stable (unhashed) social preview image: the confirmed clinic logo, 1254×1254 (public/assets/social). */
 export const SOCIAL_IMAGE = { path: '/assets/social/stride-logo.jpg', width: 1254, height: 1254, alt: `${site.name} logo` } as const;
 
 export interface PageMeta {
   title?: string;
+  /** Complete editorial title, including its own brand attribution. */
+  absoluteTitle?: string;
   description?: string;
   noindex?: boolean;
 }
@@ -43,7 +45,7 @@ export function canonicalUrl(origin: string, pathname: string): string {
 }
 
 export function buildHead(meta: PageMeta, pathname: string, siteUrl: string): HeadTags {
-  const title = meta.title ? `${meta.title} | ${site.name}` : DEFAULT_TITLE;
+  const title = meta.absoluteTitle ?? (meta.title ? `${meta.title} | ${site.name}` : DEFAULT_TITLE);
   const description = meta.description ?? DEFAULT_DESCRIPTION;
   const noindex = !!meta.noindex;
   // A page that must not be indexed gets no canonical URL.

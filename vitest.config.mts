@@ -32,7 +32,7 @@ export default defineConfig({
     css: { modules: { classNameStrategy: 'non-scoped' } },
     restoreMocks: true,
     // Pin the public flags so a developer's .env.local can never point the tests at a real API.
-    env: { NEXT_PUBLIC_USE_MOCK_API: 'true', NEXT_PUBLIC_API_BASE_URL: 'http://api.test/api/v1', SITE_ENV: '', SITE_URL: '' },
+    env: { NEXT_PUBLIC_OFFLINE_FORM_TEST: 'true', NEXT_PUBLIC_API_BASE_URL: 'http://api.stride.test/api/v1', SITE_ENV: '', SITE_URL: '' },
     testTimeout: 15_000,
   },
 });

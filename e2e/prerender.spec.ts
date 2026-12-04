@@ -47,11 +47,11 @@ test('client-side navigation updates title, description and social tags in place
   await page.goto('/');
   await page.getByRole('contentinfo').getByRole('link', { name: 'Contact', exact: true }).first().click();
   await expect(page).toHaveURL(/\/contact$/);
-  await expect(page).toHaveTitle('Contact Stride | Stride Physical Therapy & Wellness');
+  await expect(page).toHaveTitle('Contact & Directions in Westmont, IL | Stride Physical Therapy');
   for (const selector of ['meta[name="description"]', 'meta[property="og:title"]', 'meta[name="twitter:title"]', 'script[type="application/ld+json"]']) {
     await expect(page.locator(selector), selector).toHaveCount(1);
   }
-  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Contact Stride | Stride Physical Therapy & Wellness');
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', 'Contact & Directions in Westmont, IL | Stride Physical Therapy');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /request an evaluation/);
   expect(problems).toEqual([]);
 });

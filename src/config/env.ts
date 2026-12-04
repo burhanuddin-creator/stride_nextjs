@@ -11,15 +11,17 @@
  *
  * Vite → Next.js mapping:
  *   VITE_API_BASE_URL   → NEXT_PUBLIC_API_BASE_URL
- *   VITE_USE_MOCK_API   → NEXT_PUBLIC_USE_MOCK_API
  *   VITE_API_TIMEOUT_MS → NEXT_PUBLIC_API_TIMEOUT_MS
  *   VITE_SITE_ENV       → SITE_ENV   (server only)
  *   VITE_SITE_URL       → SITE_URL   (server only)
  */
 
-function readBoolean(value: string | undefined, fallback: boolean): boolean {
-  if (value === undefined || value === '') return fallback;
-  return value.trim().toLowerCase() === 'true';
+// A local preview should never send patient details to the live clinic by default.
+function defaultApiBaseUrl(): string {
+  const hostname = typeof window === 'undefined' ? '' : window.location.hostname;
+  if (hostname === 'stridephysical.com' || hostname === 'www.stridephysical.com') return 'https://api.stridephysical.com/api/v1';
+  if (hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]') return 'http://localhost:8000/api/v1';
+  return '/api/v1';
 }
 
 function readNumber(value: string | undefined, fallback: number): number {
@@ -27,10 +29,12 @@ function readNumber(value: string | undefined, fallback: number): number {
   return Number.isFinite(parsed) && parsed > 0 ? parsed : fallback;
 }
 
+const apiBaseUrl = (process.env.NEXT_PUBLIC_API_BASE_URL || defaultApiBaseUrl()).replace(/\/+$/, '');
+
 export const env = {
-  apiBaseUrl: (process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000/api/v1').replace(/\/+$/, ''),
-  /** Defaults to mock mode so the site works offline without Laravel. */
-  useMockApi: readBoolean(process.env.NEXT_PUBLIC_USE_MOCK_API, true),
+  apiBaseUrl,
+  // Only the offline test suite uses fake availability or simulated acknowledgements.
+  useMockApi: process.env.NEXT_PUBLIC_OFFLINE_FORM_TEST === 'true' && apiBaseUrl === 'http://api.stride.test/api/v1',
   apiTimeoutMs: readNumber(process.env.NEXT_PUBLIC_API_TIMEOUT_MS, 15000),
 } as const;
 

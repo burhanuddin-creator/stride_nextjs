@@ -5,7 +5,7 @@ import type { SchedulingService } from './types';
 
 export type { SchedulingService } from './types';
 
-/** Selected once at build time from NEXT_PUBLIC_USE_MOCK_API (same switch as the other forms). No fallback between adapters. */
+/** Site forms use HTTP. The offline test suite injects an isolated mock configuration. */
 export const schedulingService: SchedulingService = env.useMockApi
   ? createMockSchedulingService()
   : createHttpSchedulingService({ baseUrl: env.apiBaseUrl, timeoutMs: env.apiTimeoutMs });

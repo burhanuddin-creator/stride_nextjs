@@ -9,17 +9,12 @@ import { LegalDialogContext, useLegalDialog, type LegalTopic } from './legalDial
 import styles from './LegalDialog.module.css';
 
 /**
- * DRAFT information panels. Final privacy and accessibility statements require clinic/legal
- * approval (docs/CONTENT_PENDING.md). This copy only describes how the website currently
- * behaves and makes no compliance claims.
+ * These panels describe website features and contact options. They do not constitute a formal clinic privacy policy.
  */
-function PrivacyDraft() {
+function WebsitePrivacy() {
   return (
     <>
-      <p>
-        The clinic’s final privacy policy has not yet been approved and will replace this draft before launch.
-      </p>
-      <h3>How this website currently handles information</h3>
+      <h3>How this website handles information</h3>
       <ul>
         {env.useMockApi ? (
           <li>
@@ -47,12 +42,9 @@ function PrivacyDraft() {
   );
 }
 
-function AccessibilityDraft() {
+function AccessibilityInformation() {
   return (
     <>
-      <p>
-        The clinic’s formal accessibility statement has not yet been approved and will replace this draft before launch.
-      </p>
       <h3>Our approach</h3>
       <p>
         This website is being built with the goal of meeting the Web Content Accessibility Guidelines (WCAG) 2.1 at
@@ -116,13 +108,12 @@ export function LegalDialogProvider({ children }: { children: ReactNode }) {
         {topic && (
           <div className={styles.body}>
             <div className={styles.header}>
-              <p className={styles.badge}>Draft — pending approval</p>
+              <h2 id="legal-dialog-title">{TITLES[topic]}</h2>
               <button type="button" className={styles.close} onClick={close} aria-label="Close">
                 <X size={22} aria-hidden="true" />
               </button>
             </div>
-            <h2 id="legal-dialog-title">{TITLES[topic]}</h2>
-            <div className={styles.content}>{topic === 'privacy' ? <PrivacyDraft /> : <AccessibilityDraft />}</div>
+            <div className={styles.content}>{topic === 'privacy' ? <WebsitePrivacy /> : <AccessibilityInformation />}</div>
             <button type="button" className={styles.done} onClick={close}>
               Close
             </button>
@@ -133,7 +124,7 @@ export function LegalDialogProvider({ children }: { children: ReactNode }) {
   );
 }
 
-/** Text-style button that opens a draft legal panel. */
+/** Text-style button that opens a website information panel. */
 export function LegalLink({ topic, children, className }: { topic: LegalTopic; children: ReactNode; className?: string }) {
   const open = useLegalDialog();
   return (

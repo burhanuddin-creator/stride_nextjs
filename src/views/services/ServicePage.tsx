@@ -1,14 +1,17 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { media } from '../../data/media';
+import { conditionHref } from '../../data/conditions';
+import { servicePageCopy } from '../../data/priorityPages';
 import { SERVICE_DETAILS } from '../../data/serviceDetails';
 import { isServiceSlug, SERVICES_INDEX_HREF, serviceHref } from '../../data/services';
-import { serviceContactHref } from '../../utils/links';
+import { FOUNDER_HREF, serviceContactHref } from '../../utils/links';
 import { AppointmentBanner, Band, NumberedCards, SectionIntro } from '../../components/blocks/Blocks';
 import { DisclosureList } from '../../components/blocks/Disclosure';
 import { TealHero } from '../../components/blocks/TealHero';
 import { ButtonLink } from '../../components/ui/Button';
 import { Photo } from '../../components/ui/Photo';
+import { TextLink } from '../../components/ui/TextLink';
 import styles from './ServicePage.module.css';
 
 /**
@@ -21,14 +24,15 @@ export default function ServicePage({ slug }: { slug: string }) {
   if (!service) notFound();
 
   const appointmentHref = serviceContactHref(service.slug);
+  const copy = servicePageCopy[service.slug];
 
   return (
     <>
       <TealHero
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Services', to: SERVICES_INDEX_HREF }, { label: service.title }]}
-        title={service.title}
+        title={copy?.heading ?? service.title}
         tagline={service.tagline}
-        text={service.heroText}
+        text={copy?.introduction ?? service.heroText}
         actions={
           <>
             <ButtonLink to={appointmentHref} variant="clay" aria-label={`Request an Appointment for ${service.title}`}>
@@ -52,14 +56,20 @@ export default function ServicePage({ slug }: { slug: string }) {
                 {p}
               </p>
             ))}
+            {copy && (
+              <p className={styles.aboutText}>
+                Read about <Link href={FOUNDER_HREF}>Dr. Gadly’s training and clinical experience</Link>.
+              </p>
+            )}
+            {copy?.conditionLink && <TextLink to={conditionHref(copy.conditionLink.slug)}>{copy.conditionLink.label}</TextLink>}
           </div>
-          <Photo image={media(service.about.image, service.about.alt)} className={styles.aboutPhoto} sizes="(min-width: 900px) 42vw, 100vw" priority />
+          <Photo image={media(service.about.image, copy?.aboutAlt ?? service.about.alt)} className={styles.aboutPhoto} sizes="(min-width: 900px) 42vw, 100vw" priority />
         </div>
       </Band>
 
       <Band tone="subtle" id="goals" labelledBy="service-concerns">
         <div className="container">
-          <SectionIntro id="service-concerns" title={service.concerns.heading} intro={service.concerns.intro} />
+          <SectionIntro id="service-concerns" title={copy?.concernsHeading ?? service.concerns.heading} intro={service.concerns.intro} />
           <DisclosureList
             variant="tile"
             exclusive
@@ -117,7 +127,7 @@ export default function ServicePage({ slug }: { slug: string }) {
       <AppointmentBanner
         title={service.appointment.heading}
         text={service.appointment.text}
-        image={media(service.appointment.image, service.appointment.alt)}
+        image={media(service.appointment.image, service.appointment.image === service.about.image && copy ? '' : service.appointment.alt)}
         action={
           <ButtonLink to={appointmentHref} variant="clay" aria-label={`Request an Appointment for ${service.title}`}>
             Request an Appointment

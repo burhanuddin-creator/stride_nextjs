@@ -27,6 +27,6 @@ export default defineConfig({
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
     timeout: 400_000,
-    env: { NEXT_PUBLIC_USE_MOCK_API: 'false', NEXT_PUBLIC_API_BASE_URL: 'http://api.stride.test/api/v1', SITE_URL: '', SITE_ENV: '' },
+    env: { NEXT_PUBLIC_OFFLINE_FORM_TEST: 'false', NEXT_PUBLIC_API_BASE_URL: 'http://api.stride.test/api/v1', SITE_URL: '', SITE_ENV: '' },
   },
 });

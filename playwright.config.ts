@@ -2,7 +2,7 @@ import { defineConfig, devices } from '@playwright/test';
 
 /**
  * End-to-end checks against a production build (`next build` + `next start`) in DEMO mode
- * (NEXT_PUBLIC_USE_MOCK_API=true): the request form sends nothing. The real HTTP adapters are covered separately by
+ * (NEXT_PUBLIC_OFFLINE_FORM_TEST=true): the request form sends nothing. The real HTTP adapters are covered separately by
  * playwright.http.config.ts against an intercepted fake API.
  * By default this uses the locally installed Microsoft Edge (no browser download). Set PW_CHANNEL=chrome to use Google
  * Chrome, or PW_CHANNEL=chromium after running `npx playwright install chromium`.
@@ -32,6 +32,6 @@ export default defineConfig({
     reuseExistingServer: false,
     timeout: 400_000,
     // Pinned so a developer's .env.local can never make this build talk to a real API.
-    env: { NEXT_PUBLIC_USE_MOCK_API: 'true', NEXT_PUBLIC_API_BASE_URL: 'http://api.stride.test/api/v1', SITE_URL: '', SITE_ENV: '' },
+    env: { NEXT_PUBLIC_OFFLINE_FORM_TEST: 'true', NEXT_PUBLIC_API_BASE_URL: 'http://api.stride.test/api/v1', SITE_URL: '', SITE_ENV: '' },
   },
 });

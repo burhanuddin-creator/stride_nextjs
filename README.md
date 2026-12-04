@@ -43,7 +43,6 @@ environment. **Do not create `.env.production`**: `next build` loads it automati
 | Variable | Exposed to the browser | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_API_BASE_URL` | yes (public URL only) | Laravel API base, e.g. `https://api.stridephysical.com/api/v1` |
-| `NEXT_PUBLIC_USE_MOCK_API` | yes | `true` (default) = demo adapter, nothing is sent; `false` = real API |
 | `NEXT_PUBLIC_API_TIMEOUT_MS` | yes | Request timeout (default 15000) |
 | `SITE_URL` | no (server/build only) | Canonical origin for canonical/OG URLs, sitemap and robots, e.g. `https://stridephysical.com`. Empty locally and on staging |
 | `SITE_ENV` | no (server/build only) | `staging` = staging notice + `noindex, nofollow` on every page |
@@ -53,15 +52,17 @@ Never put secrets in `NEXT_PUBLIC_` variables: they are inlined into the JavaScr
 
 | Target | Values |
 | --- | --- |
-| Local | defaults (mock API, no `SITE_URL`) |
-| Staging | `NEXT_PUBLIC_USE_MOCK_API=false`, `NEXT_PUBLIC_API_BASE_URL=https://api-staging.stridephysical.com/api/v1`, `SITE_ENV=staging` |
-| Production | `NEXT_PUBLIC_USE_MOCK_API=false`, `NEXT_PUBLIC_API_BASE_URL=https://api.stridephysical.com/api/v1`, `SITE_URL=https://stridephysical.com` |
+| Local | Local Laravel at `http://localhost:8000/api/v1` |
+| Staging | `NEXT_PUBLIC_API_BASE_URL=https://api-staging.stridephysical.com/api/v1`, `SITE_ENV=staging` |
+| Production | `NEXT_PUBLIC_API_BASE_URL=https://api.stridephysical.com/api/v1`, `SITE_URL=https://stridephysical.com` |
+
+Forms use the HTTP API. Without an explicit API base, the public clinic domain uses the production API, localhost uses local Laravel, and other hosts use their own `/api/v1`. Set the API base explicitly for preview and staging deployments with a separate backend. The old `NEXT_PUBLIC_USE_MOCK_API` setting no longer enables demonstrations.
 
 ## Commands
 
 ```bash
 npm ci
-npm run dev          # http://localhost:3000 (mock API)
+npm run dev          # http://localhost:3000 (local Laravel API)
 npm run check        # typecheck, lint, unit tests, production build
 npm run test:e2e     # Playwright: builds in demo mode and runs against next start (installed Edge)
 npm run test:e2e:http   # Playwright: real HTTP adapters against an intercepted fake API (nothing is sent)

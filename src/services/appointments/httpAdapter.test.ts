@@ -41,6 +41,13 @@ describe('HTTP appointment adapter', () => {
     expect(JSON.parse(String(init?.body))).toEqual(payload);
   });
 
+  it('does not confirm receipt for an HTML fallback page', async () => {
+    const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(new Response('<html></html>', {
+      status: 200, headers: { 'Content-Type': 'text/html; charset=utf-8' },
+    }));
+    expect(await service(fetchImpl).submit(payload)).toMatchObject({ ok: false, kind: 'server' });
+  });
+
   it('sends the Idempotency-Key header when one is supplied', async () => {
     const fetchImpl = vi.fn<typeof fetch>().mockResolvedValue(json(201, { data: { reference: 'REQ-1' } }));
     await service(fetchImpl).submit(payload, { idempotencyKey: KEY });

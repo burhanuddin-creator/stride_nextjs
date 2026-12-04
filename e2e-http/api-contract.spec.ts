@@ -1,7 +1,7 @@
 import { expect, test, type Page, type Request, type Route } from '@playwright/test';
 
 /**
- * The real HTTP adapters (NEXT_PUBLIC_USE_MOCK_API=false) against an intercepted API. The build points at
+ * The real HTTP adapters against an intercepted API. The build points at
  * http://api.stride.test/api/v1 — a reserved .test host that never resolves — and every request to it is answered
  * here, so no patient is created, no appointment is booked and no email is sent. Any other outside request is aborted
  * and fails the test (except the Google Maps embed, which is only blocked).
@@ -41,6 +41,27 @@ async function fillRequestForm(page: Page) {
   await page.getByRole('textbox', { name: /^Phone/ }).fill('(630) 555-0123');
   await page.getByLabel(/Brief notes/).fill('General question');
 }
+
+test('patient-facing forms and information panels have no demo or review copy', async ({ page }) => {
+  await interceptApi(page, {
+    'GET /appointment-config': (route) => route.fulfill({ json: { data: { email_verification_required: true } } }),
+    'GET /scheduling/config': (route) => route.fulfill({ json: { data: { available: false } } }),
+  });
+  const reviewCopy = /\bdemo\b|review build|sample times only|pending approval|replace this draft/i;
+  await page.goto('/contact');
+  await expect(page.getByRole('button', { name: 'Send My Request', exact: true })).toBeVisible();
+  await expect(page.locator('body')).not.toContainText(reviewCopy);
+  for (const name of ['Privacy', 'Accessibility']) {
+    await page.getByRole('contentinfo').getByRole('button', { name, exact: true }).click();
+    const dialog = page.getByRole('dialog', { name, exact: true });
+    await expect(dialog).toBeVisible();
+    await expect(dialog).not.toContainText(reviewCopy);
+    await dialog.getByRole('button', { name: 'Close', exact: true }).last().click();
+  }
+  await page.goto('/contact/schedule-appointment');
+  await expect(page.getByRole('link', { name: 'Use the Request Form' })).toBeVisible();
+  await expect(page.locator('body')).not.toContainText(reviewCopy);
+});
 
 test('Contact request form posts the payload to POST /appointment-requests with an Idempotency-Key', async ({ page }) => {
   const api = await interceptApi(page, {

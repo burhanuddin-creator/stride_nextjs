@@ -7,6 +7,7 @@ import { ARTICLE_BY_SLUG, isArticleSlug, RESOURCE_PAGES } from '../data/resource
 import { SERVICE_DETAILS } from '../data/serviceDetails';
 import { isServiceSlug } from '../data/services';
 import type { PageMeta } from './head';
+import { backPainPageCopy, contactPageCopy, servicePageCopy } from '../data/priorityPages';
 
 export const STATIC_META = {
   '/': {},
@@ -30,10 +31,7 @@ export const STATIC_META = {
     title: 'Meet Dr. Arva Gadly',
     description: 'Get to know Dr. Arva Gadly, PT, DPT, DN — the physical therapist behind Stride’s approach to personal, practical care.',
   },
-  '/contact': {
-    title: 'Contact Stride',
-    description: 'Contact Stride Physical Therapy & Wellness in Westmont, IL: request an evaluation, ask a question, or plan your visit.',
-  },
+  '/contact': contactPageCopy,
   '/contact/schedule-appointment': {
     title: 'Schedule an Appointment',
     description: 'Book an Initial Evaluation with Stride Physical Therapy & Wellness online: choose a time and enter your details.',
@@ -49,12 +47,14 @@ export const NOT_FOUND_META: PageMeta = {
 
 export function serviceMeta(slug: string): PageMeta | null {
   if (!isServiceSlug(slug)) return null;
+  if (servicePageCopy[slug]) return servicePageCopy[slug];
   const service = SERVICE_DETAILS[slug];
   return { title: service.title, description: service.heroText };
 }
 
 export function conditionMeta(slug: string): PageMeta | null {
   if (!isConditionSlug(slug)) return null;
+  if (slug === 'back-pain-sciatica') return backPainPageCopy;
   const condition = CONDITION_BY_SLUG[slug];
   return { title: condition.name, description: condition.heroText };
 }

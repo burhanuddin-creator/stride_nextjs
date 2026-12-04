@@ -6,12 +6,18 @@ import { SERVICE_CONTENT } from '../src/data/generated/serviceContent';
 const exact = (text: string) => new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`);
 
 /** Home + the client package's 40 pages (handoff/PAGE_INVENTORY.csv) at their React routes. */
+const localHeadings: Record<string, string> = {
+  'dry-needling': 'Dry Needling in Westmont, IL',
+  'vestibular-therapy': 'Vestibular Therapy in Westmont, IL',
+  'back-pain-sciatica': 'Physical Therapy for Back Pain and Sciatica in Westmont',
+};
+
 const routes = [
-  { path: '/', h1: exact('Guiding every Stride with care.') },
+  { path: '/', h1: exact('Physical Therapy in Westmont, IL') },
   { path: '/services', h1: exact('Services') },
-  ...SERVICE_CONTENT.map((s) => ({ path: `/services/${s.slug}`, h1: exact(s.title) })),
+  ...SERVICE_CONTENT.map((s) => ({ path: `/services/${s.slug}`, h1: exact(localHeadings[s.slug] ?? s.title) })),
   { path: '/what-we-treat', h1: exact('What We Treat') },
-  ...CONDITION_CONTENT.map((c) => ({ path: `/what-we-treat/${c.slug}`, h1: exact(c.title) })),
+  ...CONDITION_CONTENT.map((c) => ({ path: `/what-we-treat/${c.slug}`, h1: exact(localHeadings[c.slug] ?? c.title) })),
   { path: '/patient-resources', h1: exact('Patient Resources') },
   { path: '/patient-resources/first-visit', h1: exact('Your First Visit') },
   { path: '/patient-resources/insurance-payment', h1: exact('Insurance & Payment') },
@@ -21,7 +27,7 @@ const routes = [
   ...EDUCATION_ARTICLES.map((a) => ({ path: `/patient-resources/${a.slug}`, h1: exact(a.title) })),
   { path: '/about', h1: exact('Our Story') },
   { path: '/about/meet-dr-gadly', h1: exact('Meet Dr. Arva Gadly, PT, DPT, DN') },
-  { path: '/contact', h1: exact('Contact Stride') },
+  { path: '/contact', h1: exact('Contact Stride Physical Therapy in Westmont') },
 ];
 
 /**
@@ -135,7 +141,7 @@ test('Contact Stride on a condition page opens the Contact page', async ({ page 
   await page.goto('/what-we-treat/arthritis');
   await page.getByRole('main').getByRole('link', { name: 'Contact Stride' }).first().click();
   await expect(page).toHaveURL(/\/contact$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contact Stride');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contact Stride Physical Therapy in Westmont');
 });
 
 test('header: "Schedule an Appointment" opens online booking on desktop and mobile', async ({ page }, testInfo) => {
@@ -263,7 +269,7 @@ test('the logo goes to Home', async ({ page }) => {
   await page.goto('/patient-resources/faqs');
   await page.getByRole('banner').getByRole('link', { name: /Home/ }).click();
   await expect(page).toHaveURL(/\/$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText(exact('Guiding every Stride with care.'));
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(exact('Physical Therapy in Westmont, IL'));
 });
 
 test('body explorer and quiz work by keyboard', async ({ page }) => {
@@ -679,7 +685,7 @@ test('Home hero slider: welcome first, poster second, accessible controls, no mo
     const poster = page.locator('[aria-roledescription="slide"]').nth(1);
 
     // Initial HTML: the welcome slide (with the only h1) is shown; the poster slide is inert.
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Guiding every Stride with care.');
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Physical Therapy in Westmont, IL');
     await expect(poster).toHaveAttribute('inert', '');
     // Reduced motion: no auto-advance, and the button offers to start rotation.
     await expect(slider.getByRole('button', { name: 'Start slide rotation' })).toBeVisible();

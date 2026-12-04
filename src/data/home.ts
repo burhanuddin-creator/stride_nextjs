@@ -27,7 +27,7 @@ export const HOME_ACTIVITY_TABS: readonly ActivityTab[] = [
     image: 'condition-back-pain-sciatica-v2',
     alt: 'A man pauses beside a laundry basket with a hand at his lower back.',
     links: [
-      { label: 'Back & Sciatica', slug: 'back-pain-sciatica' },
+      { label: 'Back Pain & Sciatica', slug: 'back-pain-sciatica' },
       { label: 'Neck', slug: 'neck-pain' },
       { label: 'Hip', slug: 'hip-pain' },
     ],
@@ -139,5 +139,5 @@ export const HOME_FAQS: readonly { question: string; answer: string; link: { lab
 /** Home hero: the package's final clinic view (generated illustration; R and D counters corrected). */
 export const HOME_HERO = {
   image: 'home-hero-clinic-logo-v2',
-  alt: 'Illustrative sunlit Stride clinic interior with the approved teal, clay, and sand logo on the wall above a treatment table.',
+  alt: 'Illustration of a sunlit treatment room with the Stride logo above a therapy table.',
 } as const satisfies { image: MediaId; alt: string };

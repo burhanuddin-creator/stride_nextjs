@@ -1,13 +1,16 @@
 import { notFound } from 'next/navigation';
 import { CONDITION_BY_SLUG, isConditionSlug, WHAT_WE_TREAT_HREF } from '../../data/conditions';
 import { media } from '../../data/media';
-import { CONTACT_HREF } from '../../utils/links';
+import { backPainPageCopy } from '../../data/priorityPages';
+import { serviceHref } from '../../data/services';
+import { conditionContactHref, CONTACT_HREF } from '../../utils/links';
 import { AppointmentBanner, ArrowColumns, Band, RuledColumns, SectionIntro } from '../../components/blocks/Blocks';
 import { DisclosureList } from '../../components/blocks/Disclosure';
 import { TealHero } from '../../components/blocks/TealHero';
 import { ButtonLink } from '../../components/ui/Button';
 import { Eyebrow } from '../../components/ui/Eyebrow';
 import { Photo } from '../../components/ui/Photo';
+import { TextLink } from '../../components/ui/TextLink';
 import styles from './ConditionPage.module.css';
 
 /**
@@ -18,18 +21,20 @@ export default function ConditionPage({ slug }: { slug: string }) {
   const condition = isConditionSlug(slug) ? CONDITION_BY_SLUG[slug] : undefined;
   if (!condition) notFound();
 
-
+  const isBackPain = condition.slug === 'back-pain-sciatica';
+  const appointmentLink = isBackPain ? conditionContactHref(condition.slug) : CONTACT_HREF;
+  const appointmentLabel = isBackPain ? 'Request an Evaluation' : 'Contact Stride';
   return (
     <>
       <TealHero
         crumbs={[{ label: 'Home', to: '/' }, { label: 'What We Treat', to: WHAT_WE_TREAT_HREF }, { label: condition.name }]}
-        title={condition.name}
+        title={isBackPain ? backPainPageCopy.heading : condition.name}
         tagline={condition.tagline}
         text={condition.heroText}
         actions={
           <>
-            <ButtonLink to={CONTACT_HREF} variant="clay">
-              Contact Stride
+            <ButtonLink to={appointmentLink} variant="clay">
+              {appointmentLabel}
             </ButtonLink>
             <ButtonLink to={WHAT_WE_TREAT_HREF} variant="ghost" arrow={false}>
               Explore All Treatment Areas
@@ -66,6 +71,7 @@ export default function ConditionPage({ slug }: { slug: string }) {
         <div className="container">
           <SectionIntro id="condition-help" eyebrow={condition.help.eyebrow} title={condition.help.heading} intro={condition.help.intro} />
           <RuledColumns numbered items={condition.help.items} />
+          {isBackPain && <TextLink to={serviceHref('physical-therapy')}>What to expect from physical therapy at Stride</TextLink>}
         </div>
       </Band>
 
@@ -79,10 +85,10 @@ export default function ConditionPage({ slug }: { slug: string }) {
       <AppointmentBanner
         title={condition.appointment.heading}
         text={condition.appointment.text}
-        image={media(condition.appointment.image, condition.appointment.alt)}
+        image={media(condition.appointment.image, isBackPain ? backPainPageCopy.appointmentAlt : condition.appointment.alt)}
         action={
-          <ButtonLink to={CONTACT_HREF} variant="clay">
-            Contact Stride
+          <ButtonLink to={appointmentLink} variant="clay">
+            {appointmentLabel}
           </ButtonLink>
         }
       />

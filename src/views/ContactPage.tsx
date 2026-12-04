@@ -1,5 +1,7 @@
+import Link from 'next/link';
 import { addressCityLine, directionsUrl, emailHref, faxDisplay, mapEmbedUrl, mapSearchUrl, phoneDisplay, phoneHref, site } from '../config/site';
 import { resourceHref } from '../data/resources';
+import { contactPageCopy } from '../data/priorityPages';
 import { CONTACT_FORM_ID, SCHEDULE_APPOINTMENT_PATH } from '../utils/links';
 import { Band, CenteredCta } from '../components/blocks/Blocks';
 import { DisclosureList } from '../components/blocks/Disclosure';
@@ -20,19 +22,18 @@ export default function ContactPage() {
     <>
       <TealHero
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Contact' }]}
-        title="Contact Stride"
-        tagline="Let’s talk about your next step."
-        text="Ready to get started, or have a question first? Find the information you need to connect with our clinic."
+        title={contactPageCopy.heading}
+        text={<>Call <a href={phoneHref}>{site.phone}</a> with a question, request an evaluation, or find directions to our clinic on Fairview Avenue.</>}
         actions={
           <>
             <ButtonLink to={`#${CONTACT_FORM_ID}`} variant="clay">
-              Contact Stride
+              Request an Evaluation
             </ButtonLink>
             <ButtonLink to={SCHEDULE_APPOINTMENT_PATH} variant="light">
               Schedule an Appointment
             </ButtonLink>
             <ButtonLink to="#visit-clinic" variant="ghost" arrow={false}>
-              Plan Your Visit <span aria-hidden="true">↓</span>
+              Clinic Directions <span aria-hidden="true">↓</span>
             </ButtonLink>
           </>
         }
@@ -42,10 +43,10 @@ export default function ContactPage() {
         <div className={`container ${styles.layout}`}>
           <div id="contact-details" className={styles.details}>
             <Eyebrow>We’re here to help</Eyebrow>
-            <h2 className={styles.title}>A conversation is a good place to start.</h2>
+            <h2 className={styles.title}>Clinic address, phone and hours</h2>
             <p className={styles.lead}>
-              Ask about an evaluation, scheduling, or payment options. If you are not sure which service to choose, tell us you would like help getting
-              started.
+              Call with questions about scheduling or choosing a service. Before your first visit, check
+              our <Link href={resourceHref('insurance-payment')}>insurance and self-pay guide</Link> for questions to ask about coverage and costs.
             </p>
             <dl className={styles.info}>
               <div>
@@ -94,11 +95,10 @@ export default function ContactPage() {
           <section id={CONTACT_FORM_ID} className={styles.formPanel} aria-labelledby="form-title">
             <Eyebrow>Your first step</Eyebrow>
             <h2 id="form-title" className={styles.title}>
-              Contact Stride.
+              Request a physical therapy evaluation
             </h2>
             <p className={styles.formIntro}>
-              Share your contact preferences so the team can follow up about scheduling. An appointment is confirmed only after you receive confirmation from
-              the clinic.
+              Tell us how to reach you. The clinic will follow up to confirm your appointment date and time.
             </p>
             <ContactAppointmentForm />
           </section>
@@ -110,10 +110,10 @@ export default function ContactPage() {
           <div>
             <Eyebrow>Find your way to Stride</Eyebrow>
             <h2 id="visit-title" className={styles.title}>
-              Plan a comfortable arrival.
+              Directions to our Westmont clinic
             </h2>
             <p className={styles.lead}>
-              We’re located at 1131 Fairview Ave in Westmont. Use the directions link to plan your route, and check your appointment confirmation for arrival
+              We’re located at {site.address.street} in {site.address.city}. Use the directions link to plan your route, and check your appointment confirmation for arrival
               instructions.
             </p>
             <p className={styles.lead}>Ask the team about parking, the entrance, or accessibility needs before your visit so you can plan ahead.</p>

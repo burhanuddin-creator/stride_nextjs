@@ -13,9 +13,10 @@ import {
 import { WHAT_WE_TREAT_HREF } from '../data/conditions';
 import { HOME_ACTIVITY_TABS, HOME_DIFFERENCE, HOME_FAQS, HOME_FEATURED_SERVICES, HOME_HERO } from '../data/home';
 import { media } from '../data/media';
+import { homePageCopy } from '../data/priorityPages';
 import { PATIENT_RESOURCES_HREF, resourceHref } from '../data/resources';
 import { SERVICES_INDEX_HREF, serviceHref } from '../data/services';
-import { ABOUT_HREF, CONTACT_HREF } from '../utils/links';
+import { ABOUT_HREF, CONTACT_HREF, FOUNDER_HREF } from '../utils/links';
 import { TealHero } from '../components/blocks/TealHero';
 import { ActivityTabs } from '../components/home/ActivityTabs';
 import { HomeActionsFlag } from '../components/home/HomeActionsFlag';
@@ -56,12 +57,12 @@ export default function HomePage() {
         label="Welcome to Stride"
         slides={[
           {
-            label: 'Guiding every Stride with care',
+            label: homePageCopy.heading,
             content: (
               <TealHero
                 crumbs={[{ label: 'Home' }]}
-                title="Guiding every Stride with care."
-                tagline="Personalized physical therapy in Westmont."
+                title={homePageCopy.heading}
+                tagline="Guiding every Stride with care."
                 text="Care to help you move more comfortably, build confidence, and return to the activities that matter to you."
                 image={media(HOME_HERO.image, HOME_HERO.alt)}
                 imagePosition="60% center"
@@ -149,7 +150,8 @@ export default function HomePage() {
               to know you.
             </h2>
             <p className={styles.headText}>
-              Your history, your routines, and your reasons for wanting to move more comfortably all belong in the conversation.
+              At Stride, <Link href={FOUNDER_HREF}>{site.founder.fullTitle}</Link> starts with the activities that matter to you. Tell her what
+              feels difficult and what you want to get back to.
             </p>
             <HomeTextLink to={ABOUT_HREF}>Our reason for starting Stride</HomeTextLink>
           </div>
@@ -171,7 +173,7 @@ export default function HomePage() {
             <div>
               <Eyebrow>Ways we can support you</Eyebrow>
               <h2 id="home-services-title" className={styles.h2}>
-                Different needs. <br className={styles.br} />A personal plan.
+                Physical therapy services
               </h2>
             </div>
             <p className={styles.headText}>
@@ -197,7 +199,7 @@ export default function HomePage() {
             <ButtonLink to={SERVICES_INDEX_HREF} variant="outline">
               Explore All 12 Services
             </ButtonLink>
-            <p>Including manual therapy, dry needling, cupping, gait analysis, and more.</p>
+            <p>Other services include <Link href={serviceHref('dry-needling')}>dry needling</Link>, manual therapy, cupping and gait analysis.</p>
           </div>
         </div>
       </section>
@@ -245,8 +247,7 @@ export default function HomePage() {
           <div>
             <Eyebrow>Find your way to Stride</Eyebrow>
             <h2 id="home-location-title" className={styles.h2}>
-              Care close <br className={styles.br} />
-              to your everyday.
+              Find our Westmont clinic
             </h2>
             <address className={styles.address}>
               {site.name}
