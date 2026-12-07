@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { addressCityLine, emailHref, faxDisplay, phoneDisplay, phoneHref, site } from '../../config/site';
 import { footerLinkGroups } from '../../data/navigation';
 import { LegalLink } from '../ui/LegalDialog';
-import logoLight from '../../assets/brand/logo-lockup-light.png';
+import logoLight from '../../assets/brand/logo-lockup-light.webp';
 import styles from './SiteFooter.module.css';
 
 /** One footer on every page (client developer package footer content in the site's style). */
@@ -13,7 +13,7 @@ export function SiteFooter() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.brandBlock}>
           <Link href="/" className={styles.logo}>
-            <img src={logoLight.src} alt="Stride Physical Therapy & Wellness — Home" width={758} height={240} />
+            <img loading="lazy" src={logoLight.src} alt="Stride Physical Therapy & Wellness — Home" width={758} height={240} />
           </Link>
           <p className={styles.tagline}>Physical Therapy &amp; Wellness</p>
         </div>

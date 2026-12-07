@@ -44,7 +44,7 @@ export const emailHref = `mailto:${site.email}`;
 
 /** Opens turn-by-turn directions in a new tab (fallback for the embedded map). */
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addressLine)}`;
-/** Larger map view in a new tab. */
-export const mapSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressLine)}`;
+/** Open the clinic's Google Business Profile from either location map. */
+export const mapSearchUrl = 'https://www.google.com/maps?cid=15004798448100062203';
 /** Embedded map on the Contact page (loaded lazily, only on that page). */
 export const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(addressLine)}&z=15&output=embed`;

@@ -9,7 +9,7 @@ import { MobileNavGroup, NavDropdown } from './NavDropdown';
 import { NavLink } from './NavLink';
 import { SCHEDULE_APPOINTMENT_PATH } from '../../utils/links';
 import { ButtonLink } from '../ui/Button';
-import logo from '../../assets/brand/logo-lockup.png';
+import logo from '../../assets/brand/logo-lockup.webp';
 import styles from './SiteHeader.module.css';
 
 export function SiteHeader() {

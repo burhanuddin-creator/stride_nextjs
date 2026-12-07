@@ -70,15 +70,15 @@ interface Props {
 export function TealHero({ crumbs, title, tagline, text, actions, image, imagePosition, mobileImage = 'above', aside, fill, compactMobile }: Props) {
   const below = mobileImage === 'below';
   // The photo is absolutely positioned on desktop, so its place in the markup only matters once the hero stacks:
-  // there it also gives text-first reading order when it comes after the copy. When it is hidden on small screens,
-  // `sizes` lets those screens fetch only the smallest candidate.
+  // there it also gives text-first reading order when it comes after the copy.
   const media = image && (
     <div className={styles.media}>
       <Photo
         image={image}
         position={imagePosition}
         priority
-        sizes={compactMobile ? '(min-width: 900px) 58vw, 1px' : '(min-width: 900px) 58vw, 100vw'}
+        sizes="(min-width: 900px) 58vw, 100vw"
+        hiddenWhen={compactMobile ? '(max-width: 899px)' : undefined}
         className={styles.photo}
       />
     </div>

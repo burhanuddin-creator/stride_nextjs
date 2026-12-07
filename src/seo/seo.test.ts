@@ -97,7 +97,8 @@ describe('clinic structured data', () => {
     const data = clinicStructuredData(SITE);
     expect(data).toMatchObject({
       '@context': 'https://schema.org',
-      '@type': 'Physiotherapy',
+      '@type': 'MedicalClinic',
+      medicalSpecialty: { '@id': 'https://schema.org/Physiotherapy' },
       name: site.name,
       url: `${SITE}/`,
       telephone: '+1-630-828-3322',

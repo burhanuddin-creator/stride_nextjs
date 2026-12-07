@@ -11,9 +11,11 @@ interface Props {
   sizes?: string;
   /** Above-the-fold image: load eagerly with high fetch priority instead of lazily. */
   priority?: boolean;
+  /** Media query where the layout hides this photo. Skip its network request there. */
+  hiddenWhen?: string;
 }
 
-export function Photo({ image, className, imgClassName, position, sizes = '100vw', priority }: Props) {
+export function Photo({ image, className, imgClassName, position, sizes = '100vw', priority, hiddenWhen }: Props) {
   const objectPosition = position ?? image.position;
   const img = (
     <img
@@ -31,9 +33,10 @@ export function Photo({ image, className, imgClassName, position, sizes = '100vw
 
   return (
     <figure className={[styles.figure, className].filter(Boolean).join(' ')}>
-      {image.webpSrcSet ? (
+      {image.webpSrcSet || hiddenWhen ? (
         <picture className={styles.picture}>
-          <source type="image/webp" srcSet={image.webpSrcSet} sizes={sizes} />
+          {hiddenWhen && <source media={hiddenWhen} srcSet="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==" />}
+          {image.webpSrcSet && <source type="image/webp" srcSet={image.webpSrcSet} sizes={sizes} />}
           {img}
         </picture>
       ) : (

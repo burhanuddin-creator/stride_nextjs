@@ -49,7 +49,8 @@ async function checkPage(path, { indexable }) {
   if (jsonLd.length !== 1) fail(`${path}: ${jsonLd.length} clinic JSON-LD blocks`);
   else {
     const data = JSON.parse(jsonLd[0]);
-    if (data['@type'] !== 'Physiotherapy') fail(`${path}: JSON-LD @type ${data['@type']}`);
+    if (data['@type'] !== 'MedicalClinic') fail(`${path}: JSON-LD @type ${data['@type']}`);
+    if (data.medicalSpecialty?.['@id'] !== 'https://schema.org/Physiotherapy') fail(`${path}: missing physiotherapy specialty`);
     if (siteUrl && data.url !== `${siteUrl}/`) fail(`${path}: JSON-LD url ${data.url}`);
   }
 

@@ -2,7 +2,7 @@ import { site } from '../config/site';
 import { SOCIAL_IMAGE } from './head';
 
 /**
- * Clinic JSON-LD (Schema.org Physiotherapy — a MedicalBusiness/LocalBusiness subtype) built only from the confirmed
+ * MedicalClinic JSON-LD with the physiotherapy specialty built only from the confirmed
  * shared configuration (src/config/site.ts) and matching what the footer and Contact page show. Deliberately absent:
  * reviews, ratings, price ranges, insurers, social profiles, staff credentials and geo coordinates (none confirmed).
  *
@@ -45,7 +45,8 @@ const e164ish = (phone: string) => {
 export function clinicStructuredData(siteUrl: string) {
   return {
     '@context': 'https://schema.org',
-    '@type': 'Physiotherapy',
+    '@type': 'MedicalClinic',
+    medicalSpecialty: { '@id': 'https://schema.org/Physiotherapy' },
     ...(siteUrl ? { '@id': `${siteUrl}/#clinic`, url: `${siteUrl}/`, image: `${siteUrl}${SOCIAL_IMAGE.path}`, logo: `${siteUrl}${SOCIAL_IMAGE.path}` } : {}),
     name: site.name,
     telephone: e164ish(site.phone),
