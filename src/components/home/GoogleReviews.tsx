@@ -5,7 +5,6 @@ import { ChevronLeft, ChevronRight, Star } from 'lucide-react';
 import { env } from '../../config/env';
 import { fetchGoogleReviews, initials, type GoogleReview, type GoogleReviewsData } from '../../services/googleReviews';
 import { ButtonAnchor } from '../ui/Button';
-import { Eyebrow } from '../ui/Eyebrow';
 import styles from './GoogleReviews.module.css';
 
 /**
@@ -61,21 +60,16 @@ export function GoogleReviews() {
 const plural = (n: number, word: string) => `${n.toLocaleString('en-US')} ${word}${n === 1 ? '' : 's'}`;
 
 function ReviewsSection({ data }: { data: GoogleReviewsData }) {
-  const { place, reviews, orderNotice } = data;
-  const allReviewsUri = place.reviewsUri ?? place.googleMapsUri;
-  const hasSummary = place.rating !== null || place.userRatingCount !== null;
+  const { place, reviews, order, orderNotice } = data;
 
   return (
     <section className={styles.section} aria-labelledby="google-reviews-title" id="google-reviews">
       <div className="container">
         <div className={styles.head}>
-          <div>
-            <Eyebrow>Google reviews</Eyebrow>
-            <h2 id="google-reviews-title" className={styles.title}>
-              What Our Patients Say
-            </h2>
-          </div>
-          {hasSummary && (
+          <h2 id="google-reviews-title" className={styles.title}>
+            Happy Clients
+          </h2>
+          <div className={styles.headSide}>
             <div className={styles.summary}>
               {place.rating !== null && (
                 <p className={styles.average}>
@@ -85,37 +79,26 @@ function ReviewsSection({ data }: { data: GoogleReviewsData }) {
                 </p>
               )}
               {place.userRatingCount !== null && <p className={styles.count}>Based on {plural(place.userRatingCount, 'Google review')}</p>}
+              {/* Required by Google: the "Google Maps" attribution (exact text, never translated or wrapped) and a
+                  notice of how the reviews are ordered. Kept to one small line. */}
+              <p className={styles.source}>
+                <span translate="no" className={styles.gmp}>
+                  Google Maps
+                </span>
+                <span aria-hidden="true"> · </span>
+                <span>{order === 'relevance' ? 'Sorted by relevance' : orderNotice}</span>
+              </p>
             </div>
-          )}
+            {place.writeAReviewUri && (
+              <ButtonAnchor href={place.writeAReviewUri} size="sm" arrow={false}>
+                Review Us on Google <span aria-hidden="true">↗</span>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </ButtonAnchor>
+            )}
+          </div>
         </div>
 
         <ReviewTrack reviews={reviews} />
-
-        <div className={styles.foot}>
-          <p className={styles.attribution}>
-            {/* Google's attribution: exact text, never translated, restyled or wrapped. */}
-            <span translate="no" className={styles.gmp}>
-              Google Maps
-            </span>
-            <span className={styles.notice}>{orderNotice}</span>
-          </p>
-          {(allReviewsUri || place.writeAReviewUri) && (
-            <div className={styles.actions}>
-              {allReviewsUri && (
-                <ButtonAnchor href={allReviewsUri} variant="outline" arrow={false}>
-                  Read All Reviews <span aria-hidden="true">↗</span>
-                  <span className="visually-hidden"> on Google Maps (opens in a new tab)</span>
-                </ButtonAnchor>
-              )}
-              {place.writeAReviewUri && (
-                <ButtonAnchor href={place.writeAReviewUri} arrow={false}>
-                  Review Us on Google <span aria-hidden="true">↗</span>
-                  <span className="visually-hidden"> (opens in a new tab)</span>
-                </ButtonAnchor>
-              )}
-            </div>
-          )}
-        </div>
       </div>
     </section>
   );
@@ -243,8 +226,8 @@ function ReviewCard({ review }: { review: GoogleReview }) {
             className={styles.avatar}
             src={review.authorPhotoUri ?? undefined}
             alt=""
-            width={48}
-            height={48}
+            width={40}
+            height={40}
             loading="lazy"
             decoding="async"
             referrerPolicy="no-referrer"
@@ -273,14 +256,18 @@ function ReviewCard({ review }: { review: GoogleReview }) {
                 <span className="visually-hidden">Rated {review.rating} out of 5. </span>
               </>
             )}
-            {dateLabel &&
-              (review.publishTime ? (
+            {/* The date links to the review on Google Maps (Google requires access to each review's source). */}
+            <a href={review.googleMapsUri} target="_blank" rel="noopener noreferrer" className={styles.dateLink}>
+              {review.publishTime ? (
                 <time dateTime={review.publishTime} title={absoluteDate ?? undefined}>
                   {dateLabel}
                 </time>
               ) : (
-                <span>{dateLabel}</span>
-              ))}
+                <span>{dateLabel ?? 'On Google'}</span>
+              )}{' '}
+              <span className="visually-hidden">(view this review on Google Maps, opens in a new tab)</span>
+            </a>
+            {review.translated && <span>· Translated by Google</span>}
           </p>
         </div>
       </header>
@@ -301,18 +288,6 @@ function ReviewCard({ review }: { review: GoogleReview }) {
         </div>
       )}
 
-      <footer className={styles.cardFoot}>
-        {review.translated && <span className={styles.translated}>Translated by Google</span>}
-        <a href={review.googleMapsUri} target="_blank" rel="noopener noreferrer" className={styles.cardLink}>
-          View on Google Maps <span aria-hidden="true">↗</span>
-          <span className="visually-hidden"> (review by {review.authorName}, opens in a new tab)</span>
-        </a>
-        {review.flagContentUri && (
-          <a href={review.flagContentUri} target="_blank" rel="noopener noreferrer" className={styles.flagLink}>
-            Report<span className="visually-hidden"> review by {review.authorName} to Google (opens in a new tab)</span>
-          </a>
-        )}
-      </footer>
     </article>
   );
 }

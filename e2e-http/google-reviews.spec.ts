@@ -79,7 +79,7 @@ for (const [layout, width, height] of [
   expect(calls()).toBe(0); // not fetched until the section is near the viewport
   await scrollToReviews(page);
 
-  await expect(section(page).getByRole('heading', { level: 2, name: 'What Our Patients Say' })).toBeVisible();
+  await expect(section(page).getByRole('heading', { level: 2, name: 'Happy Clients' })).toBeVisible();
   await expect(section(page).getByText('5.0', { exact: true })).toBeVisible();
   await expect(section(page).getByText('Based on 2 Google reviews')).toBeVisible();
   await expect(cards(page)).toHaveCount(2);
@@ -88,8 +88,9 @@ for (const [layout, width, height] of [
   await expect(cards(page).nth(1).getByText('J', { exact: true })).toBeVisible(); // initials fallback
   await expect(cards(page).nth(0).locator('img')).toHaveJSProperty('complete', true);
   await expect(section(page).locator('[translate="no"]', { hasText: 'Google Maps' })).toBeVisible();
-  await expect(section(page).getByText('Reviews from Google Maps, in Google’s order of relevance.')).toBeVisible();
-  await expect(section(page).getByRole('link', { name: /Read All Reviews/ })).toHaveAttribute('href', 'https://www.google.com/maps/place//data=reviews');
+  await expect(section(page).getByText('Sorted by relevance')).toBeVisible();
+  await expect(section(page).getByRole('link', { name: /Read All Reviews|View on Google Maps|Report/ })).toHaveCount(0);
+  await expect(cards(page).nth(0).getByRole('link', { name: /1 weeks ago \(view this review on Google Maps/ })).toHaveAttribute('href', 'https://www.google.com/maps/reviews/data=1');
   await expect(section(page).getByRole('link', { name: /Review Us on Google/ })).toHaveAttribute('href', 'https://www.google.com/maps/place//data=write');
   expect((await page.locator('script[type="application/ld+json"]').allTextContents()).join('\n')).not.toMatch(/AggregateRating|"@type":\s*"Review"/);
   // Placed above the footer, after the location section.
@@ -191,7 +192,7 @@ for (const [label, status, json] of [
     await scrollToReviews(page);
     await expect.poll(calls).toBe(1);
     await expect(section(page)).toHaveCount(0);
-    await expect(page.getByText('What Our Patients Say')).toHaveCount(0);
+    await expect(page.getByText('Happy Clients')).toHaveCount(0);
     await expect(page.getByText(/Based on \d+ Google review/)).toHaveCount(0);
     await expect(page.getByRole('heading', { level: 2, name: 'Find our Westmont clinic' })).toBeVisible();
     await expect(page.getByRole('contentinfo')).toBeVisible();
@@ -201,6 +202,6 @@ for (const [label, status, json] of [
 
 test('no review content is in the server HTML (fetched fresh in the browser only)', async ({ request }) => {
   const html = await (await request.get('/')).text();
-  expect(html).not.toContain('What Our Patients Say');
+  expect(html).not.toContain('Happy Clients');
   expect(html).not.toContain('google-reviews');
 });

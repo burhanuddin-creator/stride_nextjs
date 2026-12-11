@@ -749,5 +749,5 @@ test('offline demo build never requests Google reviews and shows no reviews sect
   await page.waitForTimeout(500);
   expect(requests).toEqual([]);
   await expect(page.locator('#google-reviews')).toHaveCount(0);
-  await expect(page.getByText('What Our Patients Say')).toHaveCount(0);
+  await expect(page.getByText('Happy Clients')).toHaveCount(0);
 });

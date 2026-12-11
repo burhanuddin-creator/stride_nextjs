@@ -32,6 +32,8 @@ export interface GoogleReviewsData {
   };
   /** At most five, in the order Google returned them. */
   reviews: GoogleReview[];
+  /** How the backend ordered the reviews ("relevance" = Google's order). */
+  order: string | null;
   orderNotice: string;
 }
 
@@ -100,6 +102,7 @@ export function parseGoogleReviews(body: unknown): GoogleReviewsData | null {
       .map(parseReview)
       .filter((r): r is GoogleReview => r !== null)
       .slice(0, MAX_REVIEWS),
+    order: isRecord(attribution) ? text(attribution.order, 40) : null,
     orderNotice: (isRecord(attribution) && text(attribution.order_notice, 300)) || DEFAULT_ORDER_NOTICE,
   };
 }
