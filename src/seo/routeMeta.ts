@@ -17,7 +17,7 @@ export const STATIC_META = {
   },
   '/what-we-treat': {
     title: 'What We Treat',
-    description: 'Explore common areas of pain, stiffness, and movement difficulty treated at Stride Physical Therapy & Wellness in Westmont, IL.',
+    description: 'Explore common areas of pain, stiffness, and movement difficulty treated at Stride Physical Therapy in Westmont, IL.',
   },
   '/patient-resources': {
     title: 'Patient Resources',
@@ -34,7 +34,7 @@ export const STATIC_META = {
   '/contact': contactPageCopy,
   '/contact/schedule-appointment': {
     title: 'Schedule an Appointment',
-    description: 'Book an Initial Evaluation with Stride Physical Therapy & Wellness online: choose a time and enter your details.',
+    description: 'Book an Initial Evaluation with Stride Physical Therapy online: choose a time and enter your details.',
     noindex: true,
   },
 } as const satisfies Record<string, PageMeta>;

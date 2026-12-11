@@ -13,9 +13,9 @@ export function SiteFooter() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.brandBlock}>
           <Link href="/" className={styles.logo}>
-            <img loading="lazy" src={logoLight.src} alt="Stride Physical Therapy & Wellness — Home" width={758} height={240} />
+            <img loading="lazy" src={logoLight.src} alt="Stride Physical Therapy — Home" width={758} height={240} />
           </Link>
-          <p className={styles.tagline}>Physical Therapy &amp; Wellness</p>
+          <p className={styles.tagline}>Physical Therapy</p>
         </div>
         <address className={styles.contactBlock}>
           <span>{site.address.street}</span>

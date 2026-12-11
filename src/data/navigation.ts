@@ -47,8 +47,8 @@ export const patientResourcesNav: NavGroup = {
   children: RESOURCE_PAGES.map((page) => ({ label: page.title, to: resourceHref(page.slug) })),
 };
 
-/** Primary navigation (client developer package header): About ▾ | Services ▾ | What We Treat ▾ | Patient Resources ▾ | Contact. */
-export const primaryNav: (NavItem | NavGroup)[] = [aboutNav, servicesNav, whatWeTreatNav, patientResourcesNav, { label: 'Contact', to: CONTACT_HREF }];
+/** Primary navigation (header): About ▾ | Services ▾ | What We Treat ▾ | Patient Resources ▾ | Contact Us. */
+export const primaryNav: (NavItem | NavGroup)[] = [aboutNav, servicesNav, whatWeTreatNav, patientResourcesNav, { label: 'Contact Us', to: CONTACT_HREF }];
 
 /** Footer links (client developer package footer). */
 export const footerLinkGroups: NavItem[][] = [

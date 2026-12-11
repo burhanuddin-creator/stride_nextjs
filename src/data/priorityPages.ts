@@ -6,7 +6,7 @@ import type { ServiceSlug } from './services';
 // condition names still identify the same entries in navigation, breadcrumbs and appointment forms.
 export const homePageCopy = {
   heading: 'Physical Therapy in Westmont, IL',
-  absoluteTitle: 'Physical Therapy in Westmont, IL | Stride Physical Therapy & Wellness',
+  absoluteTitle: 'Physical Therapy in Westmont, IL | Stride Physical Therapy',
   description: 'Explore physical therapy at Stride in Westmont, IL. Find care for back pain, dizziness or sports injuries and learn what to expect at your first evaluation.',
 };
 

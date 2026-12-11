@@ -755,7 +755,7 @@ export function SchedulingForm({ service = schedulingService }: Props) {
             onChange={(e) => update({ consent: e.target.checked })}
           />
           <label htmlFor={id('consent')}>
-            I agree that Stride Physical Therapy &amp; Wellness may send the details above to SPRY, the practice-management system
+            I agree that Stride Physical Therapy may send the details above to SPRY, the practice-management system
             the clinic uses, to create my patient profile and book this appointment.{' '}
             <span className={styles.star} aria-hidden="true">*</span>
           </label>
@@ -916,7 +916,7 @@ export function SchedulingForm({ service = schedulingService }: Props) {
             {providerOpen && (
               <dd id={id('provider')} className={own.providerPanel}>
                 {config.providerName} is the provider who sees new patients for an {config.appointmentType} booked online at Stride
-                Physical Therapy &amp; Wellness, {addressLine}.
+                Physical Therapy, {addressLine}.
               </dd>
             )}
           </div>

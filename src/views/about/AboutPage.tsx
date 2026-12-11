@@ -96,7 +96,7 @@ export default function AboutPage() {
       <Band labelledBy="founder-title">
         <div className={`container ${styles.doctor}`}>
           <Photo
-            image={portrait('Dr. Arva Gadly, founder of Stride Physical Therapy & Wellness')}
+            image={portrait('Dr. Arva Gadly, founder of Stride Physical Therapy')}
             className={styles.portrait}
             sizes="(min-width: 900px) 34vw, 400px"
           />
@@ -145,7 +145,7 @@ export default function AboutPage() {
               STRIDE
             </p>
             <p>
-              <span className="visually-hidden">Stride </span>Physical Therapy &amp; Wellness
+              <span className="visually-hidden">Stride </span>Physical Therapy
             </p>
             <div className={styles.rule} />
             <p>

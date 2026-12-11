@@ -42,7 +42,7 @@ export function isMediaId(value: string): value is MediaId {
 }
 
 /** The portrait of Dr. Arva Gadly, with crops that keep her face and head comfortably in view. */
-export function portrait(alt = 'Dr. Arva Gadly, founder of Stride Physical Therapy & Wellness', position = '50% 22%'): SiteImage {
+export function portrait(alt = 'Dr. Arva Gadly, founder of Stride Physical Therapy', position = '50% 22%'): SiteImage {
   return media(PORTRAIT_ID, alt, position);
 }
 

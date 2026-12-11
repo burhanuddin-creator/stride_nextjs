@@ -42,7 +42,7 @@ export function SiteHeader() {
       <div className={`container ${styles.inner}`}>
         <Link href="/" className={styles.logo}>
           {/* The link is named by the logo's alt text, so crawlers see link text too (an aria-label on the link is not). */}
-          <img src={logo.src} alt="Stride Physical Therapy & Wellness — Home" width={758} height={240} />
+          <img src={logo.src} alt="Stride Physical Therapy — Home" width={758} height={240} />
         </Link>
 
         <nav className={styles.nav} aria-label="Main">

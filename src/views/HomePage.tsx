@@ -251,7 +251,7 @@ export default function HomePage() {
               Find our Westmont clinic
             </h2>
             <address className={styles.address}>
-              {site.name}
+              Stride Physical Therapy
               <br />
               {site.address.street}
               <br />

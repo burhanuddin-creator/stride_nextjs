@@ -36,7 +36,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
             try to hydrate (and report as a text mismatch). */}
         <noscript
           dangerouslySetInnerHTML={{
-            __html: 'Stride Physical Therapy &amp; Wellness — 1131 Fairview Ave, Westmont, IL 60559. Some features, such as the request form, need JavaScript.',
+            __html: 'Stride Physical Therapy — 1131 Fairview Ave, Westmont, IL 60559. Some features, such as the request form, need JavaScript.',
           }}
         />
       </body>

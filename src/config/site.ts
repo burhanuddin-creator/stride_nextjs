@@ -1,6 +1,6 @@
 /** Confirmed public clinic details shared across the website. */
 export const site = {
-  name: 'Stride Physical Therapy & Wellness',
+  name: 'Stride Physical Therapy',
   shortName: 'Stride',
   founder: {
     name: 'Arva Gadly',

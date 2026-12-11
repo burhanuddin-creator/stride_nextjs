@@ -398,7 +398,7 @@ export function PatientProfileForm({ service = patientProfileService }: Props) {
             onChange={(e) => update('consent', e.target.checked)}
           />
           <label htmlFor={fieldId('consent')}>
-            I agree that Stride Physical Therapy &amp; Wellness may send the details above to SPRY, the practice-management system
+            I agree that Stride Physical Therapy may send the details above to SPRY, the practice-management system
             the clinic uses, to create my patient profile. <span className={styles.star} aria-hidden="true">*</span>
           </label>
         </div>

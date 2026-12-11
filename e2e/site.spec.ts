@@ -472,7 +472,7 @@ for (const [name, width, height] of HOME_VIEWPORTS) {
 
     // The founder section ("You bring a story.") was removed from Home; the portrait lives on About pages only.
     await expect(page.getByRole('heading', { name: /You bring a story/ })).toHaveCount(0);
-    await expect(page.getByAltText('Dr. Arva Gadly, founder of Stride Physical Therapy & Wellness')).toHaveCount(0);
+    await expect(page.getByAltText('Dr. Arva Gadly, founder of Stride Physical Therapy')).toHaveCount(0);
 
     const location = page.getByRole('region', { name: 'Find our Westmont clinic' });
     for (const text of ['Ph: (630) 828-3322', 'Fax: (630) 763-1486', 'info@stridephysical.com']) {

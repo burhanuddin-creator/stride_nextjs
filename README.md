@@ -1,4 +1,4 @@
-# Stride Physical Therapy & Wellness — website (Next.js)
+# Stride Physical Therapy — website (Next.js)
 
 Public website for `stridephysical.com`, migrated from the React/Vite frontend in
 `C:\development\stride-platform\frontend` to the Next.js App Router. Design, copy, images, routes, metadata and the
