@@ -474,7 +474,7 @@ for (const [name, width, height] of HOME_VIEWPORTS) {
     await expect(page.getByRole('heading', { name: /You bring a story/ })).toHaveCount(0);
     await expect(page.getByAltText('Dr. Arva Gadly, founder of Stride Physical Therapy & Wellness')).toHaveCount(0);
 
-    const location = page.getByRole('region', { name: 'Care close to your everyday.' });
+    const location = page.getByRole('region', { name: 'Find our Westmont clinic' });
     for (const text of ['Ph: (630) 828-3322', 'Fax: (630) 763-1486', 'info@stridephysical.com']) {
       const el = location.getByText(text, { exact: true });
       await el.scrollIntoViewIfNeeded();
@@ -737,4 +737,17 @@ test('Home hero slider advances on its own when motion is allowed and stops once
   await page.waitForTimeout(8000);
   await expect(posterDot).toHaveAttribute('aria-current', 'true');
   await expect(slider.getByRole('button', { name: 'Start slide rotation' })).toBeVisible();
+});
+
+test('offline demo build never requests Google reviews and shows no reviews section', async ({ page }) => {
+  const requests: string[] = [];
+  page.on('request', (r) => {
+    if (r.url().includes('google-reviews')) requests.push(r.url());
+  });
+  await page.goto('/');
+  await page.getByRole('contentinfo').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(500);
+  expect(requests).toEqual([]);
+  await expect(page.locator('#google-reviews')).toHaveCount(0);
+  await expect(page.getByText('What Our Patients Say')).toHaveCount(0);
 });

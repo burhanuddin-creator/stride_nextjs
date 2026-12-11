@@ -20,6 +20,7 @@ import { ABOUT_HREF, CONTACT_HREF, FOUNDER_HREF } from '../utils/links';
 import { TealHero } from '../components/blocks/TealHero';
 import { ActivityTabs } from '../components/home/ActivityTabs';
 import { HomeActionsFlag } from '../components/home/HomeActionsFlag';
+import { GoogleReviews } from '../components/home/GoogleReviews';
 import { HeroSlider } from '../components/home/HeroSlider';
 import { HomeFaqs } from '../components/home/HomeFaqs';
 import { Reveal } from '../components/ui/Reveal';
@@ -295,6 +296,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+
+      {/* 8. Google reviews (loaded in the browser; renders nothing unless real reviews arrive) */}
+      <GoogleReviews />
 
       {/* Below 720px: booking and directions stay within reach. */}
       <nav className={styles.mobileActions} aria-label="Quick clinic actions">

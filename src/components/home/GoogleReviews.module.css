@@ -1,0 +1,393 @@
+/* Placeholder while nothing is loaded (or when there is nothing to show): no visible space, observable by IO. */
+.sentinel {
+  height: 1px;
+  margin-top: -1px;
+}
+
+/* Cream band with white cards: Google content sits in its own visual container. */
+.section {
+  padding-block: clamp(3rem, 2rem + 4vw, 5.5rem);
+  border-top: 1px solid var(--color-border-subtle);
+  background: var(--color-surface-warm);
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 3rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: clamp(1.75rem, 1.25rem + 1.5vw, 2.5rem);
+}
+
+.title {
+  font-size: clamp(2rem, 1.3rem + 2.4vw, 2.875rem);
+  line-height: 1.12;
+}
+
+.summary {
+  display: grid;
+  gap: 0.35rem;
+  justify-items: start;
+}
+
+.average {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.averageValue {
+  color: var(--color-text-heading);
+  font-family: var(--font-heading);
+  font-size: clamp(2.25rem, 1.8rem + 1.4vw, 3rem);
+  font-weight: 700;
+  line-height: 1;
+}
+
+.averageStars {
+  font-size: 1.375rem;
+}
+
+.count {
+  margin: 0;
+  color: var(--color-text-body);
+  font-size: var(--text-sm);
+}
+
+/* ---- Stars (decorative; ratings are also given as text) ---- */
+.stars {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  line-height: 1;
+}
+
+.starsEmpty,
+.starsFull {
+  display: inline-flex;
+}
+
+.starsEmpty {
+  color: var(--palette-sand-400);
+}
+
+.starsFull {
+  position: absolute;
+  inset: 0 auto 0 0;
+  overflow: hidden;
+  color: var(--color-icon-accent);
+  white-space: nowrap;
+}
+
+.starsEmpty svg,
+.starsFull svg {
+  flex: none;
+}
+
+/* ---- Carousel: native horizontal scrolling with snap points (touch swipe, trackpad, keyboard focus) ---- */
+.carousel {
+  --gap: clamp(1rem, 0.6rem + 1.2vw, 1.5rem);
+  --cols: var(--cols-lg, 3);
+}
+
+.track {
+  position: relative;
+  display: grid;
+  grid-auto-columns: calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
+  grid-auto-flow: column;
+  gap: var(--gap);
+  margin: 0;
+  padding: 0.25rem 0.25rem 0.5rem;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* A single review should not stretch across the whole container. */
+.track[data-count='1'] {
+  max-width: 44rem;
+}
+
+.item {
+  display: flex;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.position {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.arrows {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.arrow {
+  display: inline-grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-card);
+  color: var(--color-text-heading);
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.arrow:hover:not([aria-disabled='true']) {
+  background: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+}
+
+.arrow[aria-disabled='true'] {
+  border-color: var(--color-border-control);
+  color: var(--color-border-control);
+  cursor: default;
+}
+
+/* ---- Card ---- */
+.card {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.25rem, 1rem + 0.8vw, 1.75rem);
+  border: 1px solid var(--color-border-card);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-card);
+  box-shadow: var(--shadow-card);
+}
+
+.author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--color-surface-tint);
+}
+
+.initials {
+  display: inline-grid;
+  place-items: center;
+  background: var(--color-action-primary);
+  color: var(--color-action-on-primary);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.authorText {
+  min-width: 0;
+}
+
+.name {
+  margin: 0;
+  color: var(--color-text-heading);
+  font-family: var(--font-heading);
+  font-size: var(--text-base);
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.nameLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.nameLink:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  margin: 0.3rem 0 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.cardStars {
+  font-size: 0.95rem;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+}
+
+.quote {
+  margin: 0;
+}
+
+.text {
+  margin: 0;
+  color: var(--color-text-body);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.clamped {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  line-clamp: 6;
+}
+
+.more {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-action-link);
+  font: inherit;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.more:hover {
+  color: var(--color-action-link-hover);
+}
+
+.cardFoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border-subtle);
+  font-size: var(--text-xs);
+}
+
+.translated {
+  flex-basis: 100%;
+  color: var(--color-text-muted);
+}
+
+.cardLink,
+.flagLink {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.cardLink {
+  color: var(--color-action-link);
+  font-weight: 600;
+}
+
+.flagLink {
+  margin-left: auto;
+  color: var(--color-text-muted);
+}
+
+/* ---- Attribution and links ---- */
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-top: clamp(1.5rem, 1.1rem + 1.2vw, 2.25rem);
+}
+
+.attribution {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+}
+
+/* Google Maps attribution text: Roboto/sans-serif, regular, #5E5E5E (4.5:1+ on cream), 12–16px, one line. */
+.gmp {
+  color: #5e5e5e;
+  font-family: Roboto, sans-serif;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 400;
+  letter-spacing: normal;
+  white-space: nowrap;
+}
+
+.notice {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 999px) {
+  .carousel {
+    --cols: var(--cols-md, 2);
+  }
+}
+
+/* Phones: one card at a time, the next one peeking in to invite a swipe. */
+@media (max-width: 719px) {
+  .carousel {
+    --cols: 1;
+  }
+
+  .track:not([data-count='1']) {
+    grid-auto-columns: 86%;
+  }
+
+  .actions,
+  .actions > * {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow {
+    transition: none;
+  }
+}
