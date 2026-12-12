@@ -14,7 +14,7 @@ import {
 } from '../../types/appointment';
 import { emptyFormValues, normalizeEmail, toPayload, validateAppointmentForm } from '../../utils/appointmentForm';
 import { newIdempotencyKey } from '../../utils/idempotency';
-import { SERVICES, type ServiceSlug } from '../../data/services';
+import { FORM_SERVICE_OPTIONS, type FormServiceSlug } from '../../data/formServices';
 import { LegalLink } from '../ui/LegalDialog';
 import { EmailVerificationField } from './EmailVerificationField';
 import styles from './AppointmentForm.module.css';
@@ -30,7 +30,7 @@ const FIELD_ORDER: AppointmentField[] = ['firstName', 'lastName', 'careType', 's
 interface Props {
   initialCare?: CareType;
   /** Service preselected from ?service= (the visitor can change or clear it). */
-  initialService?: ServiceSlug;
+  initialService?: FormServiceSlug;
   /** Non-sensitive context shown to the visitor (e.g. "Back & Neck"); never submitted. */
   topicLabel?: string;
   service?: AppointmentService;
@@ -370,12 +370,12 @@ export function AppointmentForm({ initialCare, initialService, topicLabel, servi
           value={values.serviceSlug}
           aria-invalid={!!errors.serviceSlug}
           aria-describedby={describedBy('serviceSlug')}
-          onChange={(e) => update('serviceSlug', e.target.value as ServiceSlug | '')}
+          onChange={(e) => update('serviceSlug', e.target.value as FormServiceSlug | '')}
         >
           <option value="">No specific service</option>
-          {SERVICES.map((s) => (
+          {FORM_SERVICE_OPTIONS.map((s) => (
             <option key={s.slug} value={s.slug}>
-              {s.fullName ? `${s.name} (${s.fullName})` : s.name}
+              {s.label}
             </option>
           ))}
         </select>

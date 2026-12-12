@@ -106,6 +106,10 @@
   margin-top: 1.75rem;
 }
 
+.note {
+  margin-top: 1.25rem;
+}
+
 /* Fills its parent (Home hero slider); on desktop the copy stays vertically centred in the extra height. */
 .fill {
   height: 100%;

@@ -1,4 +1,5 @@
 import { media } from '../../data/media';
+import { PROGRAMS, programHref } from '../../data/programs';
 import { SERVICE_DETAIL_LIST, SERVICES_HERO } from '../../data/serviceDetails';
 import { serviceHref } from '../../data/services';
 import { CONTACT_HREF } from '../../utils/links';
@@ -7,7 +8,7 @@ import { ButtonLink } from '../../components/ui/Button';
 import { Photo } from '../../components/ui/Photo';
 import styles from './ServicesPage.module.css';
 
-/** Services overview (client package `#services`): faded-photo hero, alternating rows, guidance timeline. */
+/** Services overview (client package `#services`): faded-photo hero, alternating rows (the twelve services, then the programs), guidance timeline. */
 export default function ServicesPage() {
 
   return (
@@ -48,6 +49,18 @@ export default function ServicesPage() {
                   <h3>{service.title}</h3>
                   <p>{service.overview.summary}</p>
                   <ButtonLink to={serviceHref(service.slug)} arrow={false} aria-label={`Learn more about ${service.title}`}>
+                    Learn More
+                  </ButtonLink>
+                </div>
+              </li>
+            ))}
+            {PROGRAMS.map((program) => (
+              <li key={program.slug} className={styles.row}>
+                <Photo image={media(program.image, program.imageAlt)} className={styles.rowImage} sizes="(min-width: 900px) 40vw, 100vw" />
+                <div className={styles.rowCopy}>
+                  <h3>{program.name}</h3>
+                  <p>{program.summary}</p>
+                  <ButtonLink to={programHref(program.slug)} arrow={false} aria-label={`Learn more about ${program.name}`}>
                     Learn More
                   </ButtonLink>
                 </div>

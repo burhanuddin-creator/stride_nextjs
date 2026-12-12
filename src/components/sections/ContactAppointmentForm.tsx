@@ -3,7 +3,7 @@
 import { Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { CONDITIONS } from '../../data/conditions';
-import { isServiceSlug } from '../../data/services';
+import { isFormServiceSlug } from '../../data/formServices';
 import { isSelectableCareType } from '../../utils/appointmentForm';
 import { AppointmentForm } from './AppointmentForm';
 
@@ -15,7 +15,7 @@ function PreselectedAppointmentForm() {
   const care = params.get('care');
   const topic = params.get('topic');
   const serviceParam = params.get('service');
-  const initialService = isServiceSlug(serviceParam) ? serviceParam : undefined;
+  const initialService = isFormServiceSlug(serviceParam) ? serviceParam : undefined;
   // `wellness` (old links) is no longer offered, so it is not preselected.
   const initialCare = isSelectableCareType(care) ? care : undefined;
   const topicLabel = topic && Object.hasOwn(TOPIC_LABELS, topic) ? TOPIC_LABELS[topic] : undefined;

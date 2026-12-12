@@ -1,6 +1,7 @@
 import { ABOUT_HREF, CONTACT_HREF, FOUNDER_HREF } from '../utils/links';
 import { CONDITIONS, WHAT_WE_TREAT_HREF, conditionHref } from './conditions';
 import { PATIENT_RESOURCES_HREF, RESOURCE_PAGES, resourceHref } from './resources';
+import { PROGRAMS, programHref } from './programs';
 import { SERVICES, SERVICES_INDEX_HREF, serviceHref } from './services';
 
 export interface NavItem {
@@ -32,7 +33,10 @@ export const aboutNav: NavGroup = {
 export const servicesNav: NavGroup = {
   label: 'Services',
   to: SERVICES_INDEX_HREF,
-  children: SERVICES.map((service) => ({ label: service.name, to: serviceHref(service.slug) })),
+  children: [
+    ...SERVICES.map((service) => ({ label: service.name, to: serviceHref(service.slug) })),
+    ...PROGRAMS.map((program) => ({ label: program.name, to: programHref(program.slug) })),
+  ],
 };
 
 export const whatWeTreatNav: NavGroup = {

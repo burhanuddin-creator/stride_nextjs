@@ -1,6 +1,7 @@
 import { Band } from '../components/blocks/Blocks';
 import { TealHero } from '../components/blocks/TealHero';
 import { SchedulingForm } from '../components/sections/SchedulingForm';
+import { AvailabilityNote } from '../components/ui/AvailabilityNote';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import own from './ScheduleAppointmentPage.module.css';
 
@@ -17,6 +18,7 @@ export default function ScheduleAppointmentPage() {
         crumbs={[{ label: 'Home', to: '/' }, { label: 'Contact', to: '/contact' }, { label: 'Schedule an Appointment' }]}
         title="Schedule an Appointment"
         tagline="Book your Initial Evaluation online in three short steps."
+        note={<AvailabilityNote tone="dark" />}
       />
 
       <Band tone="warm" labelledBy="schedule-form-title" className={own.band}>

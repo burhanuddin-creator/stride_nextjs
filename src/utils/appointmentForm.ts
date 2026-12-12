@@ -7,7 +7,7 @@ import {
   type CareType,
   type FieldErrors,
 } from '../types/appointment';
-import { isServiceSlug, type ServiceSlug } from '../data/services';
+import { isFormServiceSlug, type FormServiceSlug } from '../data/formServices';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -20,7 +20,7 @@ export function isSelectableCareType(value: string | null | undefined): value is
   return !!value && (SELECTABLE_CARE_TYPES as readonly string[]).includes(value);
 }
 
-export function emptyFormValues(careType: CareType | '' = '', serviceSlug: ServiceSlug | '' = ''): AppointmentFormValues {
+export function emptyFormValues(careType: CareType | '' = '', serviceSlug: FormServiceSlug | '' = ''): AppointmentFormValues {
   return {
     firstName: '',
     lastName: '',
@@ -105,7 +105,7 @@ export function validateAppointmentForm(values: AppointmentFormValues, emailVeri
     errors.notes = `Brief notes must be ${NOTES_MAX_LENGTH} characters or fewer.`;
   }
 
-  if (values.serviceSlug && !isServiceSlug(values.serviceSlug)) {
+  if (values.serviceSlug && !isFormServiceSlug(values.serviceSlug)) {
     errors.serviceSlug = 'Choose one of the listed services, or “No specific service”.';
   }
 

@@ -1,5 +1,5 @@
 /**
- * Every public, indexable page (Home + the 40 client-package pages). Used by src/app/sitemap.ts (sitemap.xml on production),
+ * Every public, indexable page (Home, the client-package pages and the two programs in ./programs.ts). Used by src/app/sitemap.ts (sitemap.xml on production),
  * src/proxy.ts (unknown slugs → 404), scripts/verify-routes.mjs and the tests. Redirects (/wellness, /physical-therapy)
  * and the not-found page are deliberately absent.
  *
@@ -8,12 +8,14 @@
  */
 import { CONDITION_CONTENT } from './generated/conditionContent';
 import { SERVICE_CONTENT } from './generated/serviceContent';
+import { PROGRAM_SLUGS } from './programs';
 import { ARTICLE_SLUGS, RESOURCE_PAGES } from './resources';
 
 export const SITE_PATHS: readonly string[] = [
   '/',
   '/services',
   ...SERVICE_CONTENT.map((s) => `/services/${s.slug}`),
+  ...PROGRAM_SLUGS.map((slug) => `/services/${slug}`),
   '/what-we-treat',
   ...CONDITION_CONTENT.map((c) => `/what-we-treat/${c.slug}`),
   '/patient-resources',

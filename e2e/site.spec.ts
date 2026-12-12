@@ -28,6 +28,8 @@ const routes = [
   { path: '/about', h1: exact('Our Story') },
   { path: '/about/meet-dr-gadly', h1: exact('Meet Dr. Arva Gadly, PT, DPT, DN') },
   { path: '/contact', h1: exact('Contact Stride Physical Therapy in Westmont') },
+  { path: '/services/employer-solutions', h1: exact('Workplace Wellness & Employer Solutions in Westmont, IL') },
+  { path: '/services/womens-strength-training', h1: exact('Small-Group Strength Training for Women in Westmont') },
 ];
 
 /**
@@ -750,4 +752,72 @@ test('offline demo build never requests Google reviews and shows no reviews sect
   expect(requests).toEqual([]);
   await expect(page.locator('#google-reviews')).toHaveCount(0);
   await expect(page.getByText('Happy Clients')).toHaveCount(0);
+});
+
+test('program pages: one H1, CTAs open the Contact form with the program preselected, listed on Services', async ({ page }) => {
+  await page.goto('/services/employer-solutions');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  const employerCtas = page.getByRole('link', { name: 'Discuss Your Workplace Needs' });
+  await expect(employerCtas).toHaveCount(2);
+  for (const href of await employerCtas.evaluateAll((els) => els.map((el) => el.getAttribute('href')))) {
+    expect(href).toBe('/contact?service=employer-solutions#request-form');
+  }
+  await employerCtas.first().click();
+  await expect(page).toHaveURL(/\/contact\?service=employer-solutions#request-form$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Contact Stride/);
+  await expect(page.getByLabel('Specific service (optional)')).toHaveValue('employer-solutions');
+  await expect(page.getByLabel(/What can we help you with/)).toHaveValue('');
+
+  await page.goto('/services/womens-strength-training');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(page.getByText('Find Your Strength. Build Your Routine.')).toBeVisible();
+  await expect(page.getByText('Contact us for schedule and pricing.').first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'A fitness program, not physical therapy' })).toBeVisible();
+  const strengthCtas = page.getByRole('link', { name: 'Contact Stride', exact: true });
+  for (const href of await strengthCtas.evaluateAll((els) => els.map((el) => el.getAttribute('href')))) {
+    expect(href).toBe('/contact?service=womens-strength-training#request-form');
+  }
+  await strengthCtas.first().click();
+  await expect(page.getByLabel('Specific service (optional)')).toHaveValue('womens-strength-training');
+  await expect(page.getByLabel('Specific service (optional)').locator('option:checked')).toHaveText('Women’s Strength Training');
+
+  await page.goto('/services');
+  await page.getByRole('link', { name: 'Learn more about Employer Solutions' }).click();
+  await expect(page).toHaveURL(/\/services\/employer-solutions$/);
+});
+
+test('program pages are in the Services menu on desktop and mobile', async ({ page }, testInfo) => {
+  await page.goto('/');
+  if (testInfo.project.name === 'desktop') {
+    const nav = page.getByRole('navigation', { name: 'Main', exact: true });
+    await nav.getByRole('button', { name: 'Services submenu' }).click();
+    await nav.getByRole('link', { name: 'Employer Solutions' }).click();
+    await expect(page).toHaveURL(/\/services\/employer-solutions$/);
+    await page.goto('/');
+    await nav.getByRole('button', { name: 'Services submenu' }).click();
+    await nav.getByRole('link', { name: 'Women’s Strength Training' }).click();
+  } else {
+    await page.getByRole('button', { name: 'Menu' }).click();
+    const nav = page.getByRole('navigation', { name: 'Main (mobile)' });
+    await nav.getByRole('button', { name: 'Services submenu' }).click();
+    await nav.getByRole('link', { name: 'Women’s Strength Training' }).click();
+  }
+  await expect(page).toHaveURL(/\/services\/womens-strength-training$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Small-Group Strength Training for Women in Westmont');
+});
+
+test('Home experience figures and availability footnotes are visible; Contact and booking show the availability note', async ({ page }) => {
+  await page.goto('/');
+  const experience = page.getByRole('region', { name: /newly opened clinic/ });
+  for (const value of ['96%', '10,000+', '1,000+', '7+ years']) await expect(experience.getByText(value, { exact: false }).first()).toBeVisible();
+  await expect(experience.getByText('*Patient satisfaction, visits, and patients helped reflect experience in a previous role.')).toBeVisible();
+  await expect(experience.getByRole('link')).toHaveCount(0); // the 96% figure is not linked to reviews
+  const start = page.getByRole('region', { name: /what matters to you/ });
+  await expect(start.getByText('Same-day / next-day appointments available*')).toBeVisible();
+  await expect(start.getByText('*Subject to availability.')).toBeVisible();
+  for (const path of ['/contact', '/contact/schedule-appointment']) {
+    await page.goto(path);
+    await expect(page.getByText('Same-day / next-day appointments available*')).toBeVisible();
+    await expect(page.getByText('*Subject to availability.')).toBeVisible();
+  }
 });

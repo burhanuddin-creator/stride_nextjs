@@ -3,6 +3,7 @@ import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { site } from '../config/site';
 import { CONDITIONS } from '../data/conditions';
+import { isProgramSlug, PROGRAM_BY_SLUG } from '../data/programs';
 import { ARTICLES, RESOURCE_PAGES } from '../data/resources';
 import { SERVICE_DETAIL_LIST } from '../data/serviceDetails';
 import { NOINDEX_PATHS, PRERENDER_PATHS, SITE_PATHS } from '../data/sitemap';
@@ -78,7 +79,9 @@ describe('Next.js metadata', () => {
         p in STATIC_META
           ? STATIC_META[p as keyof typeof STATIC_META]
           : section === 'services'
-            ? serviceMeta(slug)
+            ? isProgramSlug(slug)
+              ? PROGRAM_BY_SLUG[slug].meta
+              : serviceMeta(slug)
             : section === 'what-we-treat'
               ? conditionMeta(slug)
               : resourceMeta(slug);

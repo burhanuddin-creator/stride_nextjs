@@ -1,0 +1,44 @@
+.note {
+  display: grid;
+  gap: 0.2rem;
+  color: var(--color-text-heading);
+}
+
+.message {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-action-clay);
+}
+
+.footnote {
+  margin: 0;
+  padding-left: calc(8px + 0.55rem);
+  color: var(--color-text-body);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
+.dark {
+  color: var(--color-text-on-dark);
+}
+
+.dark .dot {
+  background: var(--palette-sand-300);
+}
+
+.dark .footnote {
+  color: var(--color-text-on-dark-muted);
+}

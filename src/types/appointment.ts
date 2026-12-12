@@ -1,4 +1,4 @@
-import type { ServiceSlug } from '../data/services';
+import type { FormServiceSlug } from '../data/formServices';
 
 export const CARE_TYPES = ['physical_therapy', 'wellness', 'insurance_question', 'not_sure'] as const;
 export type CareType = (typeof CARE_TYPES)[number];
@@ -27,7 +27,7 @@ export interface AppointmentFormValues {
   lastName: string;
   careType: CareType | '';
   /** Optional specific service (canonical slug), or '' for none. */
-  serviceSlug: ServiceSlug | '';
+  serviceSlug: FormServiceSlug | '';
   /** The visitor's email address. */
   contactValue: string;
   /** The visitor's phone number as typed (required; normalised to E.164 when sent). */
@@ -45,7 +45,7 @@ export interface AppointmentRequestPayload {
   last_name: string;
   care_type: CareType;
   /** Optional; one of the 12 canonical service slugs. The server resolves the display name. */
-  service_slug: ServiceSlug | null;
+  service_slug: FormServiceSlug | null;
   preferred_contact_method: ContactMethod;
   contact_value: string;
   /**

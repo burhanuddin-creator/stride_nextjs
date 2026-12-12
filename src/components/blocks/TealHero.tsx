@@ -40,6 +40,8 @@ interface Props {
   tagline?: ReactNode;
   text?: ReactNode;
   actions?: ReactNode;
+  /** Optional short note below the actions (e.g. the availability message on Contact and booking). */
+  note?: ReactNode;
   /** Optional edge-to-edge photo on the right, faded into the teal panel (Services, Patient Resources). */
   image?: SiteImage;
   imagePosition?: string;
@@ -67,7 +69,7 @@ interface Props {
  * service, condition, resource, about and contact pages; with a faded photo on the Services and Patient Resources
  * overviews.
  */
-export function TealHero({ crumbs, title, tagline, text, actions, image, imagePosition, mobileImage = 'above', aside, fill, compactMobile }: Props) {
+export function TealHero({ crumbs, title, tagline, text, actions, note, image, imagePosition, mobileImage = 'above', aside, fill, compactMobile }: Props) {
   const below = mobileImage === 'below';
   // The photo is absolutely positioned on desktop, so its place in the markup only matters once the hero stacks:
   // there it also gives text-first reading order when it comes after the copy.
@@ -106,6 +108,7 @@ export function TealHero({ crumbs, title, tagline, text, actions, image, imagePo
           {tagline && <p className={styles.tagline}>{tagline}</p>}
           {text && <p className={styles.text}>{text}</p>}
           {actions && <div className={styles.actions}>{actions}</div>}
+          {note && <div className={styles.note}>{note}</div>}
         </div>
         {aside}
       </div>

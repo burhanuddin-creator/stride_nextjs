@@ -7,6 +7,7 @@ import { Band, CenteredCta } from '../components/blocks/Blocks';
 import { DisclosureList } from '../components/blocks/Disclosure';
 import { TealHero } from '../components/blocks/TealHero';
 import { ContactAppointmentForm } from '../components/sections/ContactAppointmentForm';
+import { AvailabilityNote } from '../components/ui/AvailabilityNote';
 import { ButtonAnchor, ButtonLink } from '../components/ui/Button';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { ArrowLink } from './resources/shared';
@@ -37,6 +38,7 @@ export default function ContactPage() {
             </ButtonLink>
           </>
         }
+        note={<AvailabilityNote tone="dark" />}
       />
 
       <Band label="Contact details and appointment request">

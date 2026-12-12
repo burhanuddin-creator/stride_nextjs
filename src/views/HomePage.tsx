@@ -15,7 +15,8 @@ import { HOME_ACTIVITY_TABS, HOME_DIFFERENCE, HOME_FAQS, HOME_FEATURED_SERVICES,
 import { media } from '../data/media';
 import { homePageCopy } from '../data/priorityPages';
 import { PATIENT_RESOURCES_HREF, resourceHref } from '../data/resources';
-import { SERVICES_INDEX_HREF, serviceHref } from '../data/services';
+import { PROGRAMS } from '../data/programs';
+import { SERVICES, SERVICES_INDEX_HREF, serviceHref } from '../data/services';
 import { ABOUT_HREF, CONTACT_HREF, FOUNDER_HREF } from '../utils/links';
 import { TealHero } from '../components/blocks/TealHero';
 import { ActivityTabs } from '../components/home/ActivityTabs';
@@ -26,8 +27,20 @@ import { HomeFaqs } from '../components/home/HomeFaqs';
 import { Reveal } from '../components/ui/Reveal';
 import { ButtonAnchor, ButtonLink } from '../components/ui/Button';
 import { Eyebrow } from '../components/ui/Eyebrow';
+import { AvailabilityNote } from '../components/ui/AvailabilityNote';
 import { Photo } from '../components/ui/Photo';
 import styles from './HomePage.module.css';
+
+/** Clinical services plus the separate programs listed on /services (Employer Solutions, Women’s Strength Training). */
+const SERVICE_COUNT = SERVICES.length + PROGRAMS.length;
+
+/** Approved clinician-experience figures; the asterisked ones are footnoted as experience from a previous role. */
+const HOME_EXPERIENCE_STATS = [
+  { value: '96%', label: 'Patient satisfaction', footnote: true },
+  { value: '10,000+', label: 'Patient visits delivered', footnote: true },
+  { value: '1,000+', label: 'Patients helped', footnote: true },
+  { value: '7+ years', label: 'Clinical experience', footnote: false },
+] as const;
 
 /** Text link with a clay underline and a small arrow (package “home-text-link”). */
 function HomeTextLink({ to, children, external }: { to: string; children: string; external?: boolean }) {
@@ -167,6 +180,34 @@ export default function HomePage() {
         </Reveal>
       </section>
 
+      {/* 3b. Clinician experience — the treating clinician's prior experience, not the new clinic's history. Static figures,
+          kept separate from the live Google rating. */}
+      <section className={styles.experience} aria-labelledby="home-experience-title">
+        <div className="container">
+          <div className={styles.experienceHead}>
+            <Eyebrow>Experience behind your care</Eyebrow>
+            <h2 id="home-experience-title" className={styles.experienceTitle}>
+              A newly opened clinic, led by an experienced clinician.
+            </h2>
+            <p className={styles.experienceText}>
+              These figures describe {site.founder.shortName}’s clinical experience as the treating clinician, not the operating history of our newly opened clinic.
+            </p>
+          </div>
+          <dl className={styles.stats}>
+            {HOME_EXPERIENCE_STATS.map((stat) => (
+              <div key={stat.label} className={styles.stat}>
+                <dt className={styles.statLabel}>{stat.label}</dt>
+                <dd className={styles.statValue}>
+                  {stat.value}
+                  {stat.footnote && <span className={styles.statMark}>*</span>}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <p className={styles.statsFootnote}>*Patient satisfaction, visits, and patients helped reflect experience in a previous role.</p>
+        </div>
+      </section>
+
       {/* 4. Featured services */}
       <section className={styles.section} aria-labelledby="home-services-title">
         <div className="container">
@@ -198,7 +239,7 @@ export default function HomePage() {
           </Reveal>
           <div className={styles.serviceBottom}>
             <ButtonLink to={SERVICES_INDEX_HREF} variant="outline">
-              Explore All 12 Services
+              Explore All {SERVICE_COUNT} Services
             </ButtonLink>
             <p>Other services include <Link href={serviceHref('dry-needling')}>dry needling</Link>, manual therapy, cupping and gait analysis.</p>
           </div>
@@ -236,6 +277,7 @@ export default function HomePage() {
           </h2>
           <p className={styles.startText}>Tell us what feels difficult and what you want to get back to. We’ll help you take the next step.</p>
           <ButtonLink to={CONTACT_HREF}>Contact Stride</ButtonLink>
+          <AvailabilityNote className={styles.startAvailability} />
           <a className={styles.startEmail} href={emailHref}>
             Have a question first? Email us <span aria-hidden="true">↗</span>
           </a>

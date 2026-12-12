@@ -8,9 +8,9 @@ afterEach(() => {
 });
 
 describe('sitemap', () => {
-  it('lists Home and the 40 package pages once each, without redirects', () => {
-    expect(SITE_PATHS).toHaveLength(41);
-    expect(new Set(SITE_PATHS).size).toBe(41);
+  it('lists Home, the 40 package pages and the 2 program pages once each, without redirects', () => {
+    expect(SITE_PATHS).toHaveLength(43);
+    expect(new Set(SITE_PATHS).size).toBe(43);
     expect(SITE_PATHS).not.toContain('/wellness');
     expect(SITE_PATHS).not.toContain('/physical-therapy');
   });
@@ -18,9 +18,11 @@ describe('sitemap', () => {
   it('src/app/sitemap.ts writes canonical absolute URLs on production', () => {
     vi.stubEnv('SITE_URL', 'https://stridephysical.com');
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls).toHaveLength(41);
+    expect(urls).toHaveLength(43);
     expect(urls).toContain('https://stridephysical.com/');
     expect(urls).toContain('https://stridephysical.com/services/iastm');
+    expect(urls).toContain('https://stridephysical.com/services/employer-solutions');
+    expect(urls).toContain('https://stridephysical.com/services/womens-strength-training');
     expect(urls).not.toContain('https://stridephysical.com/contact/schedule-appointment');
     // Same URL list as the Vite build's sitemap.xml.
     expect(urls.map((u) => `<loc>${u}</loc>`).every((loc) => sitemapXml('https://stridephysical.com').includes(loc))).toBe(true);
