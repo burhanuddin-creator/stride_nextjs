@@ -6,11 +6,23 @@ import { Band, CenteredCta, NotePanel, SectionIntro } from '../../components/blo
 import { DisclosureList } from '../../components/blocks/Disclosure';
 import { TealHero } from '../../components/blocks/TealHero';
 import { ButtonLink } from '../../components/ui/Button';
-import { Photo } from '../../components/ui/Photo';
 import { TextLink } from '../../components/ui/TextLink';
+import { ProgramPhoto } from './ProgramPhoto';
 import styles from './ProgramPage.module.css';
 
 const program = PROGRAM_BY_SLUG['womens-strength-training'];
+
+/** Generated illustrations (scripts/build-program-images.mjs); alt text never presents the people as Stride staff or clients. */
+const HERO_PHOTO = media(
+  'womens-small-group-strength',
+  'A coach kneels to encourage a small group of women exercising with dumbbells and resistance bands in a bright studio',
+  '50% 45%',
+);
+const GUIDANCE_PHOTO = media(
+  'womens-strength-guidance',
+  'A coach gently guides a woman’s arm position as she and another woman hold dumbbells, both smiling',
+  '50% 30%',
+);
 /** Contact form with Women’s Strength Training preselected as the service. */
 const CONTACT_HREF = programContactHref('womens-strength-training');
 const SCHEDULE_PRICING = 'Contact us for schedule and pricing.';
@@ -84,6 +96,8 @@ export default function WomensStrengthPage() {
             </ButtonLink>
           </>
         }
+        aside={<ProgramPhoto image={HERO_PHOTO} onDark priority sizes="(min-width: 1280px) 540px, (min-width: 900px) 44vw, 100vw" />}
+        wideCopy
       />
 
       <Band labelledBy="strength-glance">
@@ -102,8 +116,8 @@ export default function WomensStrengthPage() {
       </Band>
 
       <Band tone="subtle" labelledBy="strength-about">
-        <div className={`container ${styles.about}`}>
-          <div>
+        <div className="container">
+          <div className={styles.introText}>
             <h2 id="strength-about" className={styles.aboutTitle}>
               Who it’s for
             </h2>
@@ -117,7 +131,6 @@ export default function WomensStrengthPage() {
               ))}
             </ul>
           </div>
-          <Photo image={media(program.image, program.imageAlt)} className={styles.aboutPhoto} sizes="(min-width: 900px) 42vw, 100vw" priority />
         </div>
       </Band>
 
@@ -129,14 +142,17 @@ export default function WomensStrengthPage() {
             title="Building strength, confidence and consistency"
             intro="A supportive environment where the focus is on showing up, learning and getting stronger over time."
           />
-          <ul className={`${styles.cards} ${styles.cardsThree} ${styles.subtleCards}`}>
-            {WHAT_TO_EXPECT.map((item) => (
-              <li key={item.title} className={styles.card}>
-                <h3>{item.title}</h3>
-                <p>{item.text}</p>
-              </li>
-            ))}
-          </ul>
+          <div className={styles.feature}>
+            <ProgramPhoto image={GUIDANCE_PHOTO} sizes="(min-width: 1280px) 590px, (min-width: 900px) 46vw, 100vw" />
+            <ul className={`${styles.cards} ${styles.featureCards} ${styles.subtleCards}`}>
+              {WHAT_TO_EXPECT.map((item) => (
+                <li key={item.title} className={styles.card}>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </Band>
 

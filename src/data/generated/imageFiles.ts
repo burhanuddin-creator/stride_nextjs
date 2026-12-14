@@ -150,10 +150,18 @@ import img146 from '../../assets/images/home/coming-soon-westmont-poster.webp';
 import img147 from '../../assets/images/home/dr-arva-gadly-portrait-480.webp';
 import img148 from '../../assets/images/home/dr-arva-gadly-portrait-800.webp';
 import img149 from '../../assets/images/home/dr-arva-gadly-portrait.webp';
-import img150 from '../../assets/images/home/home-hero-clinic-logo-v2-1200.webp';
-import img151 from '../../assets/images/home/home-hero-clinic-logo-v2-480.webp';
-import img152 from '../../assets/images/home/home-hero-clinic-logo-v2-800.webp';
-import img153 from '../../assets/images/home/home-hero-clinic-logo-v2.webp';
+import img150 from '../../assets/images/home/employer-ergonomic-guidance-480.webp';
+import img151 from '../../assets/images/home/employer-ergonomic-guidance.webp';
+import img152 from '../../assets/images/home/employer-workplace-wellness-480.webp';
+import img153 from '../../assets/images/home/employer-workplace-wellness.webp';
+import img154 from '../../assets/images/home/home-hero-clinic-logo-v2-1200.webp';
+import img155 from '../../assets/images/home/home-hero-clinic-logo-v2-480.webp';
+import img156 from '../../assets/images/home/home-hero-clinic-logo-v2-800.webp';
+import img157 from '../../assets/images/home/home-hero-clinic-logo-v2.webp';
+import img158 from '../../assets/images/home/womens-small-group-strength-480.webp';
+import img159 from '../../assets/images/home/womens-small-group-strength.webp';
+import img160 from '../../assets/images/home/womens-strength-guidance-480.webp';
+import img161 from '../../assets/images/home/womens-strength-guidance.webp';
 
 export const SITE_FILES: Record<string, StaticImageData> = {
   '01-neck-pain-appointment-1200.webp': img0,
@@ -309,8 +317,16 @@ export const HOME_FILES: Record<string, StaticImageData> = {
   'dr-arva-gadly-portrait-480.webp': img147,
   'dr-arva-gadly-portrait-800.webp': img148,
   'dr-arva-gadly-portrait.webp': img149,
-  'home-hero-clinic-logo-v2-1200.webp': img150,
-  'home-hero-clinic-logo-v2-480.webp': img151,
-  'home-hero-clinic-logo-v2-800.webp': img152,
-  'home-hero-clinic-logo-v2.webp': img153,
+  'employer-ergonomic-guidance-480.webp': img150,
+  'employer-ergonomic-guidance.webp': img151,
+  'employer-workplace-wellness-480.webp': img152,
+  'employer-workplace-wellness.webp': img153,
+  'home-hero-clinic-logo-v2-1200.webp': img154,
+  'home-hero-clinic-logo-v2-480.webp': img155,
+  'home-hero-clinic-logo-v2-800.webp': img156,
+  'home-hero-clinic-logo-v2.webp': img157,
+  'womens-small-group-strength-480.webp': img158,
+  'womens-small-group-strength.webp': img159,
+  'womens-strength-guidance-480.webp': img160,
+  'womens-strength-guidance.webp': img161,
 };

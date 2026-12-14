@@ -52,6 +52,8 @@ interface Props {
   mobileImage?: 'above' | 'below';
   /** Optional panel beside the copy (What We Treat body explorer). */
   aside?: ReactNode;
+  /** Give the copy the wider column beside `aside` (program pages, whose aside is a photo and whose H1 is long). */
+  wideCopy?: boolean;
   /**
    * Fill a taller parent (the Home hero slider, which may be taller than the hero's own content) and keep the copy
    * vertically centred on desktop.
@@ -69,7 +71,7 @@ interface Props {
  * service, condition, resource, about and contact pages; with a faded photo on the Services and Patient Resources
  * overviews.
  */
-export function TealHero({ crumbs, title, tagline, text, actions, note, image, imagePosition, mobileImage = 'above', aside, fill, compactMobile }: Props) {
+export function TealHero({ crumbs, title, tagline, text, actions, note, image, imagePosition, mobileImage = 'above', aside, wideCopy, fill, compactMobile }: Props) {
   const below = mobileImage === 'below';
   // The photo is absolutely positioned on desktop, so its place in the markup only matters once the hero stacks:
   // there it also gives text-first reading order when it comes after the copy.
@@ -92,6 +94,7 @@ export function TealHero({ crumbs, title, tagline, text, actions, note, image, i
         image ? styles.withImage : '',
         image && below ? styles.imageBelow : '',
         aside ? styles.withAside : '',
+        aside && wideCopy ? styles.wideCopy : '',
         fill ? styles.fill : '',
         compactMobile ? styles.compactMobile : '',
       ].join(' ')}

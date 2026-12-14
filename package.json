@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "prebuild": "node scripts/build-poster-images.mjs && node scripts/build-image-imports.mjs",
+    "prebuild": "node scripts/build-poster-images.mjs && node scripts/build-program-images.mjs && node scripts/build-image-imports.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",

@@ -821,3 +821,34 @@ test('Home experience figures and availability footnotes are visible; Contact an
     await expect(page.getByText('*Subject to availability.')).toBeVisible();
   }
 });
+
+test('program pages: editorial photos load with alt text and captions; only the hero photo is eager', async ({ page }) => {
+  const pages = [
+    { path: '/services/employer-solutions', files: ['employer-ergonomic-guidance', 'employer-workplace-wellness'] },
+    { path: '/services/womens-strength-training', files: ['womens-small-group-strength', 'womens-strength-guidance'] },
+  ];
+  for (const { path, files } of pages) {
+    const requested: string[] = [];
+    page.on('request', (r) => requested.push(r.url()));
+    await page.goto(path);
+    const figures = page.getByRole('main').locator('figure:has(figcaption)');
+    await expect(figures).toHaveCount(2);
+    await expect(figures.locator('figcaption')).toHaveText(['Illustrative imagery', 'Illustrative imagery']);
+    const imgs = figures.locator('img');
+    await expect(imgs.nth(0)).toHaveAttribute('loading', 'eager');
+    await expect(imgs.nth(1)).toHaveAttribute('loading', 'lazy');
+    for (let i = 0; i < 2; i++) {
+      await imgs.nth(i).scrollIntoViewIfNeeded();
+      await expect(imgs.nth(i)).toHaveAttribute('alt', /.{20,}/);
+      await expect.poll(() => imgs.nth(i).evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+      expect(await imgs.nth(i).evaluate((img: HTMLImageElement) => img.currentSrc)).toContain(files[i]);
+      // 3:2 frame, never stretched (object-fit: cover).
+      const box = await figures.nth(i).locator('picture').boundingBox();
+      expect(Math.abs(box!.width / box!.height - 1.5)).toBeLessThan(0.02);
+      expect(await imgs.nth(i).evaluate((img) => getComputedStyle(img).objectFit)).toBe('cover');
+    }
+    expect(requested.filter((u) => u.includes('program-photos-grid'))).toEqual([]);
+    expect(await horizontalOverflow(page)).toEqual([]);
+    page.removeAllListeners('request');
+  }
+});

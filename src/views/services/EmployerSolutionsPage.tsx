@@ -6,10 +6,18 @@ import { Band, CenteredCta, SectionIntro } from '../../components/blocks/Blocks'
 import { DisclosureList } from '../../components/blocks/Disclosure';
 import { TealHero } from '../../components/blocks/TealHero';
 import { ButtonLink } from '../../components/ui/Button';
-import { Photo } from '../../components/ui/Photo';
+import { ProgramPhoto } from './ProgramPhoto';
 import styles from './ProgramPage.module.css';
 
 const program = PROGRAM_BY_SLUG['employer-solutions'];
+
+/** Generated illustrations (scripts/build-program-images.mjs); alt text never presents the people as Stride staff or clients. */
+const HERO_PHOTO = media('employer-ergonomic-guidance', 'A physical therapist leans over a desk to give an office worker guidance on his workstation set-up', '50% 35%');
+const WELLNESS_PHOTO = media(
+  'employer-workplace-wellness',
+  'An instructor leads a group of office colleagues through a standing stretch during a workplace wellness session',
+  '50% 30%',
+);
 
 /** Enquiries go to the Contact page's request form with Employer Solutions preselected as the service. */
 const ENQUIRY_HREF = programContactHref('employer-solutions');
@@ -101,11 +109,13 @@ export default function EmployerSolutionsPage() {
             </ButtonLink>
           </>
         }
+        aside={<ProgramPhoto image={HERO_PHOTO} onDark priority sizes="(min-width: 1280px) 540px, (min-width: 900px) 44vw, 100vw" />}
+        wideCopy
       />
 
       <Band labelledBy="employer-about">
-        <div className={`container ${styles.about}`}>
-          <div>
+        <div className="container">
+          <div className={styles.introText}>
             <h2 id="employer-about" className={styles.aboutTitle}>
               Movement support for the way your team works
             </h2>
@@ -118,7 +128,6 @@ export default function EmployerSolutionsPage() {
               your workplace.
             </p>
           </div>
-          <Photo image={media(program.image, program.imageAlt)} className={styles.aboutPhoto} sizes="(min-width: 900px) 42vw, 100vw" priority />
         </div>
       </Band>
 
@@ -155,17 +164,20 @@ export default function EmployerSolutionsPage() {
       <Band tone="warm" labelledBy="employer-steps">
         <div className="container">
           <SectionIntro id="employer-steps" eyebrow="How it works" title="Four simple steps" />
-          <ol className={styles.steps}>
-            {STEPS.map((step, i) => (
-              <li key={step.title} className={styles.step}>
-                <span className={styles.stepNumber} aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
+          <div className={styles.feature}>
+            <ProgramPhoto image={WELLNESS_PHOTO} sizes="(min-width: 1280px) 590px, (min-width: 900px) 46vw, 100vw" />
+            <ol className={`${styles.steps} ${styles.featureSteps}`}>
+              {STEPS.map((step, i) => (
+                <li key={step.title} className={styles.step}>
+                  <span className={styles.stepNumber} aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <h3>{step.title}</h3>
+                  <p>{step.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </Band>
 

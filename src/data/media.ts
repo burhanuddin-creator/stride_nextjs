@@ -14,14 +14,17 @@ import { HOME_MEDIA_MANIFEST } from './generated/homeMediaManifest';
 import { MEDIA_MANIFEST } from './generated/mediaManifest';
 import { HOME_FILES, SITE_FILES } from './generated/imageFiles';
 import { POSTER_MEDIA_MANIFEST } from './generated/posterMediaManifest';
+import { PROGRAM_MEDIA_MANIFEST } from './generated/programMediaManifest';
 import type { SiteImage } from './images';
 
 /**
  * Complete-site package images (scripts/build-site-images.mjs) plus the Home package hero, the separately
  * supplied portrait of Dr. Arva Gadly (scripts/build-home-images.mjs) and the Home "Coming Soon" poster
- * (scripts/build-poster-images.mjs). Home, portrait and poster files live in src/assets/images/home/.
+ * (scripts/build-poster-images.mjs), plus the program-page photographs cut from the supplied 2×2 grid
+ * (scripts/build-program-images.mjs — generated illustrations, like the package scenes). Home, portrait, poster and
+ * program files live in src/assets/images/home/.
  */
-const HOME_FOLDER_MANIFEST = { ...HOME_MEDIA_MANIFEST, ...POSTER_MEDIA_MANIFEST };
+const HOME_FOLDER_MANIFEST = { ...HOME_MEDIA_MANIFEST, ...POSTER_MEDIA_MANIFEST, ...PROGRAM_MEDIA_MANIFEST };
 const MANIFEST = { ...MEDIA_MANIFEST, ...HOME_FOLDER_MANIFEST };
 export type MediaId = keyof typeof MANIFEST;
 
