@@ -1186,3 +1186,84 @@ test('mobile: internal navigation arms the new page against the visible viewport
   expect(log.length).toBeGreaterThan(0);
   for (const entry of log) expect(entry.top).toBeLessThan(entry.barTop);
 });
+
+// ---------------------------------------------------------------- Body typography (shared .prose)
+
+const PROSE_PAGES = [
+  '/about',
+  '/about/meet-dr-gadly',
+  '/services/dry-needling',
+  '/what-we-treat/back-pain-sciatica',
+  '/patient-resources/direct-access',
+  '/patient-resources/first-visit',
+  '/services/employer-solutions',
+  '/services/womens-strength-training',
+];
+
+/** Paragraph alignment and leading for every visible multi-line paragraph in main. */
+function paragraphReport(page: Page) {
+  return page.evaluate(() =>
+    [...document.querySelectorAll<HTMLElement>('main p')]
+      .filter((p) => p.offsetParent && p.getBoundingClientRect().height > parseFloat(getComputedStyle(p).lineHeight) * 1.5)
+      .map((p) => {
+        const cs = getComputedStyle(p);
+        return {
+          text: (p.textContent ?? '').trim().slice(0, 30),
+          align: cs.textAlign,
+          last: cs.textAlignLast,
+          hyphens: cs.hyphens,
+          leading: parseFloat(cs.lineHeight) / parseFloat(cs.fontSize),
+          prose: p.matches('.prose > p, .prose > section > p'),
+          width: p.clientWidth,
+        };
+      }),
+  );
+}
+
+test('desktop: long body paragraphs are justified with a left-aligned last line, only in wide prose columns', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'desktop width');
+  expect(await page.goto('/about').then(() => page.locator('html').getAttribute('lang'))).toBe('en-US');
+  for (const path of PROSE_PAGES) {
+    await page.goto(path);
+    const report = await paragraphReport(page);
+    const justified = report.filter((p) => p.align === 'justify');
+    expect(justified.length, path).toBeGreaterThan(0);
+    for (const p of justified) {
+      expect(p.prose, `${path} ${p.text}`).toBe(true); // cards, lists, FAQs and intros stay left-aligned
+      expect(p.last, `${path} ${p.text}`).toBe('left');
+      expect(p.hyphens, `${path} ${p.text}`).toBe('auto');
+      expect(p.width, `${path} ${p.text}`).toBeGreaterThanOrEqual(576); // wide enough to avoid stretched spacing
+    }
+  }
+});
+
+test('narrow desktop columns (1024px) stay left-aligned', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'sets its own viewport');
+  await page.setViewportSize({ width: 1024, height: 900 });
+  await page.goto('/patient-resources/direct-access');
+  for (const p of await paragraphReport(page)) expect(p.align, p.text).not.toBe('justify');
+});
+
+for (const width of [360, 390, 768]) {
+  test(`${width}px: paragraphs are left-aligned, unhyphenated, with 1.6–1.75 body leading and no overflow`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'sets its own viewport');
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of [...PROSE_PAGES, '/', '/contact']) {
+      await page.goto(path);
+      for (const p of await paragraphReport(page)) {
+        expect(p.align, `${path} ${p.text}`).not.toBe('justify');
+        if (p.prose) {
+          expect(p.hyphens, `${path} ${p.text}`).not.toBe('auto');
+          expect(p.leading, `${path} ${p.text}`).toBeGreaterThanOrEqual(1.6);
+          expect(p.leading, `${path} ${p.text}`).toBeLessThanOrEqual(1.75);
+        }
+      }
+      expect(await horizontalOverflow(page), path).toEqual([]);
+    }
+  });
+}
+
+test('Home headings wrap naturally: no manual line breaks', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('main h2 br')).toHaveCount(0);
+});

@@ -117,7 +117,7 @@ export default function WomensStrengthPage() {
 
       <Band tone="subtle" labelledBy="strength-about">
         <div className="container">
-          <div className={styles.introText}>
+          <div className={`prose ${styles.introText}`}>
             <h2 id="strength-about" className={styles.aboutTitle}>
               Who it’s for
             </h2>

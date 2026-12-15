@@ -6,13 +6,9 @@
   font-size: clamp(1.75rem, 1.2rem + 2vw, 2.625rem);
 }
 
+/* Body typography (line height, measure, spacing, desktop justification): shared `.prose` in src/styles/global.css. */
 .aboutText {
   color: var(--color-text-body);
-  line-height: 1.75;
-}
-
-.aboutText + .aboutText {
-  margin-top: 1rem;
 }
 
 /* Card grid: two columns (services offered) or three (delivery options). */

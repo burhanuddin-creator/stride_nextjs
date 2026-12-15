@@ -67,7 +67,7 @@ export default function AboutPage() {
               <br />A different vision for care.
             </h2>
           </div>
-          <div className={styles.storyCopy}>
+          <div className={`prose ${styles.storyCopy}`}>
             <p>
               For Dr. Arva Gadly, starting Stride was personal. During her time in busy physical therapy clinics, she saw how easily appointments could become about keeping up with the schedule. She wanted to build a place where getting to know the person mattered as much as understanding their pain.
             </p>
@@ -103,7 +103,7 @@ export default function AboutPage() {
             className={styles.portrait}
             sizes="(min-width: 900px) 34vw, 400px"
           />
-          <div className={styles.doctorCopy}>
+          <div className={`prose ${styles.doctorCopy}`}>
             <Eyebrow>Meet our founder</Eyebrow>
             <h2 id="founder-title" className={styles.doctorName}>
               Dr. Arva Gadly
@@ -126,7 +126,7 @@ export default function AboutPage() {
 
       <Band tone="subtle" labelledBy="community-title">
         <div className={`container ${styles.community}`}>
-          <div className={styles.communityCopy}>
+          <div className={`prose ${styles.communityCopy}`}>
             <Eyebrow>Putting down roots</Eyebrow>
             <h2 id="community-title" className={styles.communityTitle}>
               Bringing that vision to Westmont.

@@ -131,7 +131,7 @@ export default function HomePage() {
             <div>
               <Eyebrow>Life happens in the everyday</Eyebrow>
               <h2 id="home-moments-title" className={styles.h2}>
-                What would you like <br className={styles.br} />
+                What would you like
                 to feel easier?
               </h2>
             </div>
@@ -152,7 +152,7 @@ export default function HomePage() {
           <div className={styles.differenceHeading}>
             <Eyebrow>The Stride difference</Eyebrow>
             <h2 id="home-difference-title" className={styles.h2}>
-              Care that gets <br className={styles.br} />
+              Care that gets
               to know you.
             </h2>
             <p className={styles.headText}>
@@ -216,7 +216,7 @@ export default function HomePage() {
           <div className={styles.faqIntro}>
             <Eyebrow>Before your first stride</Eyebrow>
             <h2 id="home-faq-title" className={styles.h2}>
-              Getting started, <br className={styles.br} />
+              Getting started,
               made clearer.
             </h2>
             <p className={styles.headText}>It’s natural to have questions. Here are a few answers to help you feel more prepared.</p>
@@ -236,7 +236,7 @@ export default function HomePage() {
         <div className="container">
           <Eyebrow>Your next stride</Eyebrow>
           <h2 id="home-start-title" className={styles.startTitle}>
-            Let’s start with <br className={styles.br} />
+            Let’s start with
             what matters to you.
           </h2>
           <p className={styles.startText}>Tell us what feels difficult and what you want to get back to. We’ll help you take the next step.</p>

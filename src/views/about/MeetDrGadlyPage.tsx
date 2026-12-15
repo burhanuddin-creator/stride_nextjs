@@ -91,7 +91,7 @@ export default function MeetDrGadlyPage() {
             sizes="(min-width: 900px) 34vw, 400px"
             priority
           />
-          <div className={styles.doctorCopy}>
+          <div className={`prose ${styles.doctorCopy}`}>
             <Eyebrow>Your physical therapist</Eyebrow>
             <h2 id="profile-title" className={styles.doctorName}>
               Dr. Arva Gadly
@@ -202,7 +202,7 @@ export default function MeetDrGadlyPage() {
       </Band>
 
       <Band labelledBy="first-conversation-title">
-        <div className={`container ${styles.reading}`}>
+        <div className={`container prose ${styles.reading}`}>
           <Eyebrow>Your first conversation</Eyebrow>
           <h2 id="first-conversation-title" className={styles.sectionTitle}>
             You can arrive with questions.

@@ -115,7 +115,7 @@ export default function EmployerSolutionsPage() {
 
       <Band labelledBy="employer-about">
         <div className="container">
-          <div className={styles.introText}>
+          <div className={`prose ${styles.introText}`}>
             <h2 id="employer-about" className={styles.aboutTitle}>
               Movement support for the way your team works
             </h2>

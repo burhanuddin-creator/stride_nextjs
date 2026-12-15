@@ -232,13 +232,8 @@
   align-items: start;
 }
 
-.mainColumn > p + p,
 .mainColumn > h2 + p {
   margin-top: 1rem;
-}
-
-.mainColumn > p {
-  line-height: 1.75;
 }
 
 /* ---- Centered CTA ---- */

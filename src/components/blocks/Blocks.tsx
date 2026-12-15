@@ -185,11 +185,11 @@ export function NotePanel({ eyebrow, title, children }: { eyebrow?: string; titl
   );
 }
 
-/** Main copy with an aside panel beside it (stacks on small screens). */
+/** Main copy (shared `prose` body typography) with an aside panel beside it (stacks on small screens). */
 export function TwoColumn({ children, aside, className }: { children: ReactNode; aside?: ReactNode; className?: string }) {
   return (
     <div className={['container', styles.twoColumn, className].filter(Boolean).join(' ')}>
-      <div className={styles.mainColumn}>{children}</div>
+      <div className={`prose ${styles.mainColumn}`}>{children}</div>
       {aside}
     </div>
   );

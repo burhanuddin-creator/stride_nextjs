@@ -13,7 +13,7 @@ export function ArticlePage({ article }: { article: EducationArticle }) {
       <ResourceHero title={article.title} text={article.description} />
 
       <Band label={article.title}>
-        <article className={`container ${styles.reading}`}>
+        <article className={`container prose ${styles.reading}`}>
           <Eyebrow>{article.category}</Eyebrow>
           {article.sections.map((section) => (
             <section key={section.heading}>

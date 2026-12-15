@@ -48,7 +48,7 @@ export default function ServicePage({ slug }: { slug: string }) {
 
       <Band labelledBy="service-about">
         <div className={`container ${styles.about}`}>
-          <div>
+          <div className="prose">
             <h2 id="service-about" className={styles.aboutTitle}>
               {service.about.heading}
             </h2>

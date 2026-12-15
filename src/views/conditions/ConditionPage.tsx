@@ -53,7 +53,7 @@ export default function ConditionPage({ slug }: { slug: string }) {
 
       <Band tone="warm" labelledBy="condition-about">
         <div className={`container ${styles.about}`}>
-          <div>
+          <div className="prose">
             <Eyebrow>{condition.about.eyebrow}</Eyebrow>
             <h2 id="condition-about" className={styles.aboutTitle}>
               {condition.about.heading}

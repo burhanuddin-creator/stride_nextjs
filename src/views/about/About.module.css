@@ -9,14 +9,10 @@
   font-size: clamp(1.75rem, 1.2rem + 2vw, 2.625rem);
 }
 
+/* Paragraph line height, measure, spacing and desktop justification: shared `.prose` (src/styles/global.css). */
 .storyCopy p {
   color: var(--color-text-body);
   font-size: clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem);
-  line-height: 1.85;
-}
-
-.storyCopy p + p {
-  margin-top: 1.25rem;
 }
 
 /* ---- Founding statement (sand, centered) ---- */
@@ -69,11 +65,6 @@
 
 .doctorCopy > p:not(.role) {
   color: var(--color-text-body);
-  line-height: 1.75;
-}
-
-.doctorCopy > p:not(.role) + p {
-  margin-top: 1rem;
 }
 
 .doctorAction {
@@ -95,7 +86,6 @@
 .communityCopy p {
   margin-top: 1rem;
   color: var(--color-text-body);
-  line-height: 1.75;
 }
 
 .actions {
@@ -209,7 +199,6 @@
 .reading p {
   margin-block: 1rem 1.25rem;
   color: var(--color-text-body);
-  line-height: 1.8;
 }
 
 @media (max-width: 899px) {

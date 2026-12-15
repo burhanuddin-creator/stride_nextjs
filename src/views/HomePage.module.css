@@ -446,12 +446,6 @@
   }
 }
 
-@media (max-width: 899px) {
-  .br {
-    display: none;
-  }
-}
-
 @media (max-width: 719px) {
   .sectionHead,
   .difference,

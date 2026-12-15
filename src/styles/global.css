@@ -231,6 +231,47 @@ h3[tabindex='-1']:focus {
   outline: none;
 }
 
+/*
+ * Long-form body copy (shared): service, condition and program introductions, About and Meet Dr. Gadly, patient
+ * resources and articles. Put `prose` on the column that holds the paragraphs; only its own paragraphs (and those of
+ * article sections) are styled, so headings, lists, cards, FAQs, forms and buttons inside keep their own alignment.
+ *
+ * - Everywhere: a readable measure (about 60–75 characters), 1.7 line height, even 1rem paragraph spacing, balanced
+ *   last lines, and long words or addresses wrap instead of overflowing.
+ * - Phones, tablets and narrow columns: left-aligned, no automatic hyphenation, so no stretched gaps or broken words.
+ * - Desktop (1024px+), only when the column itself is at least 36rem wide: justified, last line left-aligned, with
+ *   restrained automatic hyphenation (document language: <html lang="en-US">).
+ */
+.prose {
+  container: prose / inline-size;
+}
+
+.prose > p,
+.prose > section > p {
+  max-width: 34em;
+  line-height: 1.7;
+  overflow-wrap: break-word;
+  text-wrap: pretty;
+}
+
+.prose > p + p,
+.prose > section > p + p {
+  margin-top: 1rem;
+}
+
+@media (min-width: 1024px) {
+  @container prose (min-width: 36rem) {
+    .prose > p,
+    .prose > section > p {
+      text-align: justify;
+      text-align-last: left;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+      hyphenate-limit-chars: 8 3 3;
+    }
+  }
+}
+
 .container {
   width: 100%;
   max-width: var(--container-max);
