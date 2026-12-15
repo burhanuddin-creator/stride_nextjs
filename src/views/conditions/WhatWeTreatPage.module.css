@@ -36,16 +36,18 @@
   text-decoration: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+/* Desktop hover: a subtle 4px lift with a soft shadow (pointer devices only; none under reduced motion). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .card {
     transition:
-      transform 0.2s ease,
-      box-shadow 0.2s ease;
+      transform var(--transition-hover),
+      box-shadow var(--transition-hover),
+      border-color var(--transition-hover);
   }
 
   .card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 28px rgb(0 63 73 / 8%);
+    box-shadow: var(--shadow-card-hover);
   }
 }
 

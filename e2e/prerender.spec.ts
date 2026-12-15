@@ -122,7 +122,7 @@ test.describe('without JavaScript', () => {
 
   test('scroll-reveal content stays visible', async ({ page }) => {
     await page.goto('/patient-resources/first-visit');
-    for (const el of await page.locator('[data-reveal]').all()) await expect(el).toBeVisible();
+    for (const el of await page.locator('[data-reveal-root]').all()) await expect(el).toBeVisible();
     await expect(page.locator('main li').first()).toBeVisible();
   });
 

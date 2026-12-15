@@ -490,11 +490,7 @@ export function AppointmentForm({ initialCare, initialService, topicLabel, servi
         {submitting ? 'Sending your request…' : ''}
       </p>
 
-      <p className={styles.disclaimer}>
-        Submitting this form does not confirm an appointment.
-        <br />
-        Our team will contact you to discuss your request.
-      </p>
+      <p className={styles.disclaimer}>Messages are answered within 1 business day. Submitting this form does not confirm an appointment.</p>
     </form>
   );
 }

@@ -6,6 +6,7 @@ import { ButtonLink } from '../../components/ui/Button';
 import { Eyebrow } from '../../components/ui/Eyebrow';
 import { ResourceContact, ResourceHero } from './shared';
 import styles from './Resources.module.css';
+import { Reveal } from '../../components/ui/Reveal';
 
 /** Patient Education (client package `#resource/patient-education`): the three linked articles. */
 export default function PatientEducationPage() {
@@ -41,7 +42,7 @@ export default function PatientEducationPage() {
         </div>
       </Band>
 
-      <section className={styles.access} data-surface="dark" aria-labelledby="access-title">
+      <Reveal className={styles.access} data-surface="dark" aria-labelledby="access-title">
         <div className={`container ${styles.accessInner}`}>
           <div>
             <h2 id="access-title">Looking for information about a specific concern?</h2>
@@ -51,7 +52,7 @@ export default function PatientEducationPage() {
             Explore What We Treat
           </ButtonLink>
         </div>
-      </section>
+      </Reveal>
 
       <ResourceContact
         title="Still have questions before getting started?"

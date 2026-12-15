@@ -2,11 +2,12 @@ import { media } from '../../data/media';
 import { PROGRAMS, programHref } from '../../data/programs';
 import { SERVICE_DETAIL_LIST, SERVICES_HERO } from '../../data/serviceDetails';
 import { serviceHref } from '../../data/services';
-import { CONTACT_HREF } from '../../utils/links';
+import { SCHEDULE_APPOINTMENT_PATH } from '../../utils/links';
 import { TealHero } from '../../components/blocks/TealHero';
 import { ButtonLink } from '../../components/ui/Button';
 import { Photo } from '../../components/ui/Photo';
 import styles from './ServicesPage.module.css';
+import { Reveal } from '../../components/ui/Reveal';
 
 /** Services overview (client package `#services`): faded-photo hero, alternating rows (the twelve services, then the programs), guidance timeline. */
 export default function ServicesPage() {
@@ -25,14 +26,14 @@ export default function ServicesPage() {
             <ButtonLink to="#directory" variant="clay">
               Explore All Services
             </ButtonLink>
-            <ButtonLink to={CONTACT_HREF} variant="ghost" arrow={false}>
-              Contact Stride
+            <ButtonLink to={SCHEDULE_APPOINTMENT_PATH} variant="ghost" arrow={false}>
+              Schedule an Appointment
             </ButtonLink>
           </>
         }
       />
 
-      <section id="directory" className={styles.directory} aria-labelledby="directory-title">
+      <Reveal id="directory" className={styles.directory} aria-labelledby="directory-title">
         <div className="container">
           <h2 id="directory-title" className={styles.directoryTitle}>
             Find the care that fits your goals.
@@ -68,9 +69,9 @@ export default function ServicesPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </Reveal>
 
-      <section className={styles.guidance} aria-labelledby="guidance-title">
+      <Reveal className={styles.guidance} aria-labelledby="guidance-title">
         <div className={`container ${styles.guidanceInner}`}>
           <h2 id="guidance-title">Not sure which service you need?</h2>
           <p className={styles.guidanceLead}>Start with an evaluation. Dr. Arva Gadly can help you understand your options.</p>
@@ -97,11 +98,11 @@ export default function ServicesPage() {
               <p>Connect care with meaningful movement.</p>
             </li>
           </ol>
-          <ButtonLink to={CONTACT_HREF} variant="clay">
-            Contact Stride
+          <ButtonLink to={SCHEDULE_APPOINTMENT_PATH} variant="clay">
+            Schedule an Appointment
           </ButtonLink>
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

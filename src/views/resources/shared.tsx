@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { PATIENT_RESOURCES_HREF, resourceHref, type PatientFaq } from '../../data/resources';
-import { CONTACT_HREF, CONTACT_QUESTION_HREF } from '../../utils/links';
+import { SCHEDULE_APPOINTMENT_PATH } from '../../utils/links';
 import { CenteredCta } from '../../components/blocks/Blocks';
 import { TealHero } from '../../components/blocks/TealHero';
 import { ButtonLink } from '../../components/ui/Button';
+import { CallButton } from '../../components/ui/CallButton';
 import styles from './Resources.module.css';
 
 export const RESOURCE_CONTACT_ID = 'resource-contact';
@@ -40,10 +41,8 @@ export function ResourceContact({ title, text }: { title: string; text: ReactNod
       text={text}
       actions={
         <>
-          <ButtonLink to={CONTACT_HREF}>Contact Stride</ButtonLink>
-          <ButtonLink to={CONTACT_QUESTION_HREF} variant="outline" arrow={false}>
-            Contact Stride
-          </ButtonLink>
+          <CallButton />
+          <ButtonLink to={SCHEDULE_APPOINTMENT_PATH}>Schedule an Appointment</ButtonLink>
         </>
       }
     />

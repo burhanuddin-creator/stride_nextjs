@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { primaryNav } from '../data/navigation';
-import { contactHref } from '../utils/links';
+import { SCHEDULE_APPOINTMENT_PATH } from '../utils/links';
 import { ButtonLink } from '../components/ui/Button';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { Curves } from '../components/ui/Curves';
@@ -22,7 +22,7 @@ export default function NotFoundPage() {
             </li>
           ))}
         </ul>
-        <ButtonLink to={contactHref()}>Request an Appointment</ButtonLink>
+        <ButtonLink to={SCHEDULE_APPOINTMENT_PATH}>Schedule an Appointment</ButtonLink>
       </div>
     </section>
   );

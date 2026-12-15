@@ -1,0 +1,52 @@
+.bar {
+  display: none;
+}
+
+@media (max-width: 1023px) {
+  .bar {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    /* Below the sticky header (z-index 50), so the open mobile menu panel always covers the bar. */
+    z-index: 40;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+    gap: 0.55rem;
+    padding: 0.6rem max(1rem, env(safe-area-inset-right)) calc(0.6rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    border-top: 1px solid var(--color-border-subtle);
+    background: var(--color-surface-page);
+    box-shadow: 0 -4px 20px rgb(0 63 73 / 7%);
+  }
+
+  .call,
+  .schedule {
+    display: flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+
+  .call {
+    background: var(--color-surface-sand);
+    color: var(--color-text-heading);
+  }
+
+  .schedule {
+    background: var(--color-action-primary);
+    color: var(--color-action-on-primary);
+  }
+}
+
+@media print {
+  .bar {
+    display: none;
+  }
+}

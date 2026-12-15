@@ -38,6 +38,21 @@
   background: var(--color-surface-subtle);
 }
 
+/* Desktop hover: a subtle 4px lift with a soft shadow (pointer devices only; none under reduced motion). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      transform var(--transition-hover),
+      box-shadow var(--transition-hover),
+      border-color var(--transition-hover);
+  }
+
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
 .cardLabel {
   display: block;
   margin-bottom: 0.6rem;

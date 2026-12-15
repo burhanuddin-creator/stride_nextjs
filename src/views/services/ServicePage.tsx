@@ -5,7 +5,7 @@ import { conditionHref } from '../../data/conditions';
 import { servicePageCopy } from '../../data/priorityPages';
 import { SERVICE_DETAILS } from '../../data/serviceDetails';
 import { isServiceSlug, SERVICES_INDEX_HREF, serviceHref } from '../../data/services';
-import { FOUNDER_HREF, serviceContactHref } from '../../utils/links';
+import { FOUNDER_HREF, SCHEDULE_APPOINTMENT_PATH } from '../../utils/links';
 import { AppointmentBanner, Band, NumberedCards, SectionIntro } from '../../components/blocks/Blocks';
 import { DisclosureList } from '../../components/blocks/Disclosure';
 import { TealHero } from '../../components/blocks/TealHero';
@@ -23,7 +23,8 @@ export default function ServicePage({ slug }: { slug: string }) {
   const service = isServiceSlug(slug) ? SERVICE_DETAILS[slug] : undefined;
   if (!service) notFound();
 
-  const appointmentHref = serviceContactHref(service.slug);
+  // Every appointment action goes to the single scheduling destination.
+  const appointmentHref = SCHEDULE_APPOINTMENT_PATH;
   const copy = servicePageCopy[service.slug];
 
   return (
@@ -35,8 +36,8 @@ export default function ServicePage({ slug }: { slug: string }) {
         text={copy?.introduction ?? service.heroText}
         actions={
           <>
-            <ButtonLink to={appointmentHref} variant="clay" aria-label={`Request an Appointment for ${service.title}`}>
-              Request an Appointment
+            <ButtonLink to={appointmentHref} variant="clay" aria-label={`Schedule an Appointment for ${service.title}`}>
+              Schedule an Appointment
             </ButtonLink>
             <ButtonLink to={SERVICES_INDEX_HREF} variant="ghost" arrow={false}>
               Explore All Services
@@ -129,8 +130,8 @@ export default function ServicePage({ slug }: { slug: string }) {
         text={service.appointment.text}
         image={media(service.appointment.image, service.appointment.image === service.about.image && copy ? '' : service.appointment.alt)}
         action={
-          <ButtonLink to={appointmentHref} variant="clay" aria-label={`Request an Appointment for ${service.title}`}>
-            Request an Appointment
+          <ButtonLink to={appointmentHref} variant="clay" aria-label={`Schedule an Appointment for ${service.title}`}>
+            Schedule an Appointment
           </ButtonLink>
         }
       />

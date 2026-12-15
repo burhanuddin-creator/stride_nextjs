@@ -3,7 +3,7 @@ import { conditionHref } from '../../data/conditions';
 import { portrait } from '../../data/media';
 import { resourceHref } from '../../data/resources';
 import { serviceHref } from '../../data/services';
-import { ABOUT_HREF, CONTACT_HREF } from '../../utils/links';
+import { ABOUT_HREF, SCHEDULE_APPOINTMENT_PATH } from '../../utils/links';
 import { ApproachTabs } from '../../components/about/ApproachTabs';
 import { Band } from '../../components/blocks/Blocks';
 import { DisclosureList } from '../../components/blocks/Disclosure';
@@ -14,6 +14,7 @@ import { Photo } from '../../components/ui/Photo';
 import { ArrowLink } from '../resources/shared';
 import { AboutClosing } from './AboutPage';
 import styles from './About.module.css';
+import { Reveal } from '../../components/ui/Reveal';
 
 const APPROACH = [
   {
@@ -72,8 +73,8 @@ export default function MeetDrGadlyPage() {
         text="Get to know the physical therapist behind Stride’s approach to personal, practical care."
         actions={
           <>
-            <ButtonLink to={CONTACT_HREF} variant="clay">
-              Contact Stride
+            <ButtonLink to={SCHEDULE_APPOINTMENT_PATH} variant="clay">
+              Schedule an Appointment
             </ButtonLink>
             <ButtonLink to={ABOUT_HREF} variant="ghost">
               Our Story
@@ -116,13 +117,13 @@ export default function MeetDrGadlyPage() {
         </div>
       </Band>
 
-      <section id="her-approach" className={styles.approach} aria-labelledby="approach-title">
+      <Reveal id="her-approach" className={styles.approach} aria-labelledby="approach-title">
         <div className="container">
           <Eyebrow>Her approach</Eyebrow>
           <h2 id="approach-title">Understand the person. Connect the plan.</h2>
           <ApproachTabs tabs={APPROACH} label="Explore Dr. Arva Gadly’s approach" />
         </div>
-      </section>
+      </Reveal>
 
       <Band labelledBy="experience-title">
         <div className="container">

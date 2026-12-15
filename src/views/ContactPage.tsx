@@ -7,11 +7,13 @@ import { Band, CenteredCta } from '../components/blocks/Blocks';
 import { DisclosureList } from '../components/blocks/Disclosure';
 import { TealHero } from '../components/blocks/TealHero';
 import { ContactAppointmentForm } from '../components/sections/ContactAppointmentForm';
+import { WhenBookingOpen } from '../components/booking/BookingGate';
 import { AvailabilityNote } from '../components/ui/AvailabilityNote';
 import { ButtonAnchor, ButtonLink } from '../components/ui/Button';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { ArrowLink } from './resources/shared';
 import styles from './ContactPage.module.css';
+import { Reveal } from '../components/ui/Reveal';
 
 /**
  * Contact (client package `#contact`) around the existing appointment form. The package's demo form is not used:
@@ -27,21 +29,26 @@ export default function ContactPage() {
         text={<>Call <a href={phoneHref}>{site.phone}</a> with a question, request an evaluation, or find directions to our clinic on Fairview Avenue.</>}
         actions={
           <>
-            <ButtonLink to={`#${CONTACT_FORM_ID}`} variant="clay">
-              Request an Evaluation
-            </ButtonLink>
-            <ButtonLink to={SCHEDULE_APPOINTMENT_PATH} variant="light">
+            <ButtonLink to={SCHEDULE_APPOINTMENT_PATH} variant="clay">
               Schedule an Appointment
+            </ButtonLink>
+            <ButtonLink to={`#${CONTACT_FORM_ID}`} variant="light" arrow={false}>
+              Send Us a Message
             </ButtonLink>
             <ButtonLink to="#visit-clinic" variant="ghost" arrow={false}>
               Clinic Directions <span aria-hidden="true">↓</span>
             </ButtonLink>
           </>
         }
-        note={<AvailabilityNote tone="dark" />}
+        note={
+          <WhenBookingOpen>
+            <AvailabilityNote tone="dark" />
+          </WhenBookingOpen>
+        }
       />
 
-      <Band label="Contact details and appointment request">
+      {/* Holds the contact form: no entrance animation, so it is usable immediately. */}
+      <Band label="Contact details and appointment request" reveal={false}>
         <div className={`container ${styles.layout}`}>
           <div id="contact-details" className={styles.details}>
             <Eyebrow>We’re here to help</Eyebrow>
@@ -107,7 +114,7 @@ export default function ContactPage() {
         </div>
       </Band>
 
-      <section id="visit-clinic" className={styles.location} aria-labelledby="visit-title">
+      <Reveal id="visit-clinic" className={styles.location} aria-labelledby="visit-title">
         <div className={`container ${styles.locationLayout}`}>
           <div>
             <Eyebrow>Find your way to Stride</Eyebrow>
@@ -141,7 +148,7 @@ export default function ContactPage() {
             </a>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       <Band labelledBy="contact-faq-title">
         <div className="container">

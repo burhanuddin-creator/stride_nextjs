@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Link from 'next/link';
 import { BODY_AREA_OPTIONS, CONDITION_BY_SLUG, CONDITIONS, conditionHref, isConditionSlug, type ConditionInfo } from '../../data/conditions';
-import { conditionContactHref, contactHref } from '../../utils/links';
+import { SCHEDULE_APPOINTMENT_PATH } from '../../utils/links';
 import { ButtonLink } from '../ui/Button';
 import styles from './TreatmentFinder.module.css';
 
@@ -156,7 +156,7 @@ export function TreatmentFinder() {
           <button type="button" className={styles.back} onClick={() => go(3)}>
             <span aria-hidden="true">←</span> Back
           </button>
-          <ButtonLink to={condition ? conditionContactHref(condition.slug) : contactHref()}>Book Appointment</ButtonLink>
+          <ButtonLink to={SCHEDULE_APPOINTMENT_PATH}>Schedule an Appointment</ButtonLink>
         </div>
       </div>
     );

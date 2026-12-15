@@ -1,4 +1,4 @@
-import { useId, type CSSProperties, type ReactNode } from 'react';
+import { useId, type ReactNode } from 'react';
 import type { SiteImage } from '../../data/images';
 import { Reveal } from '../ui/Reveal';
 import { Eyebrow } from '../ui/Eyebrow';
@@ -7,13 +7,17 @@ import styles from './Blocks.module.css';
 
 export type BandTone = 'white' | 'subtle' | 'warm' | 'sand';
 
-/** Full-width page band with one of the package's background treatments. */
+/**
+ * Full-width page band with one of the package's background treatments. Its content fades in once when it scrolls into
+ * view (Reveal); pass `reveal={false}` for bands holding a form, so nothing ever delays using it.
+ */
 export function Band({
   tone = 'white',
   id,
   labelledBy,
   label,
   className,
+  reveal = true,
   children,
 }: {
   tone?: BandTone;
@@ -22,12 +26,21 @@ export function Band({
   /** Accessible name when the band has no visible heading. */
   label?: string;
   className?: string;
+  reveal?: boolean;
   children: ReactNode;
 }) {
+  const classes = [styles.band, styles[tone], className].filter(Boolean).join(' ');
+  if (!reveal) {
+    return (
+      <section id={id} aria-labelledby={labelledBy} aria-label={label} className={classes}>
+        {children}
+      </section>
+    );
+  }
   return (
-    <section id={id} aria-labelledby={labelledBy} aria-label={label} className={[styles.band, styles[tone], className].filter(Boolean).join(' ')}>
+    <Reveal id={id} aria-labelledby={labelledBy} aria-label={label} className={classes}>
       {children}
-    </section>
+    </Reveal>
   );
 }
 
@@ -111,39 +124,39 @@ function Arrow() {
   );
 }
 
-/** Two columns of arrow-led everyday activities that slide in on scroll (condition pages). */
+/** Two columns of arrow-led everyday activities (condition pages); each item rises in with its section (Band). */
 export function ArrowColumns({ items }: { items: readonly string[] }) {
   const half = Math.ceil(items.length / 2);
   const columns = [items.slice(0, half), items.slice(half)];
   return (
-    <Reveal className={styles.arrowColumns}>
+    <div className={styles.arrowColumns}>
       {columns.map((column, c) => (
         <ul key={c} className={styles.arrowList}>
-          {column.map((item, i) => (
-            <li key={item} className={styles.revealItem} style={{ '--reveal-delay': `${i * 95}ms` } as CSSProperties}>
+          {column.map((item) => (
+            <li key={item}>
               <Arrow />
               <span>{item}</span>
             </li>
           ))}
         </ul>
       ))}
-    </Reveal>
+    </div>
   );
 }
 
-/** Arrow checklist with dividers that slides in on scroll (first-visit preparation). */
+/** Arrow checklist with dividers (first-visit preparation); each item rises in with its section (Band). */
 export function Checklist({ items }: { items: readonly string[] }) {
   return (
-    <Reveal as="ul" className={styles.checklist}>
-      {items.map((item, i) => (
-        <li key={item} className={styles.revealItem} style={{ '--reveal-delay': `${(i % 3) * 70}ms` } as CSSProperties}>
+    <ul className={styles.checklist}>
+      {items.map((item) => (
+        <li key={item}>
           <span className={styles.checkArrow} aria-hidden="true">
             →
           </span>
           <span>{item}</span>
         </li>
       ))}
-    </Reveal>
+    </ul>
   );
 }
 
@@ -197,20 +210,20 @@ export function CenteredCta({
   tone?: 'warm' | 'sand';
 }) {
   return (
-    <section id={id} className={[styles.centeredCta, styles[tone]].join(' ')} aria-labelledby={`${id}-title`}>
+    <Reveal id={id} className={[styles.centeredCta, styles[tone]].join(' ')} aria-labelledby={`${id}-title`}>
       <div className={`container ${styles.centeredInner}`}>
         <h2 id={`${id}-title`}>{title}</h2>
         <p>{text}</p>
         <div className={styles.actions}>{actions}</div>
       </div>
-    </section>
+    </Reveal>
   );
 }
 
 /** Sand appointment banner with copy, one action and a photo (service and condition pages). */
 export function AppointmentBanner({ id = 'appointment', title, text, action, image }: { id?: string; title: string; text: string; action: ReactNode; image: SiteImage }) {
   return (
-    <section id={id} className={styles.banner} aria-labelledby={`${id}-title`}>
+    <Reveal id={id} className={styles.banner} aria-labelledby={`${id}-title`}>
       <div className={`container ${styles.bannerInner}`}>
         <div className={styles.bannerCopy}>
           <h2 id={`${id}-title`}>{title}</h2>
@@ -219,6 +232,6 @@ export function AppointmentBanner({ id = 'appointment', title, text, action, ima
         </div>
         <Photo image={image} className={styles.bannerPhoto} sizes="(min-width: 900px) 45vw, 100vw" />
       </div>
-    </section>
+    </Reveal>
   );
 }

@@ -128,13 +128,37 @@
 
   --shadow-card: 0 1px 2px rgb(17 59 64 / 4%), 0 6px 20px rgb(17 59 64 / 5%);
   --shadow-header: 0 1px 0 var(--color-border-subtle);
+  /* Card hover lift (pointer devices only). */
+  --shadow-card-hover: 0 2px 4px rgb(17 59 64 / 5%), 0 14px 32px rgb(17 59 64 / 10%);
 
-  --header-height: 96px;
+  /* Sticky header = contact strip (desktop only) + main row. Sticky offsets and scroll padding use --header-height. */
+  --header-strip-height: 34px;
+  --header-bar-height: 96px;
+  --header-height: calc(var(--header-strip-height) + var(--header-bar-height));
   --transition-fast: 150ms ease;
+  --transition-hover: 220ms var(--ease-reveal);
+
+  /* Entrance motion (scroll reveals: src/styles/global.css; hero: TealHero.module.css). */
+  --ease-reveal: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-duration: 700ms;
+  --reveal-rise: 28px;
+  --reveal-shift: 32px;
+  --reveal-stagger: 100ms;
 }
 
 @media (max-width: 1023px) {
   :root {
-    --header-height: 72px;
+    --header-strip-height: 0px;
+    --header-bar-height: 72px;
+  }
+}
+
+/* Phones: the same entrance with shorter travel and quicker stagger. */
+@media (max-width: 767px) {
+  :root {
+    --reveal-duration: 600ms;
+    --reveal-rise: 20px;
+    --reveal-shift: 18px;
+    --reveal-stagger: 70ms;
   }
 }

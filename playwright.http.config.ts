@@ -27,6 +27,13 @@ export default defineConfig({
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
     timeout: 400_000,
-    env: { NEXT_PUBLIC_OFFLINE_FORM_TEST: 'false', NEXT_PUBLIC_API_BASE_URL: 'http://api.stride.test/api/v1', SITE_URL: '', SITE_ENV: '' },
+    // BOOKING_OPENS_AT in the past: these specs cover the online booking contract (paused state: playwright.paused.config.ts).
+    env: {
+      NEXT_PUBLIC_OFFLINE_FORM_TEST: 'false',
+      NEXT_PUBLIC_API_BASE_URL: 'http://api.stride.test/api/v1',
+      SITE_URL: '',
+      SITE_ENV: '',
+      BOOKING_OPENS_AT: '2000-01-01T00:00:00-06:00',
+    },
   },
 });

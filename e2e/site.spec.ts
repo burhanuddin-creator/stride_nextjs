@@ -139,11 +139,11 @@ test('desktop navigation shows the active page', async ({ page }, testInfo) => {
   await expect(page.getByRole('heading', { level: 1 })).toBeFocused();
 });
 
-test('Contact Stride on a condition page opens the Contact page', async ({ page }) => {
+test('Schedule an Appointment on a condition page opens the scheduling page', async ({ page }) => {
   await page.goto('/what-we-treat/arthritis');
-  await page.getByRole('main').getByRole('link', { name: 'Contact Stride' }).first().click();
-  await expect(page).toHaveURL(/\/contact$/);
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Contact Stride Physical Therapy in Westmont');
+  await page.getByRole('main').getByRole('link', { name: 'Schedule an Appointment' }).first().click();
+  await expect(page).toHaveURL(/\/contact\/schedule-appointment$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Schedule an Appointment');
 });
 
 test('header: "Schedule an Appointment" opens online booking on desktop and mobile', async ({ page }, testInfo) => {
@@ -239,10 +239,12 @@ test('mobile Services submenu works by touch', async ({ browser }) => {
   await context.close();
 });
 
-test('service appointment CTA preselects the service, which survives validation and is submitted', async ({ page }) => {
+test('service appointment CTA opens scheduling; a ?service= contact link still preselects the service and submits', async ({ page }) => {
   await page.goto('/services/dry-needling');
-  await page.getByRole('link', { name: 'Request an Appointment for Dry Needling' }).first().click();
-  await expect(page).toHaveURL(/service=dry-needling/);
+  await page.getByRole('link', { name: 'Schedule an Appointment for Dry Needling' }).first().click();
+  await expect(page).toHaveURL(/\/contact\/schedule-appointment$/);
+
+  await page.goto('/contact?care=physical_therapy&service=dry-needling#request-form');
   const service = page.getByLabel('Specific service (optional)');
   await expect(service).toHaveValue('dry-needling');
   await expect(page.getByLabel(/What can we help you with/)).toHaveValue('physical_therapy');
@@ -486,7 +488,7 @@ for (const [name, width, height] of HOME_VIEWPORTS) {
     }
 
     const bar = page.getByRole('navigation', { name: 'Quick clinic actions' });
-    if (width < 720) {
+    if (width < 1024) {
       await expect(bar).toBeVisible();
       // At the very bottom, the fixed bar must not cover the footer's last line.
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
@@ -515,7 +517,7 @@ test('hero: Home is copy-only and compact on mobile; desktop unchanged; Services
   await page.goto('/');
   const homeHero = page.locator('section[aria-labelledby="page-title"]');
   await expect(homeHero.locator('img').first()).toBeHidden();
-  await expect(homeHero.getByRole('link', { name: 'Contact Stride' })).toBeVisible();
+  await expect(homeHero.getByRole('link', { name: 'Schedule an Appointment' })).toBeVisible();
   expect((await homeHero.boundingBox())!.height).toBeLessThan(520);
 
   const services = await heroBoxes('/services');
@@ -721,7 +723,7 @@ test('Home hero slider: welcome first, poster second, accessible controls, no mo
 
     await slider.getByRole('button', { name: 'Previous slide' }).click();
     await expect(welcome).not.toHaveAttribute('inert', '');
-    await expect(page.getByRole('link', { name: 'Contact Stride' }).first()).toBeVisible();
+    await expect(page.getByRole('main').getByRole('link', { name: 'Schedule an Appointment' }).first()).toBeVisible();
     await context.close();
   }
 });
@@ -806,13 +808,14 @@ test('program pages are in the Services menu on desktop and mobile', async ({ pa
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Small-Group Strength Training for Women in Westmont');
 });
 
-test('Home experience figures and availability footnotes are visible; Contact and booking show the availability note', async ({ page }) => {
+test('Home has no credibility counters; with scheduling open the availability note shows on Home, Contact and booking', async ({ page }) => {
   await page.goto('/');
-  const experience = page.getByRole('region', { name: /newly opened clinic/ });
-  for (const value of ['96%', '10,000+', '1,000+', '7+ years']) await expect(experience.getByText(value, { exact: false }).first()).toBeVisible();
-  await expect(experience.getByText('*Patient satisfaction, visits, and patients helped reflect experience in a previous role.')).toBeVisible();
-  await expect(experience.getByRole('link')).toHaveCount(0); // the 96% figure is not linked to reviews
+  for (const text of ['96%', '10,000+', '1,000+', '7+ years', 'reflect experience in a previous role']) {
+    await expect(page.getByText(text, { exact: false })).toHaveCount(0);
+  }
   const start = page.getByRole('region', { name: /what matters to you/ });
+  await expect(start.getByRole('link', { name: 'Call Stride at (630) 828-3322' })).toHaveAttribute('href', 'tel:+16308283322');
+  await expect(start.getByRole('link', { name: 'Schedule an Appointment' })).toHaveAttribute('href', '/contact/schedule-appointment');
   await expect(start.getByText('Same-day / next-day appointments available*')).toBeVisible();
   await expect(start.getByText('*Subject to availability.')).toBeVisible();
   for (const path of ['/contact', '/contact/schedule-appointment']) {
@@ -851,4 +854,241 @@ test('program pages: editorial photos load with alt text and captions; only the 
     expect(await horizontalOverflow(page)).toEqual([]);
     page.removeAllListeners('request');
   }
+});
+
+// ---------------------------------------------------------------- Shared header phone, mobile bar, CTAs, footer, reveal
+
+test('header shows the click-to-call number (desktop strip, mobile call button) and Schedule an Appointment', async ({ page }, testInfo) => {
+  await page.goto('/');
+  const banner = page.getByRole('banner');
+  const call = banner.getByRole('link', { name: 'Call Stride at (630) 828-3322' }).filter({ visible: true });
+  await expect(call).toHaveCount(1);
+  await expect(call).toHaveAttribute('href', 'tel:+16308283322');
+  if (testInfo.project.name === 'desktop') {
+    await expect(call).toHaveText('(630) 828-3322');
+    await expect(banner.getByRole('link', { name: 'Schedule an Appointment' }).filter({ visible: true })).toHaveAttribute('href', '/contact/schedule-appointment');
+  } else {
+    await page.getByRole('button', { name: 'Menu' }).click();
+    const menu = page.getByRole('navigation', { name: 'Main (mobile)' });
+    await expect(menu.getByRole('link', { name: 'Call Stride at (630) 828-3322' })).toHaveText('Call (630) 828-3322');
+  }
+  expect(await horizontalOverflow(page)).toEqual([]);
+});
+
+test('mobile bar: Call and Schedule an Appointment on every page, never covering the footer or legal links', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'mobile only');
+  test.setTimeout(120_000);
+  for (const path of ['/', '/services/dry-needling', '/contact', '/contact/schedule-appointment', '/patient-resources/faqs', '/nope']) {
+    await page.goto(path);
+    const bar = page.getByRole('navigation', { name: 'Quick clinic actions' });
+    await expect(bar).toBeVisible();
+    await expect(bar.getByRole('link', { name: 'Call Stride at (630) 828-3322' })).toHaveAttribute('href', 'tel:+16308283322');
+    await expect(bar.getByRole('link', { name: 'Schedule an Appointment' })).toHaveAttribute('href', '/contact/schedule-appointment');
+    // Some pages keep growing while client content loads (e.g. demo availability): scroll to the end until it settles.
+    for (const target of [page.getByRole('button', { name: 'Accessibility' }), page.getByText(/Design and Developed by/)]) {
+      await expect
+        .poll(async () => {
+          await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+          const barTop = (await bar.boundingBox())!.y;
+          const box = (await target.boundingBox())!;
+          return box.y + box.height - (barTop + 1);
+        }, { message: path })
+        .toBeLessThanOrEqual(0);
+    }
+  }
+  await expect(page.getByRole('navigation', { name: 'Quick clinic actions' })).toHaveCount(1);
+});
+
+test('mobile bar keeps a focused contact form field clear of it', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'mobile only');
+  await page.goto('/contact');
+  const field = page.getByLabel(/Brief notes/);
+  await field.focus();
+  await page.waitForTimeout(400);
+  const barTop = (await page.getByRole('navigation', { name: 'Quick clinic actions' }).boundingBox())!.y;
+  const box = (await field.boundingBox())!;
+  expect(box.y + Math.min(box.height, 60)).toBeLessThanOrEqual(barTop);
+});
+
+test('appointment CTAs all point to the single scheduling page', async ({ page }) => {
+  test.setTimeout(120_000);
+  for (const path of ['/', '/services/physical-therapy', '/what-we-treat/back-pain-sciatica', '/what-we-treat/arthritis', '/about', '/about/meet-dr-gadly', '/patient-resources/faqs', '/contact', '/nope']) {
+    await page.goto(path);
+    const ctas = page.getByRole('link', { name: /Schedule an Appointment|Request an Appointment|Request an Evaluation|Book Appointment/ });
+    expect(await ctas.count(), path).toBeGreaterThan(0);
+    for (const href of await ctas.evaluateAll((els) => els.map((el) => el.getAttribute('href')))) expect(href, path).toBe('/contact/schedule-appointment');
+  }
+  // The resource closing band offers Call + Schedule instead of two identical "Contact Stride" buttons.
+  await page.goto('/patient-resources/faqs');
+  await expect(page.getByRole('main').getByRole('link', { name: 'Contact Stride', exact: true })).toHaveCount(0);
+});
+
+test('contact form shows the response-time message once, near the submit button', async ({ page }) => {
+  await page.goto('/contact');
+  const message = page.getByText('Messages are answered within 1 business day. Submitting this form does not confirm an appointment.');
+  await expect(message).toHaveCount(1);
+  const submit = (await page.getByRole('button', { name: /Send My Request/ }).boundingBox())!;
+  const box = (await message.boundingBox())!;
+  expect(box.y - (submit.y + submit.height)).toBeLessThan(160);
+  await expect(page.getByText('Submitting this form does not confirm an appointment.', { exact: true })).toHaveCount(0);
+});
+
+test('footer lists the areas served as plain text (no city-page links), one clinic', async ({ page }) => {
+  await page.goto('/about');
+  const footer = page.getByRole('contentinfo');
+  const areas = footer.getByRole('region', { name: 'Areas We Serve' });
+  await expect(areas.getByRole('listitem')).toHaveText(['Westmont', 'Downers Grove', 'Clarendon Hills', 'Hinsdale', 'Darien', 'Oak Brook', 'Lombard', 'Willowbrook']);
+  await expect(areas.getByRole('link')).toHaveCount(0);
+  await expect(areas).toContainText('From our one clinic in Westmont');
+  expect(await horizontalOverflow(page)).toEqual([]);
+});
+
+/** Records every reveal state change (item, state, step, kind) so short-lived attributes can be checked afterwards. */
+async function recordReveals(page: Page) {
+  await page.evaluate(() => {
+    const log: { text: string; state: string; step: string; kind: string }[] = [];
+    (window as unknown as { revealLog: typeof log }).revealLog = log;
+    new MutationObserver((records) => {
+      for (const r of records) {
+        const el = r.target as HTMLElement;
+        if (el.dataset.revealItem === 'in') {
+          log.push({ text: (el.textContent ?? '').trim().slice(0, 40), state: 'in', step: el.dataset.revealStep ?? '', kind: el.dataset.revealKind ?? '' });
+        }
+      }
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-reveal-item'] });
+  });
+}
+
+function revealLog(page: Page) {
+  return page.evaluate(() => (window as unknown as { revealLog: { text: string; state: string; step: string; kind: string }[] }).revealLog);
+}
+
+/** Scrolls down the page in viewport-sized steps, as a visitor would. */
+async function scrollThrough(page: Page) {
+  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  const step = (page.viewportSize()?.height ?? 800) * 0.6;
+  for (let y = 0; y < height; y += step) {
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+    await page.waitForTimeout(60);
+  }
+}
+
+test('sections reveal piece by piece on scroll, once, with no layout shift', async ({ page }) => {
+  await page.goto('/services/dry-needling');
+  const faq = page.locator('#faq');
+  const heading = faq.getByRole('heading', { level: 2 });
+  await expect(heading).toHaveAttribute('data-reveal-item', 'armed');
+  expect(await heading.evaluate((el) => getComputedStyle(el).opacity)).toBe('0');
+  const before = (await faq.boundingBox())!;
+  await recordReveals(page);
+  await faq.scrollIntoViewIfNeeded();
+  await expect.poll(() => heading.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+  // Played once, then handed back: no reveal attributes left, nothing re-hidden on scrolling back.
+  await expect(heading).not.toHaveAttribute('data-reveal-item', /.+/);
+  expect((await faq.boundingBox())!.height).toBe(before.height);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await faq.scrollIntoViewIfNeeded();
+  await expect(heading).not.toHaveAttribute('data-reveal-item', /.+/);
+  const played = (await revealLog(page)).filter((entry) => entry.text.length > 0);
+  expect(played.length).toBeGreaterThan(0);
+  expect(new Set(played.map((entry) => entry.text)).size).toBe(played.length); // each piece once
+});
+
+test('pieces revealed together are staggered in order, capped at four steps', async ({ page }) => {
+  await page.goto('/services/dry-needling');
+  await recordReveals(page);
+  await scrollThrough(page);
+  const steps = (await revealLog(page)).map((entry) => Number(entry.step));
+  expect(steps.length).toBeGreaterThan(5);
+  expect(steps.some((step) => step > 0)).toBe(true);
+  expect(Math.max(...steps)).toBeLessThanOrEqual(4);
+  // Every armed piece ends up visible.
+  await expect.poll(() => page.locator('[data-reveal-item]').count()).toBe(0);
+});
+
+test('photos beside text slide in from their side on desktop and rise on phones, without sideways overflow', async ({ page }, testInfo) => {
+  await page.goto('/services/dry-needling');
+  await recordReveals(page);
+  await page.locator('#appointment').scrollIntoViewIfNeeded();
+  await expect.poll(async () => (await revealLog(page)).find((entry) => entry.text === '')?.kind ?? null).toBe(testInfo.project.name === 'desktop' ? 'right' : 'rise');
+  await scrollThrough(page);
+  expect(await horizontalOverflow(page)).toEqual([]);
+});
+
+test('hero: the heading is visible from the first frame while the rest of the hero enters', async ({ page }) => {
+  await page.goto('/services/dry-needling');
+  const hero = page.locator('section[aria-labelledby="page-title"]');
+  const h1 = hero.getByRole('heading', { level: 1 });
+  expect(await h1.evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+  expect(await h1.evaluate((el) => getComputedStyle(el).animationName)).toContain('hero-settle');
+  const actions = hero.locator('a', { hasText: 'Schedule an Appointment' }).first();
+  expect(await actions.evaluate((el) => getComputedStyle(el.parentElement!).animationName)).toContain('hero-rise');
+  // The hero photo, where there is one, is never animated.
+  await page.goto('/services');
+  const img = page.locator('section[aria-labelledby="page-title"] img').first();
+  expect(await img.evaluate((el) => getComputedStyle(el.closest('figure')!).animationName)).toBe('none');
+});
+
+test('client-side navigation arms the new page\'s reveals', async ({ page }) => {
+  await page.goto('/what-we-treat');
+  await page.locator('main a[href="/what-we-treat/back-pain-sciatica"]').first().click();
+  await expect(page).toHaveURL(/\/what-we-treat\/back-pain-sciatica/);
+  await expect.poll(() => page.locator('[data-reveal-item="armed"]').count()).toBeGreaterThan(0);
+  await scrollThrough(page);
+  await expect.poll(() => page.locator('[data-reveal-item]').count()).toBe(0);
+});
+
+test('keyboard focus shows an armed section at once and keeps its focus ring', async ({ page }) => {
+  await page.goto('/services/dry-needling');
+  const link = page.locator('#appointment a').first();
+  await expect(link.locator('xpath=ancestor-or-self::*[@data-reveal-item="armed"]')).toHaveCount(1);
+  await link.focus();
+  await expect(page.locator('#appointment [data-reveal-item]')).toHaveCount(0);
+  expect(await link.evaluate((el) => getComputedStyle(el.closest('div')!).opacity)).toBe('1');
+  expect(await link.evaluate((el) => getComputedStyle(el).outlineStyle)).not.toBe('none');
+});
+
+test('section reveals never hide content under reduced motion or without JavaScript', async ({ browser }) => {
+  for (const options of [{ reducedMotion: 'reduce' as const }, { javaScriptEnabled: false }]) {
+    const context = await browser.newContext(options);
+    const page = await context.newPage();
+    await page.goto('/services/dry-needling');
+    await expect(page.locator('[data-reveal-item]')).toHaveCount(0);
+    const faq = page.locator('#faq');
+    await faq.scrollIntoViewIfNeeded();
+    expect(await faq.getByRole('heading', { level: 2 }).evaluate((el) => getComputedStyle(el).opacity)).toBe('1');
+    if (options.reducedMotion) {
+      const h1 = page.getByRole('heading', { level: 1 });
+      expect(await h1.evaluate((el) => getComputedStyle(el).animationName)).toBe('none');
+    }
+    await context.close();
+  }
+});
+
+test('desktop cards lift on hover; buttons nudge their arrow', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'hover devices only');
+  await page.goto('/what-we-treat');
+  const card = page.locator('main a[href^="/what-we-treat/"]').filter({ hasText: 'Learn More' }).first();
+  await card.scrollIntoViewIfNeeded();
+  await expect(page.locator('[data-reveal-item="in"]')).toHaveCount(0, { timeout: 3000 });
+  await card.hover();
+  await expect.poll(() => card.evaluate((el) => new DOMMatrix(getComputedStyle(el).transform).m42)).toBe(-4);
+});
+
+test('touch screens get no hover lift or sticky hover colours', async ({ browser }, testInfo) => {
+  test.skip(testInfo.project.name !== 'desktop', 'runs once with its own phone emulation');
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await context.newPage();
+  await page.goto('/what-we-treat');
+  expect(await page.evaluate(() => matchMedia('(hover: hover)').matches)).toBe(false);
+  const card = page.locator('main a[href^="/what-we-treat/"]').filter({ hasText: 'Learn More' }).first();
+  expect(await card.evaluate((el) => getComputedStyle(el).transitionProperty)).not.toContain('transform');
+  await context.close();
+});
+
+test('the contact form band is never animated', async ({ page }) => {
+  await page.goto('/contact');
+  await expect(page.locator('#request-form').locator('xpath=ancestor::*[@data-reveal-root]')).toHaveCount(0);
+  await scrollThrough(page);
+  await expect(page.locator('form [data-reveal-item], form[data-reveal-item]')).toHaveCount(0);
 });

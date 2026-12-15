@@ -15,9 +15,9 @@
   text-decoration: none;
   cursor: pointer;
   transition:
-    background-color var(--transition-fast),
-    color var(--transition-fast),
-    border-color var(--transition-fast);
+    background-color var(--transition-hover),
+    color var(--transition-hover),
+    border-color var(--transition-hover);
 }
 
 .button:disabled,
@@ -47,18 +47,10 @@
   color: var(--color-action-on-primary);
 }
 
-.primary:hover:not(:disabled) {
-  background: var(--color-action-primary-hover);
-}
-
 .outline {
   background: var(--color-surface-card);
   border-color: var(--color-border-strong);
   color: var(--color-text-heading);
-}
-
-.outline:hover {
-  background: var(--color-surface-tint-light);
 }
 
 .clay {
@@ -66,17 +58,9 @@
   color: var(--color-action-on-primary);
 }
 
-.clay:hover {
-  background: var(--color-action-clay-hover);
-}
-
 .light {
   background: var(--palette-white);
   color: var(--color-text-heading);
-}
-
-.light:hover {
-  background: var(--color-surface-parchment);
 }
 
 .ghost {
@@ -85,23 +69,52 @@
   color: var(--color-text-on-dark);
 }
 
-.ghost:hover {
-  background: rgb(255 255 255 / 10%);
-}
-
 .arrow {
   flex: none;
-  transition: transform var(--transition-fast);
+  transition: transform var(--transition-hover);
 }
 
-.button:hover .arrow,
 .button:focus-visible .arrow {
-  transform: translateX(2px);
+  transform: translateX(3px);
+}
+
+/* Hover only where a pointer can hover: touch screens would otherwise keep the hover colour after a tap. */
+@media (hover: hover) {
+  .primary:hover:not(:disabled) {
+    background: var(--color-action-primary-hover);
+  }
+
+  .outline:hover {
+    border-color: var(--color-text-heading);
+    background: var(--color-surface-tint-light);
+  }
+
+  .clay:hover {
+    background: var(--color-action-clay-hover);
+  }
+
+  .light:hover {
+    background: var(--color-surface-parchment);
+  }
+
+  .ghost:hover {
+    background: rgb(255 255 255 / 10%);
+  }
+
+  .button:hover .arrow {
+    transform: translateX(4px);
+  }
 }
 
 .leadingIcon {
   display: inline-flex;
   color: var(--color-icon-accent);
+}
+
+/* On filled buttons the accent icon would vanish into the fill: use the label colour instead. */
+.primary .leadingIcon,
+.clay .leadingIcon {
+  color: inherit;
 }
 
 @media (prefers-reduced-motion: reduce) {

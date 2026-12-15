@@ -433,46 +433,7 @@
   font-size: var(--text-xs);
 }
 
-/* ---- One-time scroll reveal (useReveal arms it only when motion is allowed and IntersectionObserver exists) ---- */
-.reveal[data-reveal='armed'] > *,
-.reveal[data-reveal='armed'] > li {
-  opacity: 0;
-  transform: translateY(22px);
-}
-
-.reveal[data-reveal='shown'] > * {
-  animation: reveal-in 650ms ease-out both;
-}
-
-.reveal[data-reveal='shown'] > :nth-child(2) {
-  animation-delay: 120ms;
-}
-
-.reveal[data-reveal='shown'] > :nth-child(3) {
-  animation-delay: 220ms;
-}
-
-.reveal[data-reveal='shown'] > :nth-child(4) {
-  animation-delay: 300ms;
-}
-
-@keyframes reveal-in {
-  from {
-    opacity: 0;
-    transform: translateY(22px);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* ---- Mobile booking/directions bar (below 720px only) ---- */
-.mobileActions {
-  display: none;
-}
-
+/* ---- Responsive ---- */
 @media (max-width: 1000px) {
   .serviceRow {
     grid-template-columns: 96px minmax(9rem, 0.9fr) minmax(12rem, 1.2fr) auto;
@@ -542,56 +503,9 @@
   .map iframe {
     height: 320px;
   }
-
-  .mobileActions {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 65;
-    display: grid;
-    grid-template-columns: 1.5fr 1fr;
-    gap: 0.55rem;
-    padding: 0.6rem 1rem calc(0.6rem + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--color-border-subtle);
-    background: var(--color-surface-page);
-    box-shadow: 0 -4px 20px rgb(0 63 73 / 7%);
-  }
-
-  .mobileActions a {
-    display: flex;
-    min-height: 48px;
-    align-items: center;
-    justify-content: center;
-    gap: 0.6rem;
-    padding: 0.6rem 0.5rem;
-    border-radius: var(--radius-sm);
-    background: var(--color-action-primary);
-    color: var(--color-action-on-primary);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-  }
-
-  .mobileActions a:last-child {
-    background: var(--color-surface-sand);
-    color: var(--color-text-heading);
-  }
-
-  /* Room for the fixed bar (incl. the safe area) below the footer, so it never covers content. */
-  :global(html[data-home-actions]) body {
-    padding-bottom: calc(76px + env(safe-area-inset-bottom));
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal[data-reveal] > * {
-    opacity: 1;
-    transform: none;
-    animation: none;
-  }
-
   .textLinkArrow,
   .serviceArrow,
   .serviceRow {
@@ -606,73 +520,11 @@
   }
 }
 
-/* ---- Clinician experience (static figures) ---- */
-.experience {
-  padding-block: clamp(2.75rem, 2rem + 3vw, 4.25rem);
-  border-top: 1px solid var(--color-border-subtle);
-}
-
-.experienceHead {
-  max-width: 44rem;
-}
-
-.experienceTitle {
-  font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.125rem);
-  line-height: 1.18;
-}
-
-.experienceText {
-  margin-top: 0.75rem;
-  color: var(--color-text-body);
-  line-height: 1.7;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 2rem 0 0;
-  border-top: 1px solid var(--color-divider);
-}
-
-.stat {
+.startActions {
   display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  gap: 0.35rem;
-  padding: 1.5rem 1.25rem 1.25rem;
-  border-left: 1px solid var(--color-divider);
-}
-
-.stat:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-
-.statValue {
-  margin: 0;
-  color: var(--color-text-heading);
-  font-family: var(--font-heading);
-  font-size: clamp(2rem, 1.4rem + 2vw, 2.875rem);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-}
-
-.statMark {
-  color: var(--color-action-clay);
-}
-
-.statLabel {
-  color: var(--color-text-body);
-  font-size: var(--text-sm);
-  line-height: 1.45;
-}
-
-.statsFootnote {
-  margin-top: 0.75rem;
-  color: var(--color-text-body);
-  font-size: var(--text-xs);
-  line-height: 1.5;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem;
 }
 
 .startAvailability {
@@ -681,23 +533,3 @@
   text-align: left;
 }
 
-@media (max-width: 719px) {
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .stat,
-  .stat:first-child {
-    padding: 1.25rem 0.75rem 1rem 1rem;
-    border-left: 1px solid var(--color-divider);
-  }
-
-  .stat:nth-child(odd) {
-    padding-left: 0;
-    border-left: 0;
-  }
-
-  .stat:nth-child(n + 3) {
-    border-top: 1px solid var(--color-divider);
-  }
-}

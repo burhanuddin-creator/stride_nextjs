@@ -112,11 +112,49 @@
   font-size: var(--text-xs);
 }
 
+/* ---- Areas We Serve ---- */
+.areas {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.areasTitle {
+  color: var(--color-text-on-dark);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.areasIntro {
+  margin: 0;
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-xs);
+}
+
+.areasList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, max-content));
+  gap: 0.15rem 1.5rem;
+  margin: 0.15rem 0 0;
+  padding: 0;
+  color: var(--color-text-on-dark);
+  line-height: 1.6;
+  list-style: none;
+}
+
 @media (min-width: 900px) {
   .inner {
-    grid-template-columns: minmax(200px, 1fr) minmax(220px, 1fr) minmax(280px, 1.3fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
     padding-block: 2.75rem 1.75rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .inner {
+    grid-template-columns: minmax(180px, 0.9fr) minmax(200px, 1fr) minmax(190px, 0.9fr) minmax(260px, 1.2fr);
   }
 }
 

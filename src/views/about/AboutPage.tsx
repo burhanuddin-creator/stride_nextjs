@@ -1,14 +1,16 @@
 import { addressCityLine, emailHref, faxDisplay, phoneDisplay, phoneHref, site } from '../../config/site';
 import { portrait } from '../../data/media';
 import { SERVICES_INDEX_HREF } from '../../data/services';
-import { CONTACT_HREF, CONTACT_QUESTION_HREF, FOUNDER_HREF } from '../../utils/links';
+import { CONTACT_QUESTION_HREF, FOUNDER_HREF, SCHEDULE_APPOINTMENT_PATH } from '../../utils/links';
 import { LegacyHashRedirect } from '../../components/layout/LegacyHashRedirect';
 import { Band, CenteredCta } from '../../components/blocks/Blocks';
 import { TealHero } from '../../components/blocks/TealHero';
 import { ButtonLink } from '../../components/ui/Button';
+import { CallButton } from '../../components/ui/CallButton';
 import { Eyebrow } from '../../components/ui/Eyebrow';
 import { Photo } from '../../components/ui/Photo';
 import styles from './About.module.css';
+import { Reveal } from '../../components/ui/Reveal';
 
 /** Section anchors of the previous single About page → where that content lives now. */
 const LEGACY_ANCHORS: Record<string, string> = {
@@ -26,7 +28,8 @@ export function AboutClosing() {
       text="Start with a conversation about your concerns, your day, and the activities you want to get back to."
       actions={
         <>
-          <ButtonLink to={CONTACT_HREF}>Contact Stride</ButtonLink>
+          <CallButton />
+          <ButtonLink to={SCHEDULE_APPOINTMENT_PATH}>Schedule an Appointment</ButtonLink>
         </>
       }
     />
@@ -45,8 +48,8 @@ export default function AboutPage() {
         text="Stride began with a desire to give each patient more focused attention and a plan built around their own needs."
         actions={
           <>
-            <ButtonLink to={CONTACT_HREF} variant="clay">
-              Contact Stride
+            <ButtonLink to={SCHEDULE_APPOINTMENT_PATH} variant="clay">
+              Schedule an Appointment
             </ButtonLink>
             <ButtonLink to={FOUNDER_HREF} variant="ghost">
               Meet Dr. Arva Gadly
@@ -78,7 +81,7 @@ export default function AboutPage() {
         </div>
       </Band>
 
-      <section className={styles.statement} aria-labelledby="statement-title">
+      <Reveal className={styles.statement} aria-labelledby="statement-title">
         <div className={`container ${styles.statementInner}`}>
           <Eyebrow>The purpose behind our clinic</Eyebrow>
           <h2 id="statement-title">
@@ -91,7 +94,7 @@ export default function AboutPage() {
             life—and what we want its future to be built around.
           </p>
         </div>
-      </section>
+      </Reveal>
 
       <Band labelledBy="founder-title">
         <div className={`container ${styles.doctor}`}>

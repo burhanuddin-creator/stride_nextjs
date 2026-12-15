@@ -3,12 +3,13 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Menu, X } from 'lucide-react';
+import { Menu, Phone, X } from 'lucide-react';
+import { hoursLine, phoneHref, site } from '../../config/site';
 import { isNavGroup, primaryNav } from '../../data/navigation';
 import { MobileNavGroup, NavDropdown } from './NavDropdown';
 import { NavLink } from './NavLink';
 import { SCHEDULE_APPOINTMENT_PATH } from '../../utils/links';
-import { ButtonLink } from '../ui/Button';
+import { ButtonAnchor, ButtonLink } from '../ui/Button';
 import logo from '../../assets/brand/logo-lockup.webp';
 import styles from './SiteHeader.module.css';
 
@@ -39,6 +40,15 @@ export function SiteHeader() {
 
   return (
     <header className={styles.header}>
+      <div className={styles.strip} data-surface="dark">
+        <div className={`container ${styles.stripInner}`}>
+          <p className={styles.stripHours}>{hoursLine}</p>
+          <a href={phoneHref} className={styles.stripPhone} aria-label={`Call Stride at ${site.phone}`}>
+            <Phone size={15} strokeWidth={2} aria-hidden="true" />
+            {site.phone}
+          </a>
+        </div>
+      </div>
       <div className={`container ${styles.inner}`}>
         <Link href="/" className={styles.logo}>
           {/* The link is named by the logo's alt text, so crawlers see link text too (an aria-label on the link is not). */}
@@ -64,6 +74,11 @@ export function SiteHeader() {
         <ButtonLink to={SCHEDULE_APPOINTMENT_PATH} size="sm" className={styles.cta}>
           Schedule an Appointment
         </ButtonLink>
+
+        <a href={phoneHref} className={styles.callButton} aria-label={`Call Stride at ${site.phone}`}>
+          <Phone size={20} strokeWidth={2} aria-hidden="true" />
+          <span className={styles.callLabel}>Call</span>
+        </a>
 
         <button
           ref={toggleRef}
@@ -103,6 +118,18 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
+          <ButtonAnchor
+            href={phoneHref}
+            newTab={false}
+            variant="outline"
+            arrow={false}
+            fullWidth
+            icon={<Phone size={18} strokeWidth={2} />}
+            className={styles.mobileCall}
+            aria-label={`Call Stride at ${site.phone}`}
+          >
+            Call {site.phone}
+          </ButtonAnchor>
           <ButtonLink to={SCHEDULE_APPOINTMENT_PATH} fullWidth className={styles.mobileCta}>
             Schedule an Appointment
           </ButtonLink>

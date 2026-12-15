@@ -33,6 +33,17 @@ export function SiteFooter() {
             {site.email}
           </a>
         </address>
+        <section className={styles.areas} aria-labelledby="footer-areas-title">
+          <h2 id="footer-areas-title" className={styles.areasTitle}>
+            Areas We Serve
+          </h2>
+          <p className={styles.areasIntro}>From our one clinic in {site.address.city}:</p>
+          <ul className={styles.areasList}>
+            {site.areasServed.map((area) => (
+              <li key={area}>{area}</li>
+            ))}
+          </ul>
+        </section>
         <nav aria-label="Footer" className={styles.siteLinks}>
           {footerLinkGroups.map((group) => (
             <p key={group[0].to} className={styles.linkRow}>

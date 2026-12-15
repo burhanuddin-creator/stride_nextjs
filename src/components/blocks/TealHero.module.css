@@ -114,6 +114,11 @@
   margin-top: 1.25rem;
 }
 
+/* A gated note (e.g. availability while online scheduling is paused) may render nothing. */
+.note:empty {
+  display: none;
+}
+
 /* Fills its parent (Home hero slider); on desktop the copy stays vertically centred in the extra height. */
 .fill {
   height: 100%;
@@ -176,5 +181,60 @@
 @media (max-width: 479px) {
   .actions > a {
     width: 100%;
+  }
+}
+
+/*
+ * Coordinated entrance on load (and on each client-side navigation, as the page's hero mounts). The h1 is the page's
+ * largest text, so it is never hidden: it only settles a few pixels. The breadcrumb, tagline, sentence, actions and
+ * note fade and rise after it in a short sequence. The photo and aside are not animated, so they load and paint as
+ * usual. CSS only — without JavaScript it plays the same, and under reduced motion nothing moves.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .copy > * {
+    animation: hero-rise var(--reveal-duration) var(--ease-reveal) backwards;
+  }
+
+  .copy > .title {
+    animation-name: hero-settle;
+  }
+
+  .copy > .tagline {
+    animation-delay: 90ms;
+  }
+
+  .copy > .text {
+    animation-delay: 180ms;
+  }
+
+  .copy > .actions {
+    animation-delay: 270ms;
+  }
+
+  .copy > .note {
+    animation-delay: 360ms;
+  }
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, calc(0.75 * var(--reveal-rise)), 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Transform only: the heading is visible from the first frame. */
+@keyframes hero-settle {
+  from {
+    transform: translate3d(0, 10px, 0);
+  }
+
+  to {
+    transform: none;
   }
 }

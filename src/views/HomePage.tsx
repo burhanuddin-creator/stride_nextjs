@@ -17,10 +17,9 @@ import { homePageCopy } from '../data/priorityPages';
 import { PATIENT_RESOURCES_HREF, resourceHref } from '../data/resources';
 import { PROGRAMS } from '../data/programs';
 import { SERVICES, SERVICES_INDEX_HREF, serviceHref } from '../data/services';
-import { ABOUT_HREF, CONTACT_HREF, FOUNDER_HREF } from '../utils/links';
+import { ABOUT_HREF, FOUNDER_HREF, SCHEDULE_APPOINTMENT_PATH } from '../utils/links';
 import { TealHero } from '../components/blocks/TealHero';
 import { ActivityTabs } from '../components/home/ActivityTabs';
-import { HomeActionsFlag } from '../components/home/HomeActionsFlag';
 import { GoogleReviews } from '../components/home/GoogleReviews';
 import { HeroSlider } from '../components/home/HeroSlider';
 import { HomeFaqs } from '../components/home/HomeFaqs';
@@ -28,19 +27,13 @@ import { Reveal } from '../components/ui/Reveal';
 import { ButtonAnchor, ButtonLink } from '../components/ui/Button';
 import { Eyebrow } from '../components/ui/Eyebrow';
 import { AvailabilityNote } from '../components/ui/AvailabilityNote';
+import { CallButton } from '../components/ui/CallButton';
+import { WhenBookingOpen } from '../components/booking/BookingGate';
 import { Photo } from '../components/ui/Photo';
 import styles from './HomePage.module.css';
 
 /** Clinical services plus the separate programs listed on /services (Employer Solutions, Women’s Strength Training). */
 const SERVICE_COUNT = SERVICES.length + PROGRAMS.length;
-
-/** Approved clinician-experience figures; the asterisked ones are footnoted as experience from a previous role. */
-const HOME_EXPERIENCE_STATS = [
-  { value: '96%', label: 'Patient satisfaction', footnote: true },
-  { value: '10,000+', label: 'Patient visits delivered', footnote: true },
-  { value: '1,000+', label: 'Patients helped', footnote: true },
-  { value: '7+ years', label: 'Clinical experience', footnote: false },
-] as const;
 
 /** Text link with a clay underline and a small arrow (package “home-text-link”). */
 function HomeTextLink({ to, children, external }: { to: string; children: string; external?: boolean }) {
@@ -59,13 +52,12 @@ function HomeTextLink({ to, children, external }: { to: string; children: string
 /**
  * Home page from the Home page developer package (design-reference/Stride_Home_Page_Developer_Package/), built from
  * the site's shared components: hero slider (teal hero, Coming Soon poster) → everyday-goal tabs → the Stride difference → featured services →
- * getting-started questions → sand appointment band → location, plus a booking/directions bar below 720px.
- * "Contact Stride" actions open the Contact page (CONTACT_HREF); the header links to online booking.
+ * getting-started questions → sand appointment band → location → Google reviews. Appointment actions go to
+ * /contact/schedule-appointment; the shared mobile bar (Layout) adds Call / Schedule an Appointment below 1024px.
  */
 export default function HomePage() {
   return (
     <>
-      <HomeActionsFlag />
       {/* 1. Hero slider: the welcome hero (with the page's h1) and the "Coming Soon to Westmont" poster. */}
       <HeroSlider
         label="Welcome to Stride"
@@ -85,8 +77,8 @@ export default function HomePage() {
                 compactMobile
                 actions={
                   <>
-                    <ButtonLink to={CONTACT_HREF} variant="clay">
-                      Contact Stride
+                    <ButtonLink to={SCHEDULE_APPOINTMENT_PATH} variant="clay">
+                      Schedule an Appointment
                     </ButtonLink>
                     <ButtonLink to={WHAT_WE_TREAT_HREF} variant="ghost" arrow={false}>
                       Explore What We Treat
@@ -133,7 +125,7 @@ export default function HomePage() {
       />
 
       {/* 2. Everyday movement goals */}
-      <section className={styles.section} aria-labelledby="home-moments-title">
+      <Reveal className={styles.section} aria-labelledby="home-moments-title">
         <div className="container">
           <div className={styles.sectionHead}>
             <div>
@@ -152,11 +144,11 @@ export default function HomePage() {
             <HomeTextLink to={WHAT_WE_TREAT_HREF}>Explore all treatment areas & our body-area guide</HomeTextLink>
           </p>
         </div>
-      </section>
+      </Reveal>
 
       {/* 3. The Stride difference */}
-      <section className={`${styles.section} ${styles.warm}`} aria-labelledby="home-difference-title">
-        <Reveal className={`container ${styles.difference} ${styles.reveal}`}>
+      <Reveal className={`${styles.section} ${styles.warm}`} aria-labelledby="home-difference-title">
+        <div className={`container ${styles.difference}`}>
           <div className={styles.differenceHeading}>
             <Eyebrow>The Stride difference</Eyebrow>
             <h2 id="home-difference-title" className={styles.h2}>
@@ -177,39 +169,11 @@ export default function HomePage() {
               </article>
             ))}
           </div>
-        </Reveal>
-      </section>
-
-      {/* 3b. Clinician experience — the treating clinician's prior experience, not the new clinic's history. Static figures,
-          kept separate from the live Google rating. */}
-      <section className={styles.experience} aria-labelledby="home-experience-title">
-        <div className="container">
-          <div className={styles.experienceHead}>
-            <Eyebrow>Experience behind your care</Eyebrow>
-            <h2 id="home-experience-title" className={styles.experienceTitle}>
-              A newly opened clinic, led by an experienced clinician.
-            </h2>
-            <p className={styles.experienceText}>
-              These figures describe {site.founder.shortName}’s clinical experience as the treating clinician, not the operating history of our newly opened clinic.
-            </p>
-          </div>
-          <dl className={styles.stats}>
-            {HOME_EXPERIENCE_STATS.map((stat) => (
-              <div key={stat.label} className={styles.stat}>
-                <dt className={styles.statLabel}>{stat.label}</dt>
-                <dd className={styles.statValue}>
-                  {stat.value}
-                  {stat.footnote && <span className={styles.statMark}>*</span>}
-                </dd>
-              </div>
-            ))}
-          </dl>
-          <p className={styles.statsFootnote}>*Patient satisfaction, visits, and patients helped reflect experience in a previous role.</p>
         </div>
-      </section>
+      </Reveal>
 
       {/* 4. Featured services */}
-      <section className={styles.section} aria-labelledby="home-services-title">
+      <Reveal className={styles.section} aria-labelledby="home-services-title">
         <div className="container">
           <div className={styles.sectionHead}>
             <div>
@@ -222,7 +186,7 @@ export default function HomePage() {
               Explore a few starting points. Your evaluation helps us choose the services and techniques that fit your needs.
             </p>
           </div>
-          <Reveal as="ul" className={`${styles.serviceList} ${styles.reveal}`}>
+          <ul className={styles.serviceList}>
             {HOME_FEATURED_SERVICES.map((service) => (
               <li key={service.slug}>
                 <Link href={serviceHref(service.slug)} className={styles.serviceRow} aria-label={`Learn more about ${service.title}`}>
@@ -236,7 +200,7 @@ export default function HomePage() {
                 </Link>
               </li>
             ))}
-          </Reveal>
+          </ul>
           <div className={styles.serviceBottom}>
             <ButtonLink to={SERVICES_INDEX_HREF} variant="outline">
               Explore All {SERVICE_COUNT} Services
@@ -244,10 +208,10 @@ export default function HomePage() {
             <p>Other services include <Link href={serviceHref('dry-needling')}>dry needling</Link>, manual therapy, cupping and gait analysis.</p>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* 5. Getting started */}
-      <section className={`${styles.section} ${styles.ruled}`} aria-labelledby="home-faq-title">
+      <Reveal className={`${styles.section} ${styles.ruled}`} aria-labelledby="home-faq-title">
         <div className={`container ${styles.faq}`}>
           <div className={styles.faqIntro}>
             <Eyebrow>Before your first stride</Eyebrow>
@@ -265,10 +229,10 @@ export default function HomePage() {
             </p>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* 6. Appointment */}
-      <section className={styles.start} aria-labelledby="home-start-title">
+      <Reveal className={styles.start} aria-labelledby="home-start-title">
         <div className="container">
           <Eyebrow>Your next stride</Eyebrow>
           <h2 id="home-start-title" className={styles.startTitle}>
@@ -276,16 +240,21 @@ export default function HomePage() {
             what matters to you.
           </h2>
           <p className={styles.startText}>Tell us what feels difficult and what you want to get back to. We’ll help you take the next step.</p>
-          <ButtonLink to={CONTACT_HREF}>Contact Stride</ButtonLink>
-          <AvailabilityNote className={styles.startAvailability} />
+          <div className={styles.startActions}>
+            <CallButton />
+            <ButtonLink to={SCHEDULE_APPOINTMENT_PATH}>Schedule an Appointment</ButtonLink>
+          </div>
+          <WhenBookingOpen>
+            <AvailabilityNote className={styles.startAvailability} />
+          </WhenBookingOpen>
           <a className={styles.startEmail} href={emailHref}>
             Have a question first? Email us <span aria-hidden="true">↗</span>
           </a>
         </div>
-      </section>
+      </Reveal>
 
       {/* 7. Location */}
-      <section className={styles.section} aria-labelledby="home-location-title" id="home-location">
+      <Reveal className={styles.section} aria-labelledby="home-location-title" id="home-location">
         <div className={`container ${styles.location}`}>
           <div>
             <Eyebrow>Find your way to Stride</Eyebrow>
@@ -337,21 +306,11 @@ export default function HomePage() {
             </a>
           </div>
         </div>
-      </section>
+      </Reveal>
 
       {/* 8. Google reviews (loaded in the browser; renders nothing unless real reviews arrive) */}
       <GoogleReviews />
 
-      {/* Below 720px: booking and directions stay within reach. */}
-      <nav className={styles.mobileActions} aria-label="Quick clinic actions">
-        <Link href={CONTACT_HREF}>
-          Contact Stride <span aria-hidden="true">→</span>
-        </Link>
-        <a href={directionsUrl} target="_blank" rel="noopener noreferrer">
-          Directions <span aria-hidden="true">↗</span>
-          <span className="visually-hidden"> (opens a map in a new tab)</span>
-        </a>
-      </nav>
     </>
   );
 }

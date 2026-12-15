@@ -56,7 +56,7 @@ export function ButtonLink({
   );
 }
 
-/** External link (opens in a new tab) styled as a button. */
+/** External link styled as a button: opens in a new tab unless `newTab={false}` (tel: links). */
 export function ButtonAnchor({
   href,
   variant = 'primary',
@@ -65,11 +65,13 @@ export function ButtonAnchor({
   icon,
   className,
   fullWidth,
+  newTab = true,
   children,
   ...rest
-}: CommonProps & { href: string; 'aria-label'?: string }) {
+}: CommonProps & { href: string; newTab?: boolean; 'aria-label'?: string }) {
+  const target = newTab ? { target: '_blank', rel: 'noopener noreferrer' } : {};
   return (
-    <a href={href} target="_blank" rel="noopener noreferrer" className={classes(variant, size, fullWidth, className)} {...rest}>
+    <a href={href} {...target} className={classes(variant, size, fullWidth, className)} {...rest}>
       <Content arrow={arrow} icon={icon}>
         {children}
       </Content>

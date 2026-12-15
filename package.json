@@ -13,6 +13,7 @@
     "test:e2e": "playwright test",
     "check": "npm run typecheck && npm run lint && npm run test && npm run build",
     "test:e2e:http": "playwright test -c playwright.http.config.ts",
+    "test:e2e:paused": "playwright test -c playwright.paused.config.ts",
     "verify:routes": "node scripts/verify-routes.mjs"
   },
   "dependencies": {

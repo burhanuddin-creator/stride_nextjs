@@ -8,6 +8,7 @@ import { ButtonLink } from '../../components/ui/Button';
 import { Eyebrow } from '../../components/ui/Eyebrow';
 import { Photo } from '../../components/ui/Photo';
 import styles from './WhatWeTreatPage.module.css';
+import { Reveal } from '../../components/ui/Reveal';
 
 /** What We Treat overview (client package `#what-we-treat`): body explorer, treatment-area cards, branching quiz. */
 export default function WhatWeTreatPage() {
@@ -32,7 +33,7 @@ export default function WhatWeTreatPage() {
         aside={<BodyExplorer />}
       />
 
-      <section id="treatment-areas" className={styles.directory} aria-labelledby="treatment-areas-title">
+      <Reveal id="treatment-areas" className={styles.directory} aria-labelledby="treatment-areas-title">
         <div className="container">
           <h2 id="treatment-areas-title" className={styles.title}>
             Where would you like to start?
@@ -55,9 +56,9 @@ export default function WhatWeTreatPage() {
             ))}
           </ul>
         </div>
-      </section>
+      </Reveal>
 
-      <section id="area-quiz" className={styles.finder} aria-labelledby="finder-title">
+      <Reveal id="area-quiz" className={styles.finder} aria-labelledby="finder-title">
         <div className={`container ${styles.finderLayout}`}>
           <div className={styles.finderIntro}>
             <Eyebrow>A place to begin</Eyebrow>
@@ -67,7 +68,7 @@ export default function WhatWeTreatPage() {
           </div>
           <TreatmentFinder />
         </div>
-      </section>
+      </Reveal>
     </>
   );
 }

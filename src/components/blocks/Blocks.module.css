@@ -55,6 +55,21 @@
   background: var(--color-surface-subtle);
 }
 
+/* Desktop hover: a subtle 4px lift with a soft shadow (pointer devices only; none under reduced motion). */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .numberedCard {
+    transition:
+      transform var(--transition-hover),
+      box-shadow var(--transition-hover),
+      border-color var(--transition-hover);
+  }
+
+  .numberedCard:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
 .bigNumber {
   display: block;
   margin-bottom: 1.1rem;
@@ -167,29 +182,6 @@
   color: var(--color-text-accent);
   font-size: 1.25rem;
   line-height: 1;
-}
-
-/* Scroll entrance (see useReveal): items are only hidden while the container is armed and off-screen. */
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal='armed'] .revealItem {
-    opacity: 0;
-    transform: translateX(-14px);
-  }
-
-  [data-reveal='shown'] .revealItem {
-    opacity: 1;
-    transform: none;
-    transition:
-      opacity 0.5s ease var(--reveal-delay, 0ms),
-      transform 0.5s ease var(--reveal-delay, 0ms);
-  }
-}
-
-@media print {
-  [data-reveal] .revealItem {
-    opacity: 1 !important;
-    transform: none !important;
-  }
 }
 
 .dotList {
@@ -346,11 +338,14 @@
 /* A restrained directional cue; motion never changes the text or hit area. */
 @media (prefers-reduced-motion: no-preference) {
   .arrowIcon, .checkArrow {
-    transition: transform 240ms cubic-bezier(0.2, 0.7, 0.3, 1);
+    transition: transform 240ms var(--ease-reveal);
   }
-  [data-reveal='shown'] .arrowIcon {
-    animation: arrowSettle 600ms cubic-bezier(0.2, 0.7, 0.3, 1) var(--reveal-delay, 0ms) backwards;
+  /* The arrow settles as its item rises in (src/styles/global.css reveal). */
+  [data-reveal-item='in'] .arrowIcon {
+    animation: arrowSettle 600ms var(--ease-reveal) calc(var(--reveal-step-delay, 0ms) + 120ms) backwards;
   }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .arrowList li:hover .arrowIcon, .checklist li:hover .checkArrow {
     transform: translateX(4px);
   }

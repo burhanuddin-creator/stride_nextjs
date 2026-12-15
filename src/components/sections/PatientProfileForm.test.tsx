@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PatientProfileForm } from './PatientProfileForm';
 import { createMockPatientProfileService } from '../../services/patientProfile/mockAdapter';
 import type { PatientProfileService } from '../../services/patientProfile';
@@ -9,6 +9,22 @@ import ContactPage from '../../views/ContactPage';
 import ScheduleAppointmentPage from '../../views/ScheduleAppointmentPage';
 
 vi.mock('next/navigation', () => ({ useSearchParams: () => new URLSearchParams(), usePathname: () => '/contact' }));
+
+// The real gate is an async server component (request time, behind connection()), which jsdom cannot render. This
+// stand-in makes the same decision synchronously from the same config, so the page's two states can be checked here;
+// the server behaviour itself is covered end to end (e2e-http paused, e2e demo open).
+vi.mock('../booking/BookingGate', async () => {
+  const { isBookingPaused, serverBookingOpensAt } = await import('../../config/booking');
+  const decide = (open: React.ReactNode, paused: React.ReactNode) => (isBookingPaused(new Date(), serverBookingOpensAt()) ? paused : open);
+  return {
+    BookingGate: ({ open, paused }: { open: React.ReactNode; paused: React.ReactNode }) => <>{decide(open, paused)}</>,
+    WhenBookingOpen: ({ children }: { children: React.ReactNode }) => <>{decide(children, null)}</>,
+  };
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 function httpService(result: PatientProfileResult | (() => Promise<PatientProfileResult>), available = true): PatientProfileService {
   return {
@@ -145,6 +161,32 @@ describe('PatientProfileForm', () => {
     expect(screen.queryByRole('button', { name: /Create Patient Profile/ })).not.toBeInTheDocument();
   });
 
+  it('while paused: no booking form, the exact opening message with call and message links, no availability claim', async () => {
+    vi.stubEnv('BOOKING_OPENS_AT', '2999-01-01T00:00:00-06:00');
+    const service = await import('../../services/scheduling');
+    const getConfig = vi.spyOn(service.schedulingService, 'getConfig');
+    const getAvailability = vi.spyOn(service.schedulingService, 'getAvailability');
+    render(<ScheduleAppointmentPage />);
+
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(
+      screen.getByText((_, el) => el?.tagName === 'P' && el.textContent === 'Online scheduling opens January 15, 2027. In the meantime, call (630) 828-3322 or send us a message.'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: '(630) 828-3322' })).toHaveAttribute('href', 'tel:+16308283322');
+    expect(screen.getByRole('link', { name: 'send us a message' })).toHaveAttribute('href', '/contact#request-form');
+    expect(screen.getByRole('link', { name: 'Call Stride at (630) 828-3322' })).toHaveAttribute('href', 'tel:+16308283322');
+    expect(screen.queryByRole('list', { name: 'Booking steps' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Continue' })).not.toBeInTheDocument();
+    expect(screen.queryByText(/Same-day \/ next-day/)).not.toBeInTheDocument();
+    expect(getConfig).not.toHaveBeenCalled();
+    expect(getAvailability).not.toHaveBeenCalled();
+
+    render(<ContactPage />);
+    expect(screen.queryByText(/Same-day \/ next-day/)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Send My Request/ })).toBeInTheDocument();
+    expect(screen.getByText('Messages are answered within 1 business day. Submitting this form does not confirm an appointment.')).toBeInTheDocument();
+  });
+
   it('does not write form data to web storage', async () => {
     const setItem = vi.spyOn(Storage.prototype, 'setItem');
     const { user } = setup();
@@ -154,7 +196,8 @@ describe('PatientProfileForm', () => {
 });
 
 describe('Schedule an Appointment page', () => {
-  it('is linked from the Contact page and renders one h1 with the booking form', async () => {
+  it('is linked from the Contact page and renders one h1 with the booking form once scheduling is open', async () => {
+    vi.stubEnv('BOOKING_OPENS_AT', '2000-01-01T00:00:00-06:00');
     const { unmount } = render(<ContactPage />);
     expect(screen.getByRole('link', { name: 'Schedule an Appointment' })).toHaveAttribute('href', '/contact/schedule-appointment');
     unmount();
@@ -165,6 +208,7 @@ describe('Schedule an Appointment page', () => {
     expect(await screen.findByRole('list', { name: 'Booking steps' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Create Patient Profile/ })).not.toBeInTheDocument();
+    expect(screen.getByText('Same-day / next-day appointments available*')).toBeInTheDocument();
   });
 
   it('leaves the original request form on the Contact page unchanged', () => {

@@ -30,6 +30,8 @@ export const site = {
     { days: 'Sunday', short: 'Sun', time: 'Closed', shortTime: 'Closed' },
   ],
   timeZone: 'America/Chicago',
+  /** Nearby communities patients come from (footer "Areas We Serve"). One clinic only, in Westmont; no city pages. */
+  areasServed: ['Westmont', 'Downers Grove', 'Clarendon Hills', 'Hinsdale', 'Darien', 'Oak Brook', 'Lombard', 'Willowbrook'],
 } as const;
 
 export const addressLine = `${site.address.street}, ${site.address.city}, ${site.address.region} ${site.address.postalCode}`;

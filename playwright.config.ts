@@ -31,7 +31,15 @@ export default defineConfig({
     url: `http://localhost:${port}`,
     reuseExistingServer: false,
     timeout: 400_000,
-    // Pinned so a developer's .env.local can never make this build talk to a real API.
-    env: { NEXT_PUBLIC_OFFLINE_FORM_TEST: 'true', NEXT_PUBLIC_API_BASE_URL: 'http://api.stride.test/api/v1', SITE_URL: '', SITE_ENV: '' },
+    // Pinned so a developer's .env.local can never make this build talk to a real API. BOOKING_OPENS_AT (server only,
+    // read per request) is set in the past so the preserved online booking flow stays covered; the paused state is
+    // covered by playwright.http.config.ts, which uses the real opening date.
+    env: {
+      NEXT_PUBLIC_OFFLINE_FORM_TEST: 'true',
+      NEXT_PUBLIC_API_BASE_URL: 'http://api.stride.test/api/v1',
+      SITE_URL: '',
+      SITE_ENV: '',
+      BOOKING_OPENS_AT: '2000-01-01T00:00:00-06:00',
+    },
   },
 });

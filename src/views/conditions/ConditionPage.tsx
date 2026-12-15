@@ -3,7 +3,7 @@ import { CONDITION_BY_SLUG, isConditionSlug, WHAT_WE_TREAT_HREF } from '../../da
 import { media } from '../../data/media';
 import { backPainPageCopy } from '../../data/priorityPages';
 import { serviceHref } from '../../data/services';
-import { conditionContactHref, CONTACT_HREF } from '../../utils/links';
+import { SCHEDULE_APPOINTMENT_PATH } from '../../utils/links';
 import { AppointmentBanner, ArrowColumns, Band, RuledColumns, SectionIntro } from '../../components/blocks/Blocks';
 import { DisclosureList } from '../../components/blocks/Disclosure';
 import { TealHero } from '../../components/blocks/TealHero';
@@ -22,8 +22,9 @@ export default function ConditionPage({ slug }: { slug: string }) {
   if (!condition) notFound();
 
   const isBackPain = condition.slug === 'back-pain-sciatica';
-  const appointmentLink = isBackPain ? conditionContactHref(condition.slug) : CONTACT_HREF;
-  const appointmentLabel = isBackPain ? 'Request an Evaluation' : 'Contact Stride';
+  // Every appointment action goes to the single scheduling destination.
+  const appointmentLink = SCHEDULE_APPOINTMENT_PATH;
+  const appointmentLabel = 'Schedule an Appointment';
   return (
     <>
       <TealHero

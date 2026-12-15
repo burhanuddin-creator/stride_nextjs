@@ -8,7 +8,7 @@
 
 .inner {
   display: flex;
-  min-height: var(--header-height);
+  min-height: var(--header-bar-height);
   align-items: center;
   gap: 1.5rem;
 }
@@ -81,6 +81,68 @@
 
 .cta {
   flex: none;
+}
+
+/* ---- Contact strip (desktop): hours and the click-to-call number ---- */
+.strip {
+  background: var(--color-surface-dark);
+  color: var(--color-text-on-dark-muted);
+  font-size: var(--text-xs);
+}
+
+.stripInner {
+  display: flex;
+  min-height: var(--header-strip-height);
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.stripHours {
+  margin: 0;
+}
+
+.stripPhone {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--color-text-on-dark);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stripPhone:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---- Compact call button beside Menu (below 1024px) ---- */
+.callButton {
+  display: none;
+  flex: none;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-left: auto;
+  padding: 0.4rem 0.7rem;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-card);
+  color: var(--color-text-heading);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.callButton svg {
+  flex: none;
+}
+
+.mobileCall {
+  margin-top: 1rem;
 }
 
 .menuButton {
@@ -166,12 +228,18 @@
 
 @media (max-width: 1023px) {
   .nav,
-  .cta {
+  .cta,
+  .strip {
     display: none;
   }
 
-  .menuButton {
+  .menuButton,
+  .callButton {
     display: inline-flex;
+  }
+
+  .callButton + .menuButton {
+    margin-left: 0;
   }
 
   .logo img {
@@ -182,5 +250,20 @@
 @media (max-width: 380px) {
   .logo img {
     height: 44px;
+  }
+}
+
+/* Phones: the call button keeps its icon and accessible name ("Call Stride at …"); the visible word is dropped. */
+@media (max-width: 479px) {
+  .inner {
+    gap: 0.6rem;
+  }
+
+  .callButton {
+    padding-inline: 0;
+  }
+
+  .callLabel {
+    display: none;
   }
 }
