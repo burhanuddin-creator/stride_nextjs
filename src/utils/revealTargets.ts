@@ -119,7 +119,7 @@ export function collectRevealTargets(root: Element): RevealTarget[] {
   return out;
 }
 
-/** Highest stagger step: four steps of 100 ms (70 ms on phones) caps any delay at 400 ms (280 ms). */
+/** Highest stagger step: four steps of 100 ms (130 ms below 1024px) caps any delay at 400 ms (520 ms). */
 export const MAX_REVEAL_STEP = 4;
 
 /**

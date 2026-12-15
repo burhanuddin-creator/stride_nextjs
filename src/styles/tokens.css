@@ -153,12 +153,15 @@
   }
 }
 
-/* Phones: the same entrance with shorter travel and quicker stagger. */
-@media (max-width: 767px) {
+/*
+ * Phones and tablets (below 1024px, where the mobile action bar shows and reveals use the touch trigger in
+ * src/hooks/useReveal.ts): a slower, calmer entrance with slightly shorter travel.
+ */
+@media (max-width: 1023px) {
   :root {
-    --reveal-duration: 600ms;
-    --reveal-rise: 20px;
-    --reveal-shift: 18px;
-    --reveal-stagger: 70ms;
+    --reveal-duration: 950ms;
+    --reveal-rise: 24px;
+    --reveal-shift: 20px;
+    --reveal-stagger: 130ms;
   }
 }

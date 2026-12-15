@@ -1092,3 +1092,97 @@ test('the contact form band is never animated', async ({ page }) => {
   await scrollThrough(page);
   await expect(page.locator('form [data-reveal-item], form[data-reveal-item]')).toHaveCount(0);
 });
+
+// ---------------------------------------------------------------- Mobile reveal triggers (visible viewport)
+
+/** Logs where each piece is, relative to the visible viewport (below the header, above the action bar), as it starts. */
+async function recordTouchReveals(page: Page) {
+  await page.evaluate(() => {
+    const log: { top: number; height: number; line: number; barTop: number; step: number }[] = [];
+    (window as unknown as { touchLog: typeof log }).touchLog = log;
+    new MutationObserver((records) => {
+      for (const r of records) {
+        const el = r.target as HTMLElement;
+        if (el.dataset.revealItem !== 'in') continue;
+        const rect = el.getBoundingClientRect();
+        const barTop = document.querySelector('[data-mobile-action-bar]')!.getBoundingClientRect().top;
+        const headerBottom = document.querySelector('[data-site-header]')!.getBoundingClientRect().bottom;
+        log.push({ top: rect.top, height: rect.height, line: headerBottom + (barTop - headerBottom) * 0.82, barTop, step: Number(el.dataset.revealStep) });
+      }
+    }).observe(document.body, { subtree: true, attributes: true, attributeFilter: ['data-reveal-item'] });
+  });
+}
+
+for (const width of [360, 390, 430]) {
+  test(`mobile ${width}px: slow scrolling starts each piece in view, at the trigger line, never behind the action bar`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'runs once and sets its own viewport');
+    test.setTimeout(90000);
+    await page.setViewportSize({ width, height: 800 });
+    for (const path of ['/services/dry-needling', '/']) {
+      await page.goto(path);
+      await expect.poll(() => page.locator('[data-reveal-item="armed"]').count()).toBeGreaterThan(0);
+      await recordTouchReveals(page);
+      const height = await page.evaluate(() => document.documentElement.scrollHeight);
+      for (let y = 0; y < height; y += 30) {
+        await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), y);
+        await page.waitForTimeout(40);
+      }
+      const log = await page.evaluate(() => (window as unknown as { touchLog: { top: number; height: number; line: number; barTop: number; step: number }[] }).touchLog);
+      expect(log.length, path).toBeGreaterThan(10);
+      for (const entry of log) {
+        // Started in view: above the action bar, at the trigger line, and still in the lower part of the visible
+        // viewport (slack for a few scroll steps between frames), so the visitor sees it move.
+        expect(entry.top, `${path} ${JSON.stringify(entry)}`).toBeLessThan(entry.barTop);
+        expect(entry.top, `${path} ${JSON.stringify(entry)}`).toBeLessThanOrEqual(entry.line);
+        expect(entry.top, `${path} ${JSON.stringify(entry)}`).toBeGreaterThan(entry.line - 160);
+      }
+      // Slow scrolling plays pieces one by one: no long list staggered from a single trigger.
+      expect(Math.max(...log.map((entry) => entry.step)), path).toBeLessThanOrEqual(1);
+    }
+  });
+
+  test(`mobile ${width}px: fast scrolling never leaves content invisible`, async ({ page }, testInfo) => {
+    test.skip(testInfo.project.name !== 'desktop', 'runs once and sets its own viewport');
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/services/dry-needling');
+    await expect.poll(() => page.locator('[data-reveal-item="armed"]').count()).toBeGreaterThan(0);
+    // Fling to the middle, then to the bottom: whatever is in view plays, whatever was skipped is shown.
+    const height = await page.evaluate(() => document.documentElement.scrollHeight);
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), Math.round(height / 2));
+    await page.waitForTimeout(100);
+    await page.evaluate((top) => window.scrollTo({ top, behavior: 'instant' }), height);
+    await page.waitForTimeout(2000);
+    const hiddenInOrAboveView = await page.evaluate(() =>
+      [...document.querySelectorAll<HTMLElement>('[data-reveal-item]')].filter((el) => el.getBoundingClientRect().top < innerHeight * 0.75).length,
+    );
+    expect(hiddenInOrAboveView).toBe(0);
+    await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+    await page.waitForTimeout(300);
+    await expect(page.locator('[data-reveal-item]')).toHaveCount(0);
+  });
+}
+
+test('mobile reveals are slower (950ms) with 24px travel; desktop keeps 700ms and 28px', async ({ page }, testInfo) => {
+  await page.goto('/services/dry-needling');
+  const vars = await page.evaluate(() => {
+    const s = getComputedStyle(document.documentElement);
+    // The production CSS minifier may write 950ms as .95s: compare in milliseconds.
+    const ms = (value: string) => (value.trim().endsWith('ms') ? parseFloat(value) : parseFloat(value) * 1000);
+    return [ms(s.getPropertyValue('--reveal-duration')), s.getPropertyValue('--reveal-rise').trim(), ms(s.getPropertyValue('--reveal-stagger'))];
+  });
+  expect(vars).toEqual(testInfo.project.name === 'desktop' ? [700, '28px', 100] : [950, '24px', 130]);
+});
+
+test('mobile: internal navigation arms the new page against the visible viewport', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'mobile only');
+  await page.goto('/services');
+  await page.locator('main a[href="/services/dry-needling"]').first().click();
+  await expect(page).toHaveURL(/\/services\/dry-needling$/);
+  await expect.poll(() => page.locator('[data-reveal-item="armed"]').count()).toBeGreaterThan(0);
+  await recordTouchReveals(page);
+  await page.locator('#faq').evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().top + scrollY - 300, behavior: 'instant' }));
+  await page.waitForTimeout(400);
+  const log = await page.evaluate(() => (window as unknown as { touchLog: { top: number; barTop: number }[] }).touchLog);
+  expect(log.length).toBeGreaterThan(0);
+  for (const entry of log) expect(entry.top).toBeLessThan(entry.barTop);
+});

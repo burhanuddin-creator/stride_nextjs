@@ -1,12 +1,24 @@
 import { useEffect, useRef } from 'react';
 import { collectRevealTargets, revealSteps, type RevealTargetKind } from '../utils/revealTargets';
 
-/** An element enters once its top passes this line, 15% of the viewport up from the bottom edge, so it is seen moving. */
-const TRIGGER_MARGIN = '0px 0px -15% 0px';
 /** Media narrower than this share of its section slides in from its own side; wider (stacked) media rises. */
 const SIDE_MAX_WIDTH = 0.7;
-/** Longest delay + duration (400 ms + 700 ms) plus slack: clears the item even if `animationend` never fires. */
-const FINISH_FALLBACK_MS = 1400;
+/** Longest delay + duration (4 × 130 ms + 950 ms on touch layouts) plus slack: clears an item if `animationend` never fires. */
+const FINISH_FALLBACK_MS = 1800;
+
+/** Desktop (unchanged): a piece triggers when its top passes 15% up from the bottom of the window. */
+const DESKTOP_MARGIN = '0px 0px -15% 0px';
+
+/**
+ * Below 1024px the sticky header covers the top of the window and the fixed Call / Schedule bar
+ * (src/components/layout/MobileActionBar.tsx) covers the bottom. Triggers are measured against the part in between,
+ * the visible viewport: a piece plays once 10% of it has passed the line 82% of the way down that visible area.
+ */
+const TOUCH_QUERY = '(max-width: 1023px)';
+const TOUCH_LINE = 0.82;
+const TOUCH_THRESHOLD = 0.1;
+/** A piece taller than this share of the visible area triggers on this much of it, not on 10% of its own height. */
+const TALL_SHARE = 0.25;
 
 type Item = { el: HTMLElement; kind: RevealTargetKind };
 
@@ -16,16 +28,33 @@ function clear(el: HTMLElement) {
   delete el.dataset.revealStep;
 }
 
+/** The visible viewport on touch layouts: below the sticky header, above the mobile action bar (and the keyboard). */
+function visibleBand() {
+  const height = window.visualViewport?.height ?? window.innerHeight;
+  const bar = document.querySelector<HTMLElement>('[data-mobile-action-bar]')?.getBoundingClientRect();
+  const header = document.querySelector<HTMLElement>('[data-site-header]')?.getBoundingClientRect();
+  const top = header && header.height > 0 ? Math.max(0, header.bottom) : 0;
+  const bottom = bar && bar.height > 0 ? Math.min(height, bar.top) : height;
+  const line = top + (bottom - top) * TOUCH_LINE;
+  return { top, bottom, line };
+}
+
 /**
  * Scroll entrance for a page section (Reveal). Content is visible by default; this only hides what is still below the
  * viewport, and only when motion is allowed and IntersectionObserver exists — reduced motion, no JavaScript, print or
  * an old browser all leave everything visible, and nothing already on screen ever flashes or moves.
  *
- * Each heading, text block, card and photo (src/utils/revealTargets.ts) is armed (`data-reveal-item="armed"`). When
- * one rises past 15% of the viewport, it and every other armed piece that has entered the viewport play in together,
- * staggered in document order (`data-reveal-step`); photos slide in from their side (`data-reveal-kind`). Each piece
- * plays once, then its attributes are removed so its own hover transitions apply again. Keyboard focus moving into the
- * section shows everything at once. Styles: src/styles/global.css.
+ * Each heading, text block, card and photo (src/utils/revealTargets.ts) is armed (`data-reveal-item="armed"`) and
+ * observed on its own. Pieces that trigger together play staggered in document order (`data-reveal-step`); photos
+ * slide in from their side (`data-reveal-kind`). Each piece plays once, then its attributes are removed so its own
+ * hover transitions apply again.
+ *
+ * - Desktop: when one piece passes 85% of the window, it and every armed piece already inside the window play.
+ * - Below 1024px: only pieces that have themselves reached the trigger line in the visible viewport play (see
+ *   TOUCH_LINE), so nothing animates hidden behind the mobile action bar and a long card list never staggers from
+ *   one trigger.
+ * - Always: pieces scrolled past without being seen (fast flings, anchor jumps) are shown at once, and keyboard focus
+ *   moving into the section shows everything immediately.
  *
  * Runs per mount, so client-side navigation to a new page arms that page's sections afresh.
  */
@@ -37,12 +66,14 @@ export function useReveal<T extends HTMLElement>() {
     if (!root || typeof IntersectionObserver === 'undefined' || typeof window.matchMedia !== 'function') return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
+    const touch = window.matchMedia(TOUCH_QUERY).matches;
     const armed: Item[] = [];
     const touched = new Set<HTMLElement>();
     const timers = new Set<number>();
     let observer: IntersectionObserver | undefined;
-
-    const finish = (el: HTMLElement) => clear(el);
+    let scrollFrame = 0;
+    let resizeTimer = 0;
+    let listening = false;
 
     const play = (item: Item, step: number) => {
       const { el } = item;
@@ -52,7 +83,7 @@ export function useReveal<T extends HTMLElement>() {
       const done = (event?: AnimationEvent) => {
         if (event && event.target !== el) return; // ignore animations of descendants
         el.removeEventListener('animationend', done);
-        finish(el);
+        clear(el);
       };
       el.addEventListener('animationend', done);
       const timer = window.setTimeout(() => {
@@ -62,33 +93,97 @@ export function useReveal<T extends HTMLElement>() {
       timers.add(timer);
     };
 
-    const take = (predicate: (item: Item) => boolean) => {
+    const take = (predicate: (item: Item, rect: DOMRect) => boolean) => {
       const taken: Item[] = [];
       for (let i = 0; i < armed.length; ) {
-        if (predicate(armed[i])) taken.push(...armed.splice(i, 1));
+        if (predicate(armed[i], armed[i].el.getBoundingClientRect())) taken.push(...armed.splice(i, 1));
         else i += 1;
       }
       return taken;
     };
 
-    const onIntersect = (entries: IntersectionObserverEntry[]) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      const viewport = window.innerHeight;
-      const rects = new Map(armed.map((item) => [item, item.el.getBoundingClientRect()]));
-      // Scrolled past without being seen (anchor jumps): show at once, nothing to watch.
-      for (const item of take((it) => rects.get(it)!.bottom <= 0)) {
-        observer?.unobserve(item.el);
-        finish(item.el);
-      }
-      const batch = take((it) => rects.get(it)!.top < viewport);
+    const playTogether = (batch: Item[]) => {
       const steps = revealSteps(batch.map((item) => item.kind));
       batch.forEach((item, i) => play(item, steps[i]));
-      if (armed.length === 0) observer?.disconnect();
     };
 
-    const onFocus = () => {
-      for (const item of take(() => true)) finish(item.el);
+    const stop = () => {
       observer?.disconnect();
+      observer = undefined;
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onResize);
+      root.removeEventListener('focusin', onFocus);
+      listening = false;
+    };
+
+    /** Scrolled past without being seen: show at once, nothing to watch. */
+    const showPassed = (top: number) => {
+      for (const item of take((_, rect) => rect.bottom <= top)) {
+        observer?.unobserve(item.el);
+        clear(item.el);
+      }
+    };
+
+    /** Touch layouts: play every piece that has reached the line, together and staggered. */
+    const checkTouch = () => {
+      const band = visibleBand();
+      showPassed(band.top);
+      const tall = (band.bottom - band.top) * TALL_SHARE;
+      playTogether(take((_, rect) => rect.top < band.line - Math.min(rect.height * TOUCH_THRESHOLD, tall)));
+      if (armed.length === 0) stop();
+    };
+
+    const onIntersect = (entries: IntersectionObserverEntry[]) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      if (touch) {
+        checkTouch();
+        return;
+      }
+      const viewport = window.innerHeight;
+      showPassed(0);
+      playTogether(take((_, rect) => rect.top < viewport));
+      if (armed.length === 0) stop();
+    };
+
+    // Safety net for fast scrolling: a piece flung past the line between two observer callbacks still plays (touch),
+    // and one flung right past the viewport is shown at once (both), so nothing is ever left invisible.
+    const onScroll = () => {
+      if (scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(() => {
+        scrollFrame = 0;
+        if (touch) checkTouch();
+        else showPassed(0);
+        if (armed.length === 0) stop();
+      });
+    };
+
+    const observe = () => {
+      observer?.disconnect();
+      if (touch) {
+        // The observer's root is the layout viewport: move its bottom edge up to the trigger line of the visible area.
+        const band = visibleBand();
+        const bottomMargin = Math.max(0, Math.round(window.innerHeight - band.line));
+        observer = new IntersectionObserver(onIntersect, { rootMargin: `0px 0px -${bottomMargin}px 0px`, threshold: [0, TOUCH_THRESHOLD] });
+      } else {
+        observer = new IntersectionObserver(onIntersect, { rootMargin: DESKTOP_MARGIN });
+      }
+      for (const item of armed) observer.observe(item.el);
+    };
+
+    // Toolbars collapsing, rotation or the keyboard change the visible area: re-measure the trigger line.
+    const onResize = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        if (armed.length === 0) return;
+        observe();
+        if (touch) checkTouch();
+      }, 150);
+    };
+
+    // Never keep focused content hidden (tabbing into a section before it scrolls into view).
+    const onFocus = () => {
+      for (const item of take(() => true)) clear(item.el);
+      stop();
     };
 
     const arm = () => {
@@ -108,10 +203,11 @@ export function useReveal<T extends HTMLElement>() {
         armed.push(target);
       }
       if (armed.length === 0) return;
-      observer = new IntersectionObserver(onIntersect, { rootMargin: TRIGGER_MARGIN });
-      for (const item of armed) observer.observe(item.el);
-      // Never keep focused content hidden (tabbing into a section before it scrolls into view).
+      observe();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onResize);
       root.addEventListener('focusin', onFocus);
+      listening = true;
     };
 
     // Measure after the router has settled the scroll position for this page (client-side navigation, back/forward).
@@ -121,8 +217,10 @@ export function useReveal<T extends HTMLElement>() {
 
     return () => {
       window.cancelAnimationFrame(frame);
+      window.cancelAnimationFrame(scrollFrame);
+      window.clearTimeout(resizeTimer);
+      if (listening) stop();
       observer?.disconnect();
-      root.removeEventListener('focusin', onFocus);
       timers.forEach((timer) => window.clearTimeout(timer));
       touched.forEach(clear);
     };

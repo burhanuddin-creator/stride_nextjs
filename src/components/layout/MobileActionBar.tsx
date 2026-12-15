@@ -12,7 +12,7 @@ import styles from './MobileActionBar.module.css';
  */
 export function MobileActionBar() {
   return (
-    <nav className={styles.bar} aria-label="Quick clinic actions">
+    <nav className={styles.bar} aria-label="Quick clinic actions" data-mobile-action-bar="">
       <a href={phoneHref} className={styles.call} aria-label={`Call Stride at ${site.phone}`}>
         <Phone size={18} strokeWidth={2} aria-hidden="true" />
         <span>Call</span>

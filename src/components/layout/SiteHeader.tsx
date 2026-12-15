@@ -39,7 +39,7 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className={styles.header}>
+    <header className={styles.header} data-site-header="">
       <div className={styles.strip} data-surface="dark">
         <div className={`container ${styles.stripInner}`}>
           <p className={styles.stripHours}>{hoursLine}</p>

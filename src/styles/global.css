@@ -60,7 +60,7 @@ body {
  * Scroll entrance (Reveal, src/hooks/useReveal.ts). JavaScript arms only pieces still below the viewport, and only when
  * motion is allowed, so without JavaScript, under reduced motion or in print everything is simply visible. Armed
  * pieces wait hidden; "in" plays once — headings, text and cards rise, photos slide in from their side — staggered by
- * data-reveal-step (100 ms a step, 70 ms on phones, at most 4 steps). Opacity and transform only: no layout moves.
+ * data-reveal-step (100 ms a step on desktop, 130 ms below 1024px; at most 4 steps). Opacity and transform only: no layout moves.
  * The attributes are removed when the animation ends, so each element's own hover transitions apply again.
  */
 [data-reveal-root] {
