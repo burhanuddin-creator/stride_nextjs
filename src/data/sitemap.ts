@@ -10,6 +10,7 @@ import { CONDITION_CONTENT } from './generated/conditionContent';
 import { SERVICE_CONTENT } from './generated/serviceContent';
 import { PROGRAM_SLUGS } from './programs';
 import { ARTICLE_SLUGS, RESOURCE_PAGES } from './resources';
+import { ACCESSIBILITY_PATH, DRAFT_LEGAL_PATHS, PUBLISHED_LEGAL_PATHS } from './legalPages';
 
 export const SITE_PATHS: readonly string[] = [
   '/',
@@ -24,13 +25,16 @@ export const SITE_PATHS: readonly string[] = [
   '/about',
   '/about/meet-dr-gadly',
   '/contact',
+  ACCESSIBILITY_PATH,
+  // Policy pages join the sitemap only once their publication date is configured (src/config/publication.ts).
+  ...PUBLISHED_LEGAL_PATHS,
 ];
 
 /**
  * Public pages that are generated but must NOT be indexed (they carry a per-page noindex and are not in the sitemap):
- * the separate patient-profile page (an unfinished SPRY phase-one flow). It renders an empty form only.
+ * the scheduling page, and policy documents still awaiting their publication date (drafts for review).
  */
-export const NOINDEX_PATHS: readonly string[] = ['/contact/schedule-appointment'];
+export const NOINDEX_PATHS: readonly string[] = ['/contact/schedule-appointment', ...DRAFT_LEGAL_PATHS];
 
 /**
  * Every path generated as a static page by `next build` (src/app/…/page.tsx, generateStaticParams). Redirect routes

@@ -15,7 +15,8 @@ import {
 import { emptyFormValues, normalizeEmail, toPayload, validateAppointmentForm } from '../../utils/appointmentForm';
 import { newIdempotencyKey } from '../../utils/idempotency';
 import { FORM_SERVICE_OPTIONS, type FormServiceSlug } from '../../data/formServices';
-import { LegalLink } from '../ui/LegalDialog';
+import { PolicyLink } from '../ui/PolicyLink';
+import { PRIVACY_POLICY_PATH } from '../../data/legalPages';
 import { EmailVerificationField } from './EmailVerificationField';
 import styles from './AppointmentForm.module.css';
 
@@ -478,7 +479,7 @@ export function AppointmentForm({ initialCare, initialService, topicLabel, servi
       </div>
 
       <p className={styles.privacy}>
-        See our <LegalLink topic="privacy" className={styles.inlineLink}>Privacy Policy</LegalLink> for how we handle your
+        See our <PolicyLink href={PRIVACY_POLICY_PATH} className={styles.inlineLink}>Privacy Policy</PolicyLink> for how we handle your
         information. Please share only general information here.
       </p>
 

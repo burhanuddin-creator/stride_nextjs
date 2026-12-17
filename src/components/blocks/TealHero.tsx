@@ -64,6 +64,8 @@ interface Props {
    * as compact as its other slides). Desktop is unchanged.
    */
   compactMobile?: boolean;
+  /** Document pages: hero copy on the same centred column (and left edge) as the document below it. */
+  documentWidth?: boolean;
 }
 
 /**
@@ -71,7 +73,7 @@ interface Props {
  * service, condition, resource, about and contact pages; with a faded photo on the Services and Patient Resources
  * overviews.
  */
-export function TealHero({ crumbs, title, tagline, text, actions, note, image, imagePosition, mobileImage = 'above', aside, wideCopy, fill, compactMobile }: Props) {
+export function TealHero({ crumbs, title, tagline, text, actions, note, image, imagePosition, mobileImage = 'above', aside, wideCopy, fill, compactMobile, documentWidth }: Props) {
   const below = mobileImage === 'below';
   // The photo is absolutely positioned on desktop, so its place in the markup only matters once the hero stacks:
   // there it also gives text-first reading order when it comes after the copy.
@@ -102,7 +104,7 @@ export function TealHero({ crumbs, title, tagline, text, actions, note, image, i
       aria-labelledby="page-title"
     >
       {!below && media}
-      <div className={`container ${styles.inner}`}>
+      <div className={`container ${styles.inner} ${documentWidth ? styles.documentWidth : ''}`}>
         <div className={styles.copy}>
           <Breadcrumbs items={crumbs} />
           <h1 id="page-title" className={styles.title}>

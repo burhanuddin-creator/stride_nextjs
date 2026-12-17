@@ -120,6 +120,9 @@
   --section-pad-y: clamp(3rem, 2rem + 3vw, 4.75rem);
   --container-max: 1280px;
   --container-gutter: clamp(1rem, 0.5rem + 2.5vw, 3rem);
+  /* Document pages (policies, accessibility): one centred column for the hero title and the text. */
+  --document-width: 66rem;
+  --document-gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
 
   --radius-sm: 4px;
   --radius-md: 8px;

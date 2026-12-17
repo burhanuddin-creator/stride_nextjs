@@ -1,0 +1,126 @@
+/* Policy documents (Privacy, Terms, Notice of Privacy Practices, Good Faith Estimate, Accessibility). */
+.band {
+  padding-block: clamp(2.5rem, 2rem + 2.5vw, 4.25rem);
+}
+
+/*
+ * One centred document column (--document-width, ~1056px) inside the site container, shared with the hero title
+ * (TealHero documentWidth), so title, date lines, headings, text and lists start on the same left edge. The text
+ * fills the column: no inherited prose measure, no side column, no newspaper columns.
+ */
+.band .container {
+  max-width: calc(var(--document-width) + 2 * var(--document-gutter));
+  padding-inline: var(--document-gutter);
+}
+
+.document {
+  width: 100%;
+  color: var(--color-text-body);
+  text-align: left;
+}
+
+.document p,
+.document li {
+  line-height: 1.7;
+  overflow-wrap: break-word;
+}
+
+.document p {
+  margin-top: 1rem;
+}
+
+.document > :first-child {
+  margin-top: 0;
+}
+
+.document h2 {
+  margin: 2.5rem 0 0;
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem);
+}
+
+.document h3 {
+  margin: 1.9rem 0 0;
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+}
+
+.document h2 + p,
+.document h3 + p,
+.document h2 + ul,
+.document h3 + ul {
+  margin-top: 0.85rem;
+}
+
+.document ul {
+  margin: 1rem 0 0;
+  padding-left: 1.35rem;
+}
+
+.document li {
+  padding-left: 0.3rem;
+}
+
+.document li + li {
+  margin-top: 0.55rem;
+}
+
+.document li::marker {
+  color: var(--color-text-accent);
+}
+
+.document strong {
+  color: var(--color-text-heading);
+  font-weight: 600;
+}
+
+.document a {
+  color: var(--color-action-link);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.document a:hover {
+  color: var(--color-action-link-hover);
+}
+
+/* Draft state: no publication date configured yet (src/config/publication.ts). */
+.draft {
+  margin: 0 0 2rem;
+  padding: 0.9rem 1.1rem;
+  border-left: 3px solid var(--color-action-clay);
+  background: var(--color-surface-sand-light);
+  color: var(--color-text-heading);
+  font-weight: 600;
+}
+
+.pending {
+  font-style: italic;
+}
+
+@media print {
+  .band {
+    padding-block: 0;
+  }
+
+  .band .container {
+    max-width: none;
+    padding-inline: 0;
+  }
+
+  .document {
+    color: #000;
+  }
+
+  .document h2 {
+    break-after: avoid;
+  }
+
+  .document a {
+    color: #000;
+  }
+
+  .draft {
+    border: 2px solid #000;
+    background: none;
+    color: #000;
+  }
+}

@@ -21,6 +21,7 @@ const routes = [
   { path: '/patient-resources', h1: exact('Patient Resources') },
   { path: '/patient-resources/first-visit', h1: exact('Your First Visit') },
   { path: '/patient-resources/insurance-payment', h1: exact('Insurance & Payment') },
+  { path: '/patient-resources/self-pay-pricing', h1: exact('Self-Pay & Pricing') },
   { path: '/patient-resources/direct-access', h1: exact('Direct Access') },
   { path: '/patient-resources/faqs', h1: exact('Patient FAQs') },
   { path: '/patient-resources/patient-education', h1: exact('Patient Education') },
@@ -30,6 +31,11 @@ const routes = [
   { path: '/contact', h1: exact('Contact Stride Physical Therapy in Westmont') },
   { path: '/services/employer-solutions', h1: exact('Workplace Wellness & Employer Solutions in Westmont, IL') },
   { path: '/services/womens-strength-training', h1: exact('Small-Group Strength Training for Women in Westmont') },
+  { path: '/privacy-policy', h1: exact('PRIVACY POLICY') },
+  { path: '/terms', h1: exact('WEBSITE TERMS & CONDITIONS') },
+  { path: '/notice-of-privacy-practices', h1: exact('Notice of Privacy Practices') },
+  { path: '/good-faith-estimate', h1: exact('Your right to a Good Faith Estimate') },
+  { path: '/accessibility', h1: exact('Accessibility') },
 ];
 
 /**
@@ -493,7 +499,7 @@ for (const [name, width, height] of HOME_VIEWPORTS) {
       // At the very bottom, the fixed bar must not cover the footer's last line.
       await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
       const barTop = (await bar.boundingBox())!.y;
-      const credit = await page.getByRole('contentinfo').getByText(/Design and Developed by/).boundingBox();
+      const credit = await page.getByRole('contentinfo').getByText(/All rights reserved/).boundingBox();
       expect(credit!.y + credit!.height).toBeLessThanOrEqual(barTop + 1);
     } else {
       await expect(bar).toBeHidden();
@@ -885,7 +891,7 @@ test('mobile bar: Call and Schedule an Appointment on every page, never covering
     await expect(bar.getByRole('link', { name: 'Call Stride at (630) 828-3322' })).toHaveAttribute('href', 'tel:+16308283322');
     await expect(bar.getByRole('link', { name: 'Schedule an Appointment' })).toHaveAttribute('href', '/contact/schedule-appointment');
     // Some pages keep growing while client content loads (e.g. demo availability): scroll to the end until it settles.
-    for (const target of [page.getByRole('button', { name: 'Accessibility' }), page.getByText(/Design and Developed by/)]) {
+    for (const target of [page.getByRole('contentinfo').getByRole('link', { name: 'Accessibility', exact: true }), page.getByText(/All rights reserved/)]) {
       await expect
         .poll(async () => {
           await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
@@ -939,7 +945,7 @@ test('footer lists the areas served as plain text (no city-page links), one clin
   const areas = footer.getByRole('region', { name: 'Areas We Serve' });
   await expect(areas.getByRole('listitem')).toHaveText(['Westmont', 'Downers Grove', 'Clarendon Hills', 'Hinsdale', 'Darien', 'Oak Brook', 'Lombard', 'Willowbrook']);
   await expect(areas.getByRole('link')).toHaveCount(0);
-  await expect(areas).toContainText('From our one clinic in Westmont');
+  await expect(areas).toContainText('Serving Westmont and nearby communities.');
   expect(await horizontalOverflow(page)).toEqual([]);
 });
 

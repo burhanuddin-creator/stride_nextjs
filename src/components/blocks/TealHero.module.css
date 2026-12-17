@@ -15,6 +15,11 @@
   max-width: 46rem;
 }
 
+.inner.documentWidth {
+  max-width: calc(var(--document-width) + 2 * var(--document-gutter));
+  padding-inline: var(--document-gutter);
+}
+
 .withImage .inner {
   display: flex;
   align-items: center;
@@ -236,5 +241,31 @@
 
   to {
     transform: none;
+  }
+}
+
+/* Print: the hero as plain dark text on paper — no teal fill, breadcrumb, buttons or entrance motion. */
+@media print {
+  .hero {
+    padding-block: 0 1rem;
+    background: none;
+    color: #000;
+  }
+
+  .hero *,
+  .hero *::before,
+  .hero *::after {
+    color: #000 !important;
+    animation: none !important;
+  }
+
+  .actions {
+    display: none;
+  }
+
+  /* Document pages print on the full page width, title on the text's left edge. */
+  .inner.documentWidth {
+    max-width: none;
+    padding-inline: 0;
   }
 }

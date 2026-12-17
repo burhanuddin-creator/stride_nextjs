@@ -12,7 +12,8 @@ import {
 } from '../../types/patientProfile';
 import { emptyPatientProfile, toPatientProfilePayload, validatePatientProfile } from '../../utils/patientProfileForm';
 import { phoneHref, site } from '../../config/site';
-import { LegalLink } from '../ui/LegalDialog';
+import { PolicyLink } from '../ui/PolicyLink';
+import { PRIVACY_POLICY_PATH } from '../../data/legalPages';
 import styles from './AppointmentForm.module.css';
 import own from './PatientProfileForm.module.css';
 
@@ -406,7 +407,7 @@ export function PatientProfileForm({ service = patientProfileService }: Props) {
       </div>
 
       <p className={styles.privacy}>
-        See our <LegalLink topic="privacy" className={styles.inlineLink}>Privacy Policy</LegalLink> for how we handle your
+        See our <PolicyLink href={PRIVACY_POLICY_PATH} className={styles.inlineLink}>Privacy Policy</PolicyLink> for how we handle your
         information.
       </p>
 

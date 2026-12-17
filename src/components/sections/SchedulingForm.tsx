@@ -32,7 +32,8 @@ import { newIdempotencyKey } from '../../utils/idempotency';
 import { CONTACT_FORM_ID } from '../../utils/links';
 import { addressLine, phoneHref, site } from '../../config/site';
 import { Button, ButtonLink } from '../ui/Button';
-import { LegalLink } from '../ui/LegalDialog';
+import { PolicyLink } from '../ui/PolicyLink';
+import { PRIVACY_POLICY_PATH } from '../../data/legalPages';
 import styles from './AppointmentForm.module.css';
 import own from './SchedulingForm.module.css';
 
@@ -762,7 +763,7 @@ export function SchedulingForm({ service = schedulingService }: Props) {
         </div>
         {fieldError('consent')}
         <p className={styles.privacy}>
-          See our <LegalLink topic="privacy" className={styles.inlineLink}>Privacy Policy</LegalLink> for how we handle your
+          See our <PolicyLink href={PRIVACY_POLICY_PATH} className={styles.inlineLink}>Privacy Policy</PolicyLink> for how we handle your
           information.
         </p>
       </div>

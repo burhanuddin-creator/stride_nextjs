@@ -1,5 +1,5 @@
 /**
- * Patient Resources: hub directory, the five resource pages, the 27 patient FAQs and the three education articles.
+ * Patient Resources: hub directory, the six resource pages (Self-Pay & Pricing from its own developer package), the 27 patient FAQs and the three education articles.
  * FAQ and article copy is generated verbatim from the client developer package into ./generated/resourceContent.ts
  * (scripts/import-client-content.mjs); the hub directory copy below is transcribed from the package's
  * structured-data.json `patientResourcePages`.
@@ -20,6 +20,14 @@ export const RESOURCE_PAGES = [
     title: 'Insurance & Payment',
     label: 'Coverage & costs',
     description: 'Understand the questions to ask about your coverage, expected costs, and payment options before you begin.',
+  },
+  {
+    // Self-Pay & Pricing developer package (Patient Resources, after Insurance & Payment). The package supplies no
+    // directory copy, so the description is the page's own hero sentence.
+    slug: 'self-pay-pricing',
+    title: 'Self-Pay & Pricing',
+    label: 'Rates & packages',
+    description: 'Clear options to help you plan your care with confidence.',
   },
   {
     slug: 'direct-access',

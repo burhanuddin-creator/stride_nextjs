@@ -1,38 +1,129 @@
+/*
+ * Site footer: deep teal. Upper area in four columns (≥1024px), two on tablets (≥640px), one on phones; then a
+ * divided legal row and a compact bottom row, all on the main container's width and left edge.
+ */
 .footer {
   position: relative;
   overflow: hidden;
   background: var(--color-surface-dark);
   color: var(--color-text-on-dark-muted);
   font-size: var(--text-sm);
+  line-height: 1.6;
 }
 
 .inner {
-  position: relative;
+  padding-block: 2.5rem 1.25rem;
+}
+
+.columns {
   display: grid;
-  align-items: center;
-  gap: 2rem;
-  padding-block: 2rem 2.25rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.25rem;
+  align-items: start;
+}
+
+/* ---- Brand ---- */
+.brand {
+  display: grid;
+  gap: 0.9rem;
+  justify-items: start;
 }
 
 .logo {
   display: inline-flex;
-  width: fit-content;
+  max-width: 100%;
   border-radius: var(--radius-sm);
 }
 
+/* Fixed height, natural width (aspect ratio kept from the width/height attributes). */
 .logo img {
   width: auto;
-  height: 64px;
+  height: 56px;
 }
 
+.legalName {
+  margin: 0;
+  color: var(--color-text-on-dark);
+}
 
+/* ---- Columns ---- */
+.column {
+  display: grid;
+  gap: 0.85rem;
+  align-content: start;
+  min-width: 0;
+}
 
+.heading {
+  color: var(--color-text-on-dark);
+  font-family: var(--font-heading);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
 
+.contact {
+  display: grid;
+  justify-items: start;
+  color: var(--color-text-on-dark);
+  font-style: normal;
+}
 
+.contactLink {
+  display: inline-block;
+  padding-block: 0.3rem;
+  color: var(--color-text-on-dark);
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 45%);
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.contactLink:hover {
+  text-decoration-color: currentColor;
+}
+
+.hours {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+}
+
+.hours > div {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.hours dt {
+  color: var(--color-text-on-dark-muted);
+}
+
+.hours dd {
+  margin: 0;
+  color: var(--color-text-on-dark);
+}
+
+.linkList,
+.areasList,
+.legalList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkList {
+  display: grid;
+  justify-items: start;
+}
 
 .footerLink {
   display: inline-block;
-  padding-block: 0.2rem;
+  padding-block: 0.35rem;
   color: var(--color-text-on-dark);
   text-decoration: none;
 }
@@ -42,124 +133,80 @@
   text-underline-offset: 3px;
 }
 
-
-.brandBlock {
-  display: grid;
-  gap: 1rem;
-}
-
-.notice {
-  margin: 0;
-  padding: 0.75rem var(--container-gutter);
-  background: var(--color-surface-darker);
-  color: var(--color-text-on-dark-muted);
-  font-size: var(--text-xs);
-  text-align: center;
-}
-
-/* Raised trademark sign after "Stride Physical Therapy"; keeps the line height steady. */
-.trademark {
-  margin-left: 0.1em;
-  font-size: 0.75em;
-  line-height: 0;
-  vertical-align: super;
-}
-
-.tagline {
-  color: var(--color-text-on-dark);
-}
-
-.contactBlock {
-  display: grid;
-  gap: 0.1rem;
-  color: var(--color-text-on-dark);
-  font-style: normal;
-  line-height: 1.6;
-}
-
-.hoursList {
-  display: grid;
-  margin-block: 0.35rem;
-}
-
-.contactBlock .footerLink {
-  justify-self: start;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.siteLinks {
-  display: grid;
-  gap: 0.35rem;
-}
-
-.linkRow {
-  margin: 0;
-  color: var(--color-text-on-dark);
-}
-
-.dot {
-  margin-inline: 0.45rem;
-  opacity: 0.7;
-}
-
-.provenance {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding-top: 1rem;
-  border-top: 1px solid rgb(255 255 255 / 18%);
-  color: var(--color-text-on-dark-muted);
-  font-size: var(--text-xs);
-}
-
-/* ---- Areas We Serve ---- */
-.areas {
-  display: grid;
-  gap: 0.4rem;
-}
-
-.areasTitle {
-  color: var(--color-text-on-dark);
-  font-family: var(--font-heading);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
 .areasIntro {
   margin: 0;
-  color: var(--color-text-on-dark-muted);
-  font-size: var(--text-xs);
 }
 
 .areasList {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, max-content));
-  gap: 0.15rem 1.5rem;
-  margin: 0.15rem 0 0;
-  padding: 0;
+  gap: 0.2rem 1.75rem;
   color: var(--color-text-on-dark);
-  line-height: 1.6;
-  list-style: none;
 }
 
-@media (min-width: 900px) {
-  .inner {
+/* ---- Legal row ---- */
+.legal {
+  margin-top: 2.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 18%);
+}
+
+.legalList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.75rem;
+}
+
+.legalList li {
+  white-space: nowrap;
+}
+
+/* ---- Bottom row ---- */
+.bottom {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  font-size: var(--text-xs);
+}
+
+.bottom p {
+  margin: 0;
+}
+
+.copyright {
+  color: var(--color-text-on-dark);
+}
+
+@media (min-width: 640px) {
+  .columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
-    padding-block: 2.75rem 1.75rem;
+    gap: 2.5rem 3rem;
   }
 }
 
-@media (min-width: 1200px) {
+@media (min-width: 1024px) {
   .inner {
-    grid-template-columns: minmax(180px, 0.9fr) minmax(200px, 1fr) minmax(190px, 0.9fr) minmax(260px, 1.2fr);
+    padding-block: 3.25rem 1.5rem;
   }
-}
 
-@media (max-width: 899px) {
+  .columns {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.1fr) minmax(0, 0.9fr) minmax(0, 1.15fr);
+    gap: 2.5rem;
+  }
+
   .logo img {
-    height: 56px;
+    height: 64px;
+  }
+
+  .bottom {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2.5rem;
+    align-items: baseline;
+  }
+
+  .copyright {
+    white-space: nowrap;
   }
 }

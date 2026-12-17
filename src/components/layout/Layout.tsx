@@ -1,5 +1,4 @@
 import type { ReactNode } from 'react';
-import { LegalDialogProvider } from '../ui/LegalDialog';
 import { MobileActionBar } from './MobileActionBar';
 import { RouteFocus } from './RouteFocus';
 import { SiteFooter } from './SiteFooter';
@@ -13,9 +12,9 @@ import styles from './Layout.module.css';
  */
 export function Layout({ children }: { children: ReactNode }) {
   return (
-    <LegalDialogProvider>
+    <>
       <RouteFocus />
-      <a href="#main-content" className={styles.skipLink}>
+      <a href="#main-content" className={styles.skipLink} data-print-hidden="">
         Skip to main content
       </a>
       <StagingNotice />
@@ -25,6 +24,6 @@ export function Layout({ children }: { children: ReactNode }) {
       </main>
       <SiteFooter />
       <MobileActionBar />
-    </LegalDialogProvider>
+    </>
   );
 }

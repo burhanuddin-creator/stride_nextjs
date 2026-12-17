@@ -8,9 +8,12 @@ afterEach(() => {
 });
 
 describe('sitemap', () => {
-  it('lists Home, the 40 package pages and the 2 program pages once each, without redirects', () => {
-    expect(SITE_PATHS).toHaveLength(43);
-    expect(new Set(SITE_PATHS).size).toBe(43);
+  it('lists Home, the 40 package pages, the 2 program pages, Self-Pay & Pricing and Accessibility once each, without redirects', () => {
+    // Policy pages join once their publication dates are configured (none yet: drafts are noindex, see legal.test.ts).
+    expect(SITE_PATHS).toHaveLength(45);
+    expect(new Set(SITE_PATHS).size).toBe(45);
+    expect(SITE_PATHS).toContain('/patient-resources/self-pay-pricing');
+    expect(SITE_PATHS).toContain('/accessibility');
     expect(SITE_PATHS).not.toContain('/wellness');
     expect(SITE_PATHS).not.toContain('/physical-therapy');
   });
@@ -18,7 +21,7 @@ describe('sitemap', () => {
   it('src/app/sitemap.ts writes canonical absolute URLs on production', () => {
     vi.stubEnv('SITE_URL', 'https://stridephysical.com');
     const urls = sitemap().map((entry) => entry.url);
-    expect(urls).toHaveLength(43);
+    expect(urls).toHaveLength(45);
     expect(urls).toContain('https://stridephysical.com/');
     expect(urls).toContain('https://stridephysical.com/services/iastm');
     expect(urls).toContain('https://stridephysical.com/services/employer-solutions');

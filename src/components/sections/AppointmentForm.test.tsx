@@ -482,5 +482,10 @@ describe('Contact page preselection', () => {
     renderContactForm();
     expect(screen.getByText(/do not include medical records, diagnoses, or insurance member numbers/)).toBeInTheDocument();
     expect(screen.queryByText(/request has been received/)).not.toBeInTheDocument();
+    // The Privacy Policy page opens in a new tab so the visitor never loses what they typed.
+    const privacy = screen.getByRole('link', { name: /^Privacy Policy/ });
+    expect(privacy).toHaveAttribute('href', '/privacy-policy');
+    expect(privacy).toHaveAttribute('target', '_blank');
+    expect(privacy).toHaveTextContent('(opens in a new tab)');
   });
 });

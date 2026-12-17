@@ -8,7 +8,8 @@ import { ARTICLES, RESOURCE_PAGES } from '../data/resources';
 import { SERVICE_DETAIL_LIST } from '../data/serviceDetails';
 import { NOINDEX_PATHS, PRERENDER_PATHS, SITE_PATHS } from '../data/sitemap';
 import { buildHead, pageMetadata, SOCIAL_IMAGE, toNextMetadata } from './head';
-import { conditionMeta, resourceMeta, serviceMeta, STATIC_META } from './routeMeta';
+import { LEGAL_PAGES } from '../data/legalPages';
+import { conditionMeta, legalMeta, resourceMeta, serviceMeta, STATIC_META } from './routeMeta';
 import { clinicStructuredData, openingHours, structuredDataHtml } from './structuredData';
 
 const SITE = 'https://stridephysical.com';
@@ -75,8 +76,10 @@ describe('Next.js metadata', () => {
   it('gives every prerendered page a unique title and resolves every dynamic slug', () => {
     const titles = PRERENDER_PATHS.map((p) => {
       const [, section, slug] = p.split('/');
-      const meta =
-        p in STATIC_META
+      const legal = LEGAL_PAGES.find((page) => page.path === p);
+      const meta = legal
+        ? legalMeta(legal.key)
+        : p in STATIC_META
           ? STATIC_META[p as keyof typeof STATIC_META]
           : section === 'services'
             ? isProgramSlug(slug)

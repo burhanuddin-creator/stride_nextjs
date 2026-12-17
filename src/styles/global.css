@@ -50,9 +50,33 @@ body {
   }
 }
 
+/*
+ * Print: page content only. Site navigation, the footer, the mobile action bar, skip link, staging notice and
+ * breadcrumbs are left off the page (the policy pages' draft notice is part of the document and still prints), and
+ * every expandable section prints open — the content of closed <details> is shown where ::details-content is
+ * supported, and ExpandDetailsForPrint opens them for the print on pages that include it.
+ */
 @media print {
   body {
     padding-bottom: 0;
+  }
+
+  [data-site-header],
+  [data-mobile-action-bar],
+  [data-print-hidden],
+  nav[aria-label='Breadcrumb'] {
+    display: none !important;
+  }
+
+  details::details-content {
+    content-visibility: visible;
+    display: block;
+  }
+
+  a[href^='http'],
+  a[href^='mailto:'],
+  a[href^='tel:'] {
+    overflow-wrap: anywhere;
   }
 }
 

@@ -51,13 +51,16 @@ test('patient-facing forms and information panels have no demo or review copy', 
   await page.goto('/contact');
   await expect(page.getByRole('button', { name: 'Send My Request', exact: true })).toBeVisible();
   await expect(page.locator('body')).not.toContainText(reviewCopy);
-  for (const name of ['Privacy', 'Accessibility']) {
-    await page.getByRole('contentinfo').getByRole('button', { name, exact: true }).click();
-    const dialog = page.getByRole('dialog', { name, exact: true });
-    await expect(dialog).toBeVisible();
-    await expect(dialog).not.toContainText(reviewCopy);
-    await dialog.getByRole('button', { name: 'Close', exact: true }).last().click();
+  // Policy information is on its own pages now (footer links), not in pop-up panels.
+  for (const [name, path] of [
+    ['Privacy Policy', '/privacy-policy'],
+    ['Accessibility', '/accessibility'],
+  ]) {
+    await expect(page.getByRole('contentinfo').getByRole('link', { name, exact: true })).toHaveAttribute('href', path);
   }
+  await page.goto('/accessibility');
+  await expect(page.getByRole('heading', { level: 1, name: 'Accessibility' })).toBeVisible();
+  await expect(page.locator('main')).not.toContainText(reviewCopy);
   await page.goto('/contact/schedule-appointment');
   await expect(page.getByRole('link', { name: 'Use the Request Form' })).toBeVisible();
   await expect(page.locator('body')).not.toContainText(reviewCopy);

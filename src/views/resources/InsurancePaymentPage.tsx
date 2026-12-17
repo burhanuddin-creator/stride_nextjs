@@ -1,14 +1,17 @@
 import { CONTACT_QUESTION_HREF } from '../../utils/links';
 import { Band, DotList, NotePanel, RuledColumns, SectionIntro, TwoColumn } from '../../components/blocks/Blocks';
+import { GOOD_FAITH_ESTIMATE_PATH } from '../../data/legalPages';
+import { resourceHref } from '../../data/resources';
 import { ButtonLink } from '../../components/ui/Button';
+import { TextLink } from '../../components/ui/TextLink';
 import { Eyebrow } from '../../components/ui/Eyebrow';
 import { ResourceContact, ResourceHero } from './shared';
 import styles from './Resources.module.css';
 
 /**
  * Insurance & Payment (client package `#resource/insurance-payment`). General guidance only: plan participation,
- * self-pay fees, payment terms and cancellation policy are not confirmed (docs/CONTENT_PENDING.md), so this page
- * names none of them.
+ * payment terms and cancellation policy are not confirmed, so this page names none of them. Self-pay rates and packages
+ * live on their own page (Self-Pay & Pricing), linked from the cash-pay section.
  */
 export default function InsurancePaymentPage() {
   return (
@@ -118,8 +121,13 @@ export default function InsurancePaymentPage() {
               will.
             </p>
             <p>Contact Stride to confirm whether self-pay is available for your situation, what services are included, and the current fees before scheduling.</p>
-            <div className={styles.panelAction}>
-              <ButtonLink to={CONTACT_QUESTION_HREF}>Ask About Cash-Pay Options</ButtonLink>
+            <div className={`${styles.panelAction} ${styles.panelActions}`}>
+              <ButtonLink to={resourceHref('self-pay-pricing')} variant="clay">
+                View Self-Pay Rates &amp; Packages
+              </ButtonLink>
+              <ButtonLink to={CONTACT_QUESTION_HREF} variant="outline">
+                Ask About Cash-Pay Options
+              </ButtonLink>
             </div>
           </div>
           <div className={styles.subPanel}>
@@ -131,6 +139,9 @@ export default function InsurancePaymentPage() {
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
             </p>
+            <div className={styles.panelAction}>
+              <TextLink to={GOOD_FAITH_ESTIMATE_PATH}>Your Right to a Good Faith Estimate</TextLink>
+            </div>
           </div>
         </div>
       </Band>

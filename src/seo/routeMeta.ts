@@ -7,6 +7,8 @@ import { ARTICLE_BY_SLUG, isArticleSlug, RESOURCE_PAGES } from '../data/resource
 import { SERVICE_DETAILS } from '../data/serviceDetails';
 import { isServiceSlug } from '../data/services';
 import type { PageMeta } from './head';
+import { isLegalDraft, legalPage } from '../data/legalPages';
+import type { LegalDocumentKey } from '../config/publication';
 import { backPainPageCopy, contactPageCopy, servicePageCopy } from '../data/priorityPages';
 
 export const STATIC_META = {
@@ -32,6 +34,10 @@ export const STATIC_META = {
     description: 'Get to know Dr. Arva Gadly, PT, DPT, DN — the physical therapist behind Stride’s approach to personal, practical care.',
   },
   '/contact': contactPageCopy,
+  '/accessibility': {
+    title: 'Accessibility',
+    description: 'How the Stride Physical Therapy website supports accessible use, and how to tell us if something is difficult to use.',
+  },
   '/contact/schedule-appointment': {
     title: 'Schedule an Appointment',
     description: 'Book an Initial Evaluation with Stride Physical Therapy online: choose a time and enter your details.',
@@ -57,6 +63,15 @@ export function conditionMeta(slug: string): PageMeta | null {
   if (slug === 'back-pain-sciatica') return backPainPageCopy;
   const condition = CONDITION_BY_SLUG[slug];
   return { title: condition.name, description: condition.heroText };
+}
+
+/**
+ * Policy pages (src/data/legalPages.ts). A document without a configured publication date is a draft: noindex (and
+ * therefore no canonical URL) until the clinic approves its date — see src/config/publication.ts.
+ */
+export function legalMeta(key: LegalDocumentKey): PageMeta {
+  const page = legalPage(key);
+  return { title: page.title, description: page.description, noindex: isLegalDraft(key) };
 }
 
 export function resourceMeta(slug: string): PageMeta | null {

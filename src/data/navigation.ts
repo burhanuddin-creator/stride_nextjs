@@ -54,16 +54,13 @@ export const patientResourcesNav: NavGroup = {
 /** Primary navigation (header): About ▾ | Services ▾ | What We Treat ▾ | Patient Resources ▾ | Contact Us. */
 export const primaryNav: (NavItem | NavGroup)[] = [aboutNav, servicesNav, whatWeTreatNav, patientResourcesNav, { label: 'Contact Us', to: CONTACT_HREF }];
 
-/** Footer links (client developer package footer). */
-export const footerLinkGroups: NavItem[][] = [
-  [{ label: 'Explore all services', to: SERVICES_INDEX_HREF }],
-  [
-    { label: 'Our Story', to: ABOUT_HREF },
-    { label: 'Meet Dr. Arva Gadly', to: FOUNDER_HREF },
-  ],
-  [
-    { label: 'Your First Visit', to: resourceHref('first-visit') },
-    { label: 'Insurance & Payment', to: resourceHref('insurance-payment') },
-    { label: 'Contact', to: CONTACT_HREF },
-  ],
+/** Footer "Explore" column, one link per line. */
+export const footerExploreLinks: NavItem[] = [
+  { label: 'Services', to: SERVICES_INDEX_HREF },
+  { label: 'Our Story', to: ABOUT_HREF },
+  { label: 'Meet Dr. Arva Gadly', to: FOUNDER_HREF },
+  { label: 'Your First Visit', to: resourceHref('first-visit') },
+  { label: 'Insurance & Payment', to: resourceHref('insurance-payment') },
+  { label: 'Self-Pay & Pricing', to: resourceHref('self-pay-pricing') },
+  { label: 'Contact', to: CONTACT_HREF },
 ];

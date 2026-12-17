@@ -1,6 +1,8 @@
 /** Confirmed public clinic details shared across the website. */
 export const site = {
   name: 'Stride Physical Therapy',
+  /** Registered business name, as the policy documents use it (footer brand and copyright). */
+  legalName: 'Stride Physical Therapy, PLLC',
   shortName: 'Stride',
   founder: {
     name: 'Arva Gadly',
