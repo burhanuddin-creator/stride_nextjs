@@ -29,8 +29,19 @@
   margin-top: 1rem;
 }
 
-.document > :first-child {
+.document > :first-child,
+.preamble > :first-child {
   margin-top: 0;
+}
+
+/* Opening block: issuer, address and dates (or the notice statement), set apart from the sections below. */
+.preamble {
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.preamble + h2 {
+  margin-top: 2.25rem;
 }
 
 .document h2 {
@@ -116,6 +127,10 @@
 
   .document a {
     color: #000;
+  }
+
+  .preamble {
+    border-bottom-color: #000;
   }
 
   .draft {

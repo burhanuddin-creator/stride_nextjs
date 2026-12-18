@@ -7,10 +7,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 const PRICING = '/patient-resources/self-pay-pricing';
 const POLICY_PAGES = [
-  { path: '/privacy-policy', h1: 'PRIVACY POLICY' },
-  { path: '/terms', h1: 'WEBSITE TERMS & CONDITIONS' },
+  { path: '/privacy-policy', h1: 'Privacy Policy' },
+  { path: '/terms', h1: 'Website Terms & Conditions' },
   { path: '/notice-of-privacy-practices', h1: 'Notice of Privacy Practices' },
-  { path: '/good-faith-estimate', h1: 'Your right to a Good Faith Estimate' },
+  { path: '/good-faith-estimate', h1: 'Your Right to a Good Faith Estimate' },
 ];
 const ALL_NEW = [PRICING, ...POLICY_PAGES.map((p) => p.path), '/accessibility'];
 const RESOURCE_ORDER = ['Your First Visit', 'Insurance & Payment', 'Self-Pay & Pricing', 'Direct Access', 'Patient FAQs', 'Patient Education'];
@@ -207,14 +207,18 @@ test('pricing: details open independently by pointer and keyboard, with visible 
 // ---------------------------------------------------------------- Policy pages
 
 for (const doc of POLICY_PAGES) {
-  test(`${doc.path}: one H1, draft notice, no raw tokens, noindex, working links`, async ({ page }) => {
+  test(`${doc.path}: one H1, dated December 17, 2026, no draft notice or raw tokens, indexable, working links`, async ({ page }) => {
     await page.goto(doc.path);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(doc.h1);
     await expect(page.locator('h1')).toHaveCount(1);
-    await expect(page.locator('main')).toContainText('Draft for review — publication date pending');
-    await expect(page.locator('main')).toContainText('publication date pending');
+    await expect(page.locator('main')).not.toContainText('Draft for review');
+    await expect(page.locator('main')).not.toContainText('pending');
     await expect(page.locator('body')).not.toContainText('{{');
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', /noindex/);
+    const dates = page.locator('main article time[datetime="2026-12-17"]');
+    expect(await dates.count()).toBeGreaterThanOrEqual(1);
+    for (const date of await dates.all()) await expect(date).toHaveText('December 17, 2026');
+    const robots = await page.evaluate(() => document.querySelector('meta[name="robots"]')?.getAttribute('content') ?? '');
+    expect(robots).not.toMatch(/noindex/);
     await expect(page.locator('header[data-site-header]')).toHaveCount(1);
     await expect(page.locator('footer')).toHaveCount(1);
     // No heading level is skipped.
@@ -277,7 +281,7 @@ test('new pages fit 375px, 768px and desktop widths without horizontal overflow'
   }
 });
 
-test('print: content only, every pricing detail expanded, policy drafts still marked', async ({ page }) => {
+test('print: content only, every pricing detail expanded, policy dates included', async ({ page }) => {
   await page.goto(PRICING);
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('[data-site-header]')).toBeHidden();
@@ -292,7 +296,8 @@ test('print: content only, every pricing detail expanded, policy drafts still ma
   await page.goto('/privacy-policy');
   await page.emulateMedia({ media: 'print' });
   await expect(page.locator('[data-site-header]')).toBeHidden();
-  await expect(page.getByText('Draft for review — publication date pending')).toBeVisible();
+  await expect(page.locator('main article')).toContainText('Effective Date: December 17, 2026');
+  await expect(page.locator('main article')).toContainText('Last Updated: December 17, 2026');
   await expect(page.getByRole('heading', { level: 1 })).toHaveCSS('color', 'rgb(0, 0, 0)');
   // Printable width: title and text share the page's left edge.
   const h1x = (await page.getByRole('heading', { level: 1 }).boundingBox())!.x;

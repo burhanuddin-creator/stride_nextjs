@@ -70,6 +70,19 @@ function renderInline(nodes: readonly Inline[], dateProps: DateProps, keyPrefix 
  */
 export function LegalDocument({ blocks, date, iso }: { blocks: readonly Block[] } & DateProps) {
   const dateProps = { date, iso };
+  // The opening block (issuer, address, dates or the notice statement) sits apart from the numbered sections.
+  const firstSection = blocks.findIndex((block) => block.type === 'heading' && block.level > 1);
+  const split = firstSection === -1 ? 0 : firstSection;
+  const opening = blocks.slice(0, split).filter((block) => !(block.type === 'heading' && block.level === 1));
+  return (
+    <>
+      {opening.length > 0 && <div className={styles.preamble}>{renderBlocks(opening, dateProps)}</div>}
+      {renderBlocks(blocks.slice(split), dateProps)}
+    </>
+  );
+}
+
+function renderBlocks(blocks: readonly Block[], dateProps: DateProps) {
   return (
     <>
       {blocks.map((block, i) => {

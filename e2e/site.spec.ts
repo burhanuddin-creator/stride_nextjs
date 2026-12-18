@@ -31,10 +31,10 @@ const routes = [
   { path: '/contact', h1: exact('Contact Stride Physical Therapy in Westmont') },
   { path: '/services/employer-solutions', h1: exact('Workplace Wellness & Employer Solutions in Westmont, IL') },
   { path: '/services/womens-strength-training', h1: exact('Small-Group Strength Training for Women in Westmont') },
-  { path: '/privacy-policy', h1: exact('PRIVACY POLICY') },
-  { path: '/terms', h1: exact('WEBSITE TERMS & CONDITIONS') },
+  { path: '/privacy-policy', h1: exact('Privacy Policy') },
+  { path: '/terms', h1: exact('Website Terms & Conditions') },
   { path: '/notice-of-privacy-practices', h1: exact('Notice of Privacy Practices') },
-  { path: '/good-faith-estimate', h1: exact('Your right to a Good Faith Estimate') },
+  { path: '/good-faith-estimate', h1: exact('Your Right to a Good Faith Estimate') },
   { path: '/accessibility', h1: exact('Accessibility') },
 ];
 

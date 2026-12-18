@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { LegalDocument } from '../components/legal/LegalDocument';
 import { formatPublicationDate, LEGAL_PUBLICATION_DATES, type LegalDocumentKey } from '../config/publication';
 import { legalMeta } from '../seo/routeMeta';
-import { blocksText, parseMarkdown, PUBLICATION_DATE_TOKEN } from '../utils/markdown';
+import { blocksText, inlineText, parseMarkdown, PUBLICATION_DATE_TOKEN } from '../utils/markdown';
 import { LEGAL_SOURCE_FILES, LEGAL_SOURCES } from './generated/legalDocuments';
 import { DRAFT_LEGAL_PATHS, isLegalDraft, LEGAL_PAGES, PUBLISHED_LEGAL_PATHS } from './legalPages';
 import { NOINDEX_PATHS, SITE_PATHS } from './sitemap';
@@ -45,6 +45,13 @@ describe('policy documents', () => {
     }
   });
 
+  it('page titles use exactly the words of each document\'s own title (title case only)', () => {
+    for (const page of LEGAL_PAGES) {
+      const h1 = parseMarkdown(LEGAL_SOURCES[page.key]).find((b) => b.type === 'heading' && b.level === 1)!;
+      expect(h1.type === 'heading' && inlineText(h1.children).toLowerCase(), page.key).toBe(page.title.toLowerCase());
+    }
+  });
+
   it('each have exactly one level-1 heading (the page H1) and no deeper than level 3', () => {
     for (const key of KEYS) {
       const headings = parseMarkdown(LEGAL_SOURCES[key]).filter((b) => b.type === 'heading');
@@ -55,24 +62,36 @@ describe('policy documents', () => {
 });
 
 describe('publication dates', () => {
-  it('are not configured yet: every policy page is a draft (production-release blocker)', () => {
-    expect(Object.values(LEGAL_PUBLICATION_DATES).every((date) => date === null)).toBe(true);
-    expect(PUBLISHED_LEGAL_PATHS).toEqual([]);
+  it('are approved: every policy document takes effect on December 17, 2026, is indexable and in the sitemap', () => {
+    expect(LEGAL_PUBLICATION_DATES).toEqual({
+      privacyPolicy: '2026-12-17',
+      terms: '2026-12-17',
+      noticeOfPrivacyPractices: '2026-12-17',
+      goodFaithEstimate: '2026-12-17',
+    });
+    expect(DRAFT_LEGAL_PATHS).toEqual([]);
+    expect(PUBLISHED_LEGAL_PATHS).toEqual(LEGAL_PAGES.map((page) => page.path));
+    for (const key of KEYS) {
+      const iso = LEGAL_PUBLICATION_DATES[key]!;
+      const html = renderToStaticMarkup(LegalDocument({ blocks: parseMarkdown(LEGAL_SOURCES[key]), date: formatPublicationDate(iso), iso }));
+      expect(html, key).not.toContain('{{');
+      expect(html, key).not.toContain('pending');
+      expect(html.match(/<time datetime="2026-12-17">December 17, 2026<\/time>/gi), key).toHaveLength(LEGAL_SOURCES[key].split(PUBLICATION_DATE_TOKEN).length - 1);
+      expect(isLegalDraft(key)).toBe(false);
+      expect(legalMeta(key).noindex).toBe(false);
+    }
+    for (const page of LEGAL_PAGES) {
+      expect(SITE_PATHS).toContain(page.path);
+      expect(NOINDEX_PATHS).not.toContain(page.path);
+    }
   });
 
-  it('drafts render a pending state, never the raw token, and are noindex and out of the sitemap', () => {
+  it('an unapproved document would render a pending state, never the raw token', () => {
     for (const key of KEYS) {
       const html = renderToStaticMarkup(LegalDocument({ blocks: parseMarkdown(LEGAL_SOURCES[key]), date: null, iso: null }));
       expect(html, key).not.toContain('{{');
       expect(html, key).toContain('publication date pending');
-      expect(isLegalDraft(key)).toBe(true);
-      expect(legalMeta(key).noindex).toBe(true);
     }
-    for (const p of DRAFT_LEGAL_PATHS) {
-      expect(NOINDEX_PATHS).toContain(p);
-      expect(SITE_PATHS).not.toContain(p);
-    }
-    expect(DRAFT_LEGAL_PATHS).toEqual(LEGAL_PAGES.map((page) => page.path));
   });
 
   it('render as a dated <time> once configured', () => {

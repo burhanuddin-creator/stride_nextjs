@@ -3,19 +3,19 @@
  * `{{publication_date}}` tokens (six in all) are filled from here — never from today's date at build time, and never
  * from a guessed effective date.
  *
- * `null` = not yet approved: the page shows "Draft for review — publication date pending" (on screen and in print),
- * carries a noindex tag and stays out of the sitemap. A missing date is a production-release blocker: do not publish
- * these pages to production until every date below is set by the clinic.
+ * Each value is the ISO date (YYYY-MM-DD) the document takes effect, as approved by the clinic. All four were confirmed
+ * for publication on 17 December 2026. Do not backdate the Notice of Privacy Practices. On later edits, keep the
+ * original effective date and track the update separately.
  *
- * When approved, set the ISO date (YYYY-MM-DD) the document takes effect, e.g. `'2027-01-15'`. Do not backdate the
- * Notice of Privacy Practices. On later edits, keep the original effective date and track the update separately.
+ * `null` = not yet approved: the page shows "Draft for review — publication date pending" (on screen and in print),
+ * carries a noindex tag and stays out of the sitemap — do not publish a draft to production.
  */
-export const LEGAL_PUBLICATION_DATES = {
-  privacyPolicy: null,
-  terms: null,
-  noticeOfPrivacyPractices: null,
-  goodFaithEstimate: null,
-} as const satisfies Record<string, string | null>;
+export const LEGAL_PUBLICATION_DATES: Record<'privacyPolicy' | 'terms' | 'noticeOfPrivacyPractices' | 'goodFaithEstimate', string | null> = {
+  privacyPolicy: '2026-12-17',
+  terms: '2026-12-17',
+  noticeOfPrivacyPractices: '2026-12-17',
+  goodFaithEstimate: '2026-12-17',
+};
 
 export type LegalDocumentKey = keyof typeof LEGAL_PUBLICATION_DATES;
 
